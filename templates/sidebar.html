@@ -1,0 +1,66 @@
+<aside class="sidebar">
+    <div>
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i>
+            <h2>StudySense AI</h2>
+        </div>
+
+        <ul class="menu">
+            <li class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint in ['courses', 'python_course'] or (request.endpoint and request.endpoint.startswith('python_lesson_')) else '' }}">
+                <a href="{{ url_for('courses') }}">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Courses</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint == 'ai_tutor' else '' }}">
+                <a href="{{ url_for('ai_tutor') }}">
+                    <i class="fa-solid fa-robot"></i>
+                    <span>AI Learning</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint == 'quiz' else '' }}">
+                <a href="{{ url_for('quiz') }}">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>Quiz</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint == 'projects' else '' }}">
+                <a href="{{ url_for('projects') }}">
+                    <i class="fa-solid fa-code"></i>
+                    <span>Projects</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint == 'profile' else '' }}">
+                <a href="{{ url_for('profile') }}">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </li>
+
+            <li class="{{ 'active' if request.endpoint == 'settings' else '' }}">
+                <a href="{{ url_for('settings') }}">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="logout">
+        <a href="{{ url_for('logout') }}">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+    </div>
+</aside>

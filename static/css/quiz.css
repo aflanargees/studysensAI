@@ -1,152 +1,35 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #0f172a;
-    color: #fff;
-    overflow-x: hidden;
-}
+/* =========================================
+   STUDYSENSE QUIZ (Page-specific CSS)
+   Layout/sidebar/topbar come from base.html
+========================================= */
 
 button,
 select {
     font-family: inherit;
 }
 
-
 /* ================================
-   LAYOUT
+   PAGE TITLE
 ================================ */
-
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/* ================================
-   SIDEBAR
-================================ */
-
-.sidebar {
-    width: 270px;
-    background: #111827;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px 20px;
-    border-right: 1px solid rgba(255,255,255,.08);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex-shrink: 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.logo i {
-    font-size: 30px;
-    color: #6366f1;
-}
-
-.logo h2 {
-    font-size: 22px;
-    font-weight: 600;
-}
-
-.menu {
-    list-style: none;
-}
-
-.menu li {
-    margin: 10px 0;
-}
-
-.menu li a {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: #cbd5e1;
-    text-decoration: none;
-    padding: 14px 18px;
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.menu li a i {
-    width: 20px;
-    text-align: center;
-}
-
-.menu li:hover a {
-    background: #1e293b;
-    color: #fff;
-}
-
-.menu .active a {
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
-    color: white;
-}
-
-.logout a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    background: #ef4444;
-}
-
-
-/* ================================
-   MAIN
-================================ */
-
-.main {
-    flex: 1;
-    padding: 30px 35px;
-    min-width: 0;
-}
-
-
-/* ================================
-   TOPBAR
-================================ */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
 
 .page-title {
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-bottom: 30px;
 }
 
 .title-icon {
     width: 55px;
     height: 55px;
     border-radius: 16px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 23px;
-    box-shadow: 0 10px 25px rgba(99,102,241,.25);
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, .25);
 }
 
 .page-title h1 {
@@ -157,44 +40,6 @@ select {
     color: #94a3b8;
     font-size: 13px;
 }
-
-.top-icons {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.top-icons button {
-    width: 46px;
-    height: 46px;
-    border: none;
-    border-radius: 50%;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
-    transition: .3s;
-    font-size: 18px;
-}
-
-body.light-mode .top-icons button {
-    background: #fff;
-    color: #1e293b;
-    border: 1px solid #e5e7eb;
-}
-
-.top-icons button:hover {
-    background: #6366f1;
-    transform: translateY(-2px);
-}
-
-.top-icons img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #6366f1;
-}
-
 
 
 /* ================================
@@ -213,8 +58,8 @@ body.light-mode .top-icons button {
     gap: 8px;
     padding: 8px 16px;
     border-radius: 30px;
-    background: rgba(99,102,241,.12);
-    border: 1px solid rgba(99,102,241,.3);
+    background: rgba(99, 102, 241, .12);
+    border: 1px solid rgba(99, 102, 241, .3);
     color: #a5b4fc;
     font-size: 12px;
     margin-bottom: 18px;
@@ -227,7 +72,7 @@ body.light-mode .top-icons button {
 }
 
 .quiz-intro h1 span {
-    background: linear-gradient(135deg,#818cf8,#c084fc);
+    background: linear-gradient(135deg, #818cf8, #c084fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -247,13 +92,13 @@ body.light-mode .top-icons button {
     max-width: 1100px;
     margin: 0 auto 38px;
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
 
 .stat-card {
     background: #1e293b;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
     border-radius: 16px;
     padding: 17px;
     display: flex;
@@ -271,22 +116,22 @@ body.light-mode .top-icons button {
 }
 
 .stat-icon.purple {
-    background: rgba(139,92,246,.15);
+    background: rgba(139, 92, 246, .15);
     color: #a78bfa;
 }
 
 .stat-icon.blue {
-    background: rgba(59,130,246,.15);
+    background: rgba(59, 130, 246, .15);
     color: #60a5fa;
 }
 
 .stat-icon.green {
-    background: rgba(16,185,129,.15);
+    background: rgba(16, 185, 129, .15);
     color: #34d399;
 }
 
 .stat-icon.orange {
-    background: rgba(245,158,11,.15);
+    background: rgba(245, 158, 11, .15);
     color: #fbbf24;
 }
 
@@ -331,7 +176,7 @@ body.light-mode .top-icons button {
     max-width: 1100px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 22px;
 }
 
@@ -339,7 +184,7 @@ body.light-mode .top-icons button {
     position: relative;
     overflow: hidden;
     background: #1e293b;
-    border: 1px solid rgba(255,255,255,.06);
+    border: 1px solid rgba(255, 255, 255, .06);
     border-radius: 24px;
     padding: 32px;
     min-height: 380px;
@@ -351,8 +196,8 @@ body.light-mode .top-icons button {
 
 .quiz-type-card:hover {
     transform: translateY(-7px);
-    border-color: rgba(99,102,241,.45);
-    box-shadow: 0 20px 45px rgba(99,102,241,.15);
+    border-color: rgba(99, 102, 241, .45);
+    box-shadow: 0 20px 45px rgba(99, 102, 241, .15);
 }
 
 .card-glow {
@@ -379,13 +224,14 @@ body.light-mode .top-icons button {
     align-items: center;
     justify-content: center;
     font-size: 27px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
-    box-shadow: 0 10px 25px rgba(99,102,241,.25);
+    color: #fff;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, .25);
     margin-bottom: 20px;
 }
 
 .coding-card .quiz-type-icon {
-    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
 }
 
 .card-number {
@@ -418,7 +264,7 @@ body.light-mode .top-icons button {
 }
 
 .type-features span {
-    color: #334155;
+    color: #cbd5e1;
     font-size: 11px;
 }
 
@@ -433,7 +279,7 @@ body.light-mode .top-icons button {
     padding: 12px 18px;
     border: none;
     border-radius: 11px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     font-size: 11px;
     font-weight: 600;
@@ -441,7 +287,7 @@ body.light-mode .top-icons button {
 }
 
 .coding-card button {
-    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
 }
 
 .quiz-type-card button i {
@@ -492,7 +338,8 @@ body.light-mode .top-icons button {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -514,13 +361,13 @@ body.light-mode .top-icons button {
 
 .subjects-grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
 }
 
 .subject-card {
     background: #1e293b;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
     border-radius: 17px;
     padding: 22px;
     cursor: pointer;
@@ -569,13 +416,13 @@ body.light-mode .top-icons button {
 
 .difficulty-grid {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
 .difficulty-card {
     background: #1e293b;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
     border-radius: 21px;
     padding: 27px;
     cursor: pointer;
@@ -610,17 +457,17 @@ body.light-mode .top-icons button {
 }
 
 .easy .difficulty-icon {
-    background: rgba(34,197,94,.13);
+    background: rgba(34, 197, 94, .13);
     color: #4ade80;
 }
 
 .medium .difficulty-icon {
-    background: rgba(245,158,11,.13);
+    background: rgba(245, 158, 11, .13);
     color: #fbbf24;
 }
 
 .tough .difficulty-icon {
-    background: rgba(239,68,68,.13);
+    background: rgba(239, 68, 68, .13);
     color: #f87171;
 }
 
@@ -727,7 +574,7 @@ body.light-mode .top-icons button {
 #progressFill {
     height: 100%;
     width: 0;
-    background: linear-gradient(90deg,#6366f1,#8b5cf6);
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
     transition: .4s;
 }
 
@@ -773,7 +620,7 @@ body.light-mode .top-icons button {
 
 .answer-option.selected {
     border-color: #818cf8;
-    background: rgba(99,102,241,.12);
+    background: rgba(99, 102, 241, .12);
 }
 
 .question-footer {
@@ -792,7 +639,7 @@ body.light-mode .top-icons button {
 
 .question-footer button {
     border: none;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     padding: 11px 18px;
     border-radius: 10px;
@@ -818,7 +665,8 @@ body.light-mode .top-icons button {
     height: 75px;
     margin: auto;
     border-radius: 22px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -866,7 +714,7 @@ body.light-mode .top-icons button {
 
 .result-stats {
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
 }
 
@@ -902,7 +750,7 @@ body.light-mode .top-icons button {
     border: none;
     padding: 11px 18px;
     border-radius: 10px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     cursor: pointer;
 }
@@ -916,17 +764,6 @@ body.light-mode .top-icons button {
    LIGHT MODE
 ================================ */
 
-body.light-mode {
-    background: #f3f4f6;
-    color: #111827;
-}
-
-body.light-mode .sidebar {
-    background: #fff;
-    border-color: #e5e7eb;
-}
-
-body.light-mode .logo h2,
 body.light-mode .page-title h1,
 body.light-mode .quiz-intro h1,
 body.light-mode .section-heading h2,
@@ -934,15 +771,6 @@ body.light-mode .selection-title h2 {
     color: #111827;
 }
 
-body.light-mode .menu li a {
-    color: #334155;
-}
-
-body.light-mode .menu li:hover a {
-    background: #f1f5f9;
-}
-
-body.light-mode .top-icons button,
 body.light-mode .stat-card,
 body.light-mode .quiz-type-card,
 body.light-mode .subject-card,
@@ -958,6 +786,10 @@ body.light-mode .quiz-intro p,
 body.light-mode .quiz-type-card > p,
 body.light-mode .difficulty-card p {
     color: #64748b;
+}
+
+body.light-mode .type-features span {
+    color: #334155;
 }
 
 body.light-mode .back-button {
@@ -983,58 +815,27 @@ body.light-mode .answer-option {
 ================================ */
 
 @media (max-width: 1100px) {
-
     .subjects-grid {
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .quiz-stats {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 850px) {
-
-    .sidebar {
-        width: 90px;
-        padding: 25px 12px;
-    }
-
-    .logo h2,
-    .menu span {
-        display: none;
-    }
-
-    .logo {
-        justify-content: center;
-    }
-
-    .menu li a {
-        justify-content: center;
-    }
-
     .quiz-type-grid,
     .difficulty-grid {
         grid-template-columns: 1fr;
     }
 
     .subjects-grid {
-        grid-template-columns: repeat(2,1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 600px) {
-
-    .sidebar {
-        display: none;
-    }
-
-    .main {
-        padding: 18px;
-    }
-
     .quiz-intro h1 {
         font-size: 32px;
     }
@@ -1059,5 +860,4 @@ body.light-mode .answer-option {
     .result-card {
         padding: 30px 20px;
     }
-
 }

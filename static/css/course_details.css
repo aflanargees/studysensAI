@@ -1,181 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #0f172a;
-    color: white;
-    min-height: 100vh;
-}
-
-/* ================= SIDEBAR ================= */
-
-.sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 250px;
-    height: 100vh;
-    background: #111827;
-    padding: 25px 18px;
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: 700;
-    padding: 0 15px 35px;
-}
-
-.logo span {
-    color: #6366f1;
-}
-
-.sidebar-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.sidebar-nav a,
-.sidebar-bottom a {
-    text-decoration: none;
-    color: #94a3b8;
-    padding: 13px 15px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 14px;
-    transition: 0.3s;
-}
-
-.sidebar-nav a i,
-.sidebar-bottom a i {
-    width: 20px;
-    text-align: center;
-}
-
-.sidebar-nav a:hover,
-.sidebar-bottom a:hover {
-    background: #1e293b;
-    color: white;
-}
-
-.sidebar-nav a.active {
-    background: #6366f1;
-    color: white;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-}
-
-/* ================= MAIN ================= */
-
-.main-content {
-    margin-left: 250px;
-    padding: 0 35px 50px;
-}
-
-/* ================= TOPBAR ================= */
-
-.topbar {
-    height: 85px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #1e293b;
-}
-
-.search-box {
-    width: 330px;
-    height: 42px;
-    background: #1e293b;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    padding: 0 15px;
-    gap: 10px;
-}
-
-.search-box i {
-    color: #94a3b8;
-}
-
-.search-box input {
-    width: 100%;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: white;
-    font-family: inherit;
-}
-
-.search-box input::placeholder {
-    color: #64748b;
-}
-
-.topbar-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.icon-btn {
-    width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 10px;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.icon-btn:hover {
-    background: #6366f1;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-left: 8px;
-}
-
-.profile img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.profile div {
-    display: flex;
-    flex-direction: column;
-}
-
-.profile strong {
-    font-size: 13px;
-}
-
-.profile span {
-    font-size: 11px;
-    color: #94a3b8;
-}
-
 /* ================= COURSE HEADER ================= */
 
 .course-header {
-    padding: 30px 0 25px;
+    padding: 0 0 25px;
 }
 
 .back-link {
@@ -348,11 +174,13 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    cursor: pointer;
 }
 
 .module-header > i {
     color: #64748b;
     font-size: 14px;
+    transition: transform 0.3s ease;
 }
 
 .module-number {
@@ -376,6 +204,7 @@ body {
 
 .lessons {
     border-top: 1px solid #273449;
+    transition: 0.3s ease;
 }
 
 .lesson {
@@ -502,57 +331,7 @@ body {
     font-size: 11px;
 }
 
-/* ================= LIGHT MODE ================= */
-
-body.light-mode {
-    background: #f3f4f6;
-    color: #111827;
-}
-
-body.light-mode .sidebar {
-    background: white;
-    border-right: 1px solid #e5e7eb;
-}
-
-body.light-mode .sidebar-nav a,
-body.light-mode .sidebar-bottom a {
-    color: #64748b;
-}
-
-body.light-mode .sidebar-nav a:hover,
-body.light-mode .sidebar-bottom a:hover {
-    background: #f1f5f9;
-    color: #111827;
-}
-
-body.light-mode .sidebar-nav a.active {
-    background: #6366f1;
-    color: white;
-}
-
-body.light-mode .topbar {
-    border-bottom-color: #e5e7eb;
-}
-
-body.light-mode .search-box {
-    background: white;
-    border: 1px solid #e5e7eb;
-}
-
-body.light-mode .search-box input {
-    color: #111827;
-}
-
-body.light-mode .icon-btn {
-    background: white;
-    color: #374151;
-    border: 1px solid #e5e7eb;
-}
-
-body.light-mode .icon-btn:hover {
-    background: #6366f1;
-    color: white;
-}
+/* ================= LIGHT MODE (Course Details Only) ================= */
 
 body.light-mode .course-title p,
 body.light-mode .section-heading p,
@@ -611,85 +390,15 @@ body.light-mode .more-modules {
     border-color: #d1d5db;
 }
 
-body.light-mode .profile span {
-    color: #6b7280;
-}
-
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE (Course Details Only) ================= */
 
 @media (max-width: 1100px) {
-
-    .sidebar {
-        width: 220px;
-    }
-
-    .main-content {
-        margin-left: 220px;
-        padding: 0 25px 40px;
-    }
-
     .course-title h1 {
         font-size: 30px;
     }
 }
 
-@media (max-width: 850px) {
-
-    .sidebar {
-        width: 75px;
-        padding: 25px 10px;
-    }
-
-    .logo {
-        font-size: 0;
-        text-align: center;
-        padding: 0 0 35px;
-    }
-
-    .logo::before {
-        content: "S";
-        font-size: 25px;
-        color: #6366f1;
-    }
-
-    .sidebar-nav a,
-    .sidebar-bottom a {
-        justify-content: center;
-        padding: 13px;
-    }
-
-    .sidebar-nav a span,
-    .sidebar-bottom a span {
-        display: none;
-    }
-
-    .main-content {
-        margin-left: 75px;
-    }
-
-    .profile div {
-        display: none;
-    }
-
-    .search-box {
-        width: 250px;
-    }
-}
-
 @media (max-width: 650px) {
-
-    .main-content {
-        padding: 0 15px 30px;
-    }
-
-    .topbar {
-        height: 75px;
-    }
-
-    .search-box {
-        width: 180px;
-    }
-
     .course-header-content {
         align-items: flex-start;
     }
@@ -729,28 +438,6 @@ body.light-mode .profile span {
 }
 
 @media (max-width: 450px) {
-
-    .sidebar {
-        width: 60px;
-    }
-
-    .main-content {
-        margin-left: 60px;
-    }
-
-    .topbar-right {
-        gap: 5px;
-    }
-
-    .search-box {
-        width: 140px;
-    }
-
-    .icon-btn {
-        width: 35px;
-        height: 35px;
-    }
-
     .course-header-content {
         flex-direction: column;
     }
@@ -771,17 +458,4 @@ body.light-mode .profile span {
     .start-btn {
         margin-left: 0;
     }
-}
-
-
-.module-header {
-    cursor: pointer;
-}
-
-.module-header > i {
-    transition: transform 0.3s ease;
-}
-
-.lessons {
-    transition: 0.3s ease;
 }

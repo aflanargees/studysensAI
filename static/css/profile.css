@@ -1,15 +1,7 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #f3f4f6;
-    color: #111827;
-    overflow-x: hidden;
-}
+/* =========================================
+   STUDYSENSE PROFILE (Matches Settings Dark Mode)
+   Layout/sidebar/topbar come from base.html
+========================================= */
 
 button,
 input,
@@ -21,125 +13,15 @@ button {
     cursor: pointer;
 }
 
-
 /* ================================
-   LAYOUT
+   PAGE TITLE
 ================================ */
-
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/* ================================
-   SIDEBAR
-================================ */
-
-.sidebar {
-    width: 270px;
-    background: #ffffff;
-    border-right: 1px solid #e5e7eb;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px 20px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex-shrink: 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.logo i {
-    font-size: 30px;
-    color: #6366f1;
-}
-
-.logo h2 {
-    font-size: 22px;
-    color: #111827;
-    font-weight: 600;
-}
-
-.menu {
-    list-style: none;
-}
-
-.menu li {
-    margin: 10px 0;
-}
-
-.menu li a {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: #334155;
-    text-decoration: none;
-    padding: 14px 18px;
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.menu li a i {
-    width: 20px;
-    text-align: center;
-}
-
-.menu li:hover a {
-    background: #f1f5f9;
-}
-
-.menu .active a {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: #ffffff;
-}
-
-.logout a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    background: #ef4444;
-}
-
-
-/* ================================
-   MAIN
-================================ */
-
-.main {
-    flex: 1;
-    padding: 30px 35px;
-    min-width: 0;
-}
-
-
-/* ================================
-   TOPBAR
-================================ */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
 
 .page-title {
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-bottom: 30px;
 }
 
 .title-icon {
@@ -157,41 +39,13 @@ button {
 
 .page-title h1 {
     font-size: 25px;
+    color: #ffffff;
 }
 
 .page-title p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 13px;
     margin-top: 2px;
-}
-
-.top-icons {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.top-icons button {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
-    color: #334155;
-    font-size: 17px;
-}
-
-.profile-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid #6366f1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6366f1;
-    background: #ffffff;
-    font-size: 20px;
 }
 
 
@@ -203,8 +57,8 @@ button {
     max-width: 1150px;
     margin: 0 auto 25px;
     padding: 28px 32px;
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, .06);
     border-radius: 22px;
     display: flex;
     justify-content: space-between;
@@ -233,10 +87,11 @@ button {
 .profile-info h2 {
     font-size: 25px;
     margin-bottom: 4px;
+    color: #ffffff;
 }
 
 .profile-info p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 12px;
     margin-bottom: 10px;
 }
@@ -247,8 +102,8 @@ button {
     gap: 6px;
     padding: 5px 10px;
     border-radius: 20px;
-    background: #eef2ff;
-    color: #6366f1;
+    background: rgba(99, 102, 241, .18);
+    color: #a5b4fc;
     font-size: 9px;
     font-weight: 600;
 }
@@ -281,8 +136,8 @@ button {
 }
 
 .profile-card {
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, .06);
     border-radius: 20px;
     padding: 25px;
 }
@@ -324,10 +179,11 @@ button {
 
 .card-heading h3 {
     font-size: 16px;
+    color: #ffffff;
 }
 
 .card-heading p {
-    color: #64748b;
+    color: #94a3b8;
     font-size: 10px;
     margin-top: 2px;
 }
@@ -345,7 +201,7 @@ button {
 
 .form-group label {
     display: block;
-    color: #475569;
+    color: #cbd5e1;
     font-size: 10px;
     font-weight: 600;
     margin-bottom: 7px;
@@ -368,11 +224,11 @@ button {
     width: 100%;
     height: 44px;
     padding: 0 14px 0 38px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #334155;
     border-radius: 10px;
     outline: none;
-    color: #334155;
-    background: #f8fafc;
+    color: #e2e8f0;
+    background: #0f172a;
     font-size: 11px;
 }
 
@@ -383,7 +239,7 @@ button {
 
 .input-wrapper input:focus {
     border-color: #818cf8;
-    background: #ffffff;
+    background: #111827;
 }
 
 
@@ -397,7 +253,7 @@ button {
     gap: 10px;
     margin-top: 25px;
     padding-top: 20px;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid #334155;
 }
 
 .save-area.show {
@@ -414,8 +270,8 @@ button {
 }
 
 .cancel-button {
-    background: #f1f5f9;
-    color: #475569;
+    background: #334155;
+    color: #cbd5e1;
 }
 
 .save-button {
@@ -437,7 +293,7 @@ button {
     align-items: center;
     gap: 12px;
     padding: 15px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #334155;
 }
 
 .account-option:last-child {
@@ -448,8 +304,8 @@ button {
     width: 36px;
     height: 36px;
     border-radius: 10px;
-    background: #f1f5f9;
-    color: #64748b;
+    background: #0f172a;
+    color: #94a3b8;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -463,6 +319,7 @@ button {
 .option-text h4 {
     font-size: 11px;
     margin-bottom: 2px;
+    color: #ffffff;
 }
 
 .option-text p {
@@ -471,9 +328,9 @@ button {
 }
 
 .option-button {
-    border: 1px solid #e2e8f0;
-    background: #ffffff;
-    color: #6366f1;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #818cf8;
     padding: 7px 11px;
     border-radius: 7px;
     font-size: 9px;
@@ -497,7 +354,7 @@ button {
 .slider {
     position: absolute;
     inset: 0;
-    background: #cbd5e1;
+    background: #475569;
     border-radius: 20px;
     transition: .3s;
 }
@@ -533,7 +390,7 @@ button {
     justify-content: space-between;
     gap: 20px;
     padding: 15px 0;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #334155;
 }
 
 .preference-item:last-child {
@@ -547,6 +404,7 @@ button {
 .preference-text h4 {
     font-size: 11px;
     margin-bottom: 3px;
+    color: #ffffff;
 }
 
 .preference-text p {
@@ -559,10 +417,10 @@ button {
     width: 150px;
     height: 38px;
     padding: 0 10px;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #334155;
     border-radius: 8px;
-    background: #f8fafc;
-    color: #334155;
+    background: #0f172a;
+    color: #e2e8f0;
     font-size: 9px;
     outline: none;
 }
@@ -573,12 +431,8 @@ button {
 ================================ */
 
 .info-card {
-    background: linear-gradient(
-        135deg,
-        #eef2ff,
-        #f5f3ff
-    );
-    border-color: #ddd6fe;
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border-color: #4338ca;
 }
 
 .info-content {
@@ -592,8 +446,8 @@ button {
     height: 43px;
     flex-shrink: 0;
     border-radius: 12px;
-    background: #ffffff;
-    color: #8b5cf6;
+    background: #1e293b;
+    color: #a78bfa;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -602,206 +456,30 @@ button {
 .info-content h3 {
     font-size: 14px;
     margin-bottom: 4px;
+    color: #ffffff;
 }
 
 .info-content p {
-    color: #64748b;
+    color: #cbd5e1;
     font-size: 9px;
     line-height: 1.6;
 }
 
 
 /* ================================
-   DARK MODE
+   TOAST MESSAGE
 ================================ */
 
-body.dark-mode {
-    background: #0f172a;
-    color: #ffffff;
-}
-
-body.dark-mode .sidebar {
-    background: #111827;
-    border-color: rgba(255, 255, 255, .08);
-}
-
-body.dark-mode .logo h2 {
-    color: #ffffff;
-}
-
-body.dark-mode .menu li a {
-    color: #cbd5e1;
-}
-
-body.dark-mode .menu li:hover a {
-    background: #1e293b;
-}
-
-body.dark-mode .profile-header,
-body.dark-mode .profile-card {
-    background: #1e293b;
-    border-color: rgba(255, 255, 255, .06);
-}
-
-body.dark-mode .page-title h1,
-body.dark-mode .card-heading h3,
-body.dark-mode .profile-info h2,
-body.dark-mode .option-text h4,
-body.dark-mode .preference-text h4 {
-    color: #ffffff;
-}
-
-body.dark-mode .page-title p,
-body.dark-mode .profile-info p {
-    color: #94a3b8;
-}
-
-body.dark-mode .top-icons button,
-body.dark-mode .profile-avatar {
-    background: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-body.dark-mode .input-wrapper input,
-body.dark-mode .preference-item select {
-    background: #0f172a;
-    border-color: #334155;
-    color: #e2e8f0;
-}
-
-body.dark-mode .input-wrapper input:focus {
-    background: #111827;
-}
-
-body.dark-mode .account-option,
-body.dark-mode .preference-item,
-body.dark-mode .save-area {
-    border-color: #334155;
-}
-
-body.dark-mode .option-icon {
-    background: #0f172a;
-}
-
-body.dark-mode .option-button {
-    background: #1e293b;
-    border-color: #475569;
-}
-
-body.dark-mode .cancel-button {
-    background: #334155;
-    color: #cbd5e1;
-}
-
-body.dark-mode .info-card {
-    background: linear-gradient(
-        135deg,
-        #1e1b4b,
-        #312e81
-    );
-    border-color: #4338ca;
-}
-
-body.dark-mode .info-icon {
-    background: #1e293b;
-}
-
-
-/* ================================
-   RESPONSIVE
-================================ */
-
-@media (max-width: 1050px) {
-
-    .profile-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .personal-card {
-        grid-row: auto;
-    }
-
-}
-
-@media (max-width: 800px) {
-
-    .sidebar {
-        width: 90px;
-        padding: 25px 12px;
-    }
-
-    .logo h2,
-    .menu span {
-        display: none;
-    }
-
-    .logo {
-        justify-content: center;
-    }
-
-    .menu li a {
-        justify-content: center;
-    }
-
-    .main {
-        padding: 25px;
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .sidebar {
-        display: none;
-    }
-
-    .main {
-        padding: 18px;
-    }
-
-    .topbar {
-        align-items: flex-start;
-    }
-
-    .page-title p {
-        display: none;
-    }
-
-    .profile-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .profile-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .preference-item {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .preference-item select {
-        width: 100%;
-    }
-
-}
 .profile-message {
     position: fixed;
     right: 30px;
     bottom: 30px;
-    background: #111827;
-    color: white;
+    background: #ffffff;
+    color: #111827;
     padding: 13px 18px;
     border-radius: 10px;
     font-size: 11px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
     transform: translateY(20px);
     opacity: 0;
     transition: .3s;
@@ -813,7 +491,40 @@ body.dark-mode .info-icon {
     opacity: 1;
 }
 
-body.dark-mode .profile-message {
+
+/* ================================
+   LIGHT MODE (Optional toggle)
+================================ */
+
+body.light-mode .profile-header,
+body.light-mode .profile-card {
     background: #ffffff;
+    border-color: #e5e7eb;
+}
+
+body.light-mode .page-title h1,
+body.light-mode .card-heading h3,
+body.light-mode .profile-info h2,
+body.light-mode .option-text h4,
+body.light-mode .preference-text h4,
+body.light-mode .info-content h3 {
     color: #111827;
 }
+
+body.light-mode .page-title p,
+body.light-mode .profile-info p,
+body.light-mode .card-heading p,
+body.light-mode .option-text p,
+body.light-mode .preference-text p,
+body.light-mode .info-content p {
+    color: #64748b;
+}
+
+body.light-mode .form-group label {
+    color: #475569;
+}
+
+body.light-mode .input-wrapper input,
+body.light-mode .preference-item select {
+    background: #f8fafc;
+    border-color: #e2

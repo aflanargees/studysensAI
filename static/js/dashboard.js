@@ -22,7 +22,11 @@ else {
 }
 
 if (heroTitle) {
-    heroTitle.innerHTML = `${greeting}, ${window.userName || "username"}! 👋`;
+
+    const userName = heroTitle.dataset.username || "Learner";
+
+    heroTitle.textContent = `${greeting}, ${userName}! 👋`;
+
 }
 
 

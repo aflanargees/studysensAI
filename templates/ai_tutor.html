@@ -1,722 +1,352 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}AI Tutor | StudySense AI{% endblock %}
 
-    <title>AI Tutor | StudySense AI</title>
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai_tutor.css') }}">
+{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/ai_tutor.css') }}">
+{% block content %}
+<!-- ================= PAGE TITLE ================= -->
+<div class="page-title">
+    <div class="title-icon">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+    <div>
+        <h1>AI Learning</h1>
+        <p>Your intelligent programming companion</p>
+    </div>
+</div>
 
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet">
-</head>
-
-<body>
-
-<div class="dashboard">
-
-    <!-- ================= SIDEBAR ================= -->
-
-    <aside class="sidebar">
-
-        <div>
-
-            <div class="logo">
-                <i class="fa-solid fa-brain"></i>
-                <h2>StudySense AI</h2>
-            </div>
-
-            <ul class="menu">
-
-                <li>
-                    <a href="/dashboard">
-                        <i class="fa-solid fa-house"></i>
-                        <span>Dashboard</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/courses">
-                        <i class="fa-solid fa-book-open"></i>
-                        <span>Courses</span>
-                    </a>
-                </li>
-
-                <li class="active">
-                    <a href="/ai-tutor">
-                        <i class="fa-solid fa-robot"></i>
-                        <span>AI Learning</span>
-                     </a>
-                </li>
-
-                <li>
-                    <a href="/quiz">
-                        <i class="fa-solid fa-circle-question"></i>
-                        <span>Quiz</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/projects">
-                        <i class="fa-solid fa-code"></i>
-                        <span>Projects</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="/profile">
-                        <i class="fa-solid fa-user"></i>
-                        <span>Profile</span>
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Settings</span>
-                    </a>
-                </li>
-
-            </ul>
-
+<!-- ================= LANDING ================= -->
+<section id="modeSelection" class="mode-selection">
+    <div class="intro">
+        <div class="intro-badge">
+            <i class="fa-solid fa-sparkles"></i>
+            AI-Powered Learning
         </div>
 
-        <div class="logout">
-            <a href="/logout">
-                <i class="fa-solid fa-right-from-bracket"></i>
-                Logout
-            </a>
-        </div>
+        <h1>
+            Learn smarter with
+            <span>StudySense AI</span>
+        </h1>
 
-    </aside>
+        <p>
+            Ask questions, understand concepts, write code,
+            debug problems and discover simpler ways to solve
+            programming challenges.
+        </p>
+    </div>
 
+    <div class="mode-grid">
+        <!-- AI TUTOR -->
+        <div class="mode-card tutor-card" onclick="openMode('tutor')">
+            <div class="mode-glow"></div>
 
-    <!-- ================= MAIN ================= -->
-
-    <main class="main">
-
-        <!-- TOP BAR -->
-
-        <header class="topbar">
-
-            <div class="page-title">
-
-                <div class="title-icon">
-                    <i class="fa-solid fa-robot"></i>
-                </div>
-
-                <div>
-                    <h1>AI Learning</h1>
-                    <p>Your intelligent programming companion</p>
-                </div>
-
+            <div class="mode-icon purple-icon">
+                <i class="fa-solid fa-robot"></i>
             </div>
 
-            <div class="top-icons">
-
-                <button id="notificationBtn">
-                    <i class="fa-regular fa-bell"></i>
-                </button>
-
-                <button id="themeToggle">
-                    <i class="fa-solid fa-moon"></i>
-                </button>
-
-                <img src="{{ url_for('static', filename='images/profile.png') }}"
-                     alt="Profile">
-
-            </div>
-
-        </header>
-
-
-        <!-- ================= LANDING ================= -->
-
-        <section id="modeSelection" class="mode-selection">
-
-            <div class="intro">
-
-                <div class="intro-badge">
-                    <i class="fa-solid fa-sparkles"></i>
-                    AI-Powered Learning
-                </div>
-
-                <h1>
-                    Learn smarter with
-                    <span>StudySense AI</span>
-                </h1>
-
+            <div class="mode-content">
+                <span class="mode-number">01</span>
+                <h2>AI Tutor</h2>
                 <p>
-                    Ask questions, understand concepts, write code,
-                    debug problems and discover simpler ways to solve
-                    programming challenges.
+                    Ask anything about programming and get
+                    clear, beginner-friendly explanations,
+                    examples and guidance.
                 </p>
 
+                <div class="feature-list">
+                    <span><i class="fa-solid fa-check"></i> Concept explanations</span>
+                    <span><i class="fa-solid fa-check"></i> Debugging help</span>
+                    <span><i class="fa-solid fa-check"></i> Step-by-step guidance</span>
+                </div>
             </div>
 
+            <button class="mode-button">
+                Start Learning <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
 
-            <div class="mode-grid">
+        <!-- CODING WORKSPACE -->
+        <div class="mode-card coding-card" onclick="openMode('coding')">
+            <div class="mode-glow"></div>
 
-                <!-- AI TUTOR -->
+            <div class="mode-icon blue-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
 
-                <div class="mode-card tutor-card"
-                     onclick="openMode('tutor')">
+            <div class="mode-content">
+                <span class="mode-number">02</span>
+                <h2>Coding Workspace</h2>
+                <p>
+                    Practice programming in an interactive
+                    workspace while StudySense analyzes your
+                    code and helps you improve it.
+                </p>
 
-                    <div class="mode-glow"></div>
+                <div class="feature-list">
+                    <span><i class="fa-solid fa-check"></i> Multiple languages</span>
+                    <span><i class="fa-solid fa-check"></i> Code checking</span>
+                    <span><i class="fa-solid fa-check"></i> Simpler code suggestions</span>
+                </div>
+            </div>
 
-                    <div class="mode-icon purple-icon">
+            <button class="mode-button blue-button">
+                Open Workspace <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= AI TUTOR ================= -->
+<section id="tutorMode" class="workspace-section hidden">
+    <div class="workspace-header">
+        <button class="back-button" onclick="goBack()">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+
+        <div class="section-heading">
+            <div class="small-ai-icon">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <div>
+                <h2>StudySense AI Tutor</h2>
+                <p>Your personal programming mentor</p>
+            </div>
+            <span class="online-status">
+                <span></span> Online
+            </span>
+        </div>
+
+        <button class="clear-button" onclick="clearChat()">
+            <i class="fa-solid fa-trash"></i> Clear
+        </button>
+    </div>
+
+    <div class="tutor-layout">
+        <!-- CHAT -->
+        <div class="chat-panel">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message ai-message">
+                    <div class="message-avatar">
                         <i class="fa-solid fa-robot"></i>
                     </div>
 
-                    <div class="mode-content">
-
-                        <span class="mode-number">01</span>
-
-                        <h2>AI Tutor</h2>
-
-                        <p>
-                            Ask anything about programming and get
-                            clear, beginner-friendly explanations,
-                            examples and guidance.
-                        </p>
-
-                        <div class="feature-list">
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Concept explanations
-                            </span>
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Debugging help
-                            </span>
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Step-by-step guidance
-                            </span>
-
+                    <div class="message-content">
+                        <span class="message-name">StudySense AI</span>
+                        <div class="bubble">
+                            <p>Hey! 👋 I'm your StudySense AI Tutor.</p>
+                            <p>
+                                You can ask me about programming
+                                concepts, errors, algorithms,
+                                syntax or anything you're
+                                currently learning.
+                            </p>
+                            <p>What would you like to learn today?</p>
                         </div>
-
                     </div>
+                </div>
+            </div>
 
-                    <button class="mode-button">
-                        Start Learning
-                        <i class="fa-solid fa-arrow-right"></i>
+            <!-- QUICK QUESTIONS -->
+            <div class="quick-questions">
+                <button onclick="quickAsk('Explain Python loops simply')">
+                    <i class="fa-solid fa-repeat"></i> Explain loops
+                </button>
+                <button onclick="quickAsk('What is a function in Python?')">
+                    <i class="fa-solid fa-puzzle-piece"></i> Explain functions
+                </button>
+                <button onclick="quickAsk('How do I debug Python code?')">
+                    <i class="fa-solid fa-bug"></i> Debugging
+                </button>
+            </div>
+
+            <!-- INPUT -->
+            <div class="chat-input-area">
+                <textarea id="chatInput" placeholder="Ask your tutor anything..." rows="1"></textarea>
+                <button id="sendMessage">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+
+            <div class="input-hint">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                StudySense AI can explain, guide and debug your code.
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <aside class="tutor-side-panel">
+            <div class="side-card">
+                <div class="side-card-title">
+                    <i class="fa-solid fa-lightbulb"></i> Learning Tip
+                </div>
+                <p>
+                    Don't just memorize code. Try to understand
+                    why it works. Ask the tutor to explain any
+                    line you're unsure about.
+                </p>
+            </div>
+
+            <div class="side-card">
+                <div class="side-card-title">
+                    <i class="fa-solid fa-graduation-cap"></i> What I can help with
+                </div>
+                <div class="help-items">
+                    <span><i class="fa-brands fa-python"></i> Python</span>
+                    <span><i class="fa-brands fa-html5"></i> HTML</span>
+                    <span><i class="fa-brands fa-css3-alt"></i> CSS</span>
+                    <span><i class="fa-brands fa-js"></i> JavaScript</span>
+                </div>
+            </div>
+
+            <div class="side-card challenge-card">
+                <div class="challenge-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3>Want to practice?</h3>
+                <p>
+                    Switch to the Coding Workspace and
+                    practice what you've learned.
+                </p>
+                <button onclick="openMode('coding')">
+                    Open Workspace <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<!-- ================= CODING WORKSPACE ================= -->
+<section id="codingMode" class="workspace-section hidden">
+    <div class="workspace-header">
+        <button class="back-button" onclick="goBack()">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </button>
+
+        <div class="section-heading">
+            <div class="small-code-icon">
+                <i class="fa-solid fa-code"></i>
+            </div>
+            <div>
+                <h2>Coding Workspace</h2>
+                <p>Practice • Experiment • Improve</p>
+            </div>
+        </div>
+
+        <div class="language-selector">
+            <i class="fa-solid fa-code"></i>
+            <select id="languageSelect">
+                <option value="python">Python</option>
+                <option value="javascript">JavaScript</option>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="java">Java</option>
+                <option value="c">C</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="coding-layout">
+        <!-- CODE EDITOR -->
+        <div class="editor-panel">
+            <div class="editor-topbar">
+                <div class="file-info">
+                    <span class="file-dot"></span>
+                    <span id="fileName">main.py</span>
+                </div>
+
+                <div class="editor-actions">
+                    <button id="resetCode">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
                     </button>
-
-                </div>
-
-
-                <!-- CODING WORKSPACE -->
-
-                <div class="mode-card coding-card"
-                     onclick="openMode('coding')">
-
-                    <div class="mode-glow"></div>
-
-                    <div class="mode-icon blue-icon">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-
-                    <div class="mode-content">
-
-                        <span class="mode-number">02</span>
-
-                        <h2>Coding Workspace</h2>
-
-                        <p>
-                            Practice programming in an interactive
-                            workspace while StudySense analyzes your
-                            code and helps you improve it.
-                        </p>
-
-                        <div class="feature-list">
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Multiple languages
-                            </span>
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Code checking
-                            </span>
-
-                            <span>
-                                <i class="fa-solid fa-check"></i>
-                                Simpler code suggestions
-                            </span>
-
-                        </div>
-
-                    </div>
-
-                    <button class="mode-button blue-button">
-                        Open Workspace
-                        <i class="fa-solid fa-arrow-right"></i>
+                    <button id="runCode" class="run-button">
+                        <i class="fa-solid fa-play"></i> Run Code
                     </button>
-
                 </div>
-
             </div>
 
-        </section>
-
-
-        <!-- ================= AI TUTOR ================= -->
-
-        <section id="tutorMode" class="workspace-section hidden">
-
-            <div class="workspace-header">
-
-                <button class="back-button" onclick="goBack()">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    Back
-                </button>
-
-                <div class="section-heading">
-
-                    <div class="small-ai-icon">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-
-                    <div>
-                        <h2>StudySense AI Tutor</h2>
-                        <p>Your personal programming mentor</p>
-                    </div>
-
-                    <span class="online-status">
-                        <span></span>
-                        Online
-                    </span>
-
-                </div>
-
-                <button class="clear-button" onclick="clearChat()">
-                    <i class="fa-solid fa-trash"></i>
-                    Clear
-                </button>
-
-            </div>
-
-
-            <div class="tutor-layout">
-
-                <!-- CHAT -->
-
-                <div class="chat-panel">
-
-                    <div id="chatMessages" class="chat-messages">
-
-                        <div class="message ai-message">
-
-                            <div class="message-avatar">
-                                <i class="fa-solid fa-robot"></i>
-                            </div>
-
-                            <div class="message-content">
-
-                                <span class="message-name">
-                                    StudySense AI
-                                </span>
-
-                                <div class="bubble">
-
-                                    <p>
-                                        Hey! 👋 I'm your StudySense AI Tutor.
-                                    </p>
-
-                                    <p>
-                                        You can ask me about programming
-                                        concepts, errors, algorithms,
-                                        syntax or anything you're
-                                        currently learning.
-                                    </p>
-
-                                    <p>
-                                        What would you like to learn today?
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- QUICK QUESTIONS -->
-
-                    <div class="quick-questions">
-
-                        <button onclick="quickAsk('Explain Python loops simply')">
-                            <i class="fa-solid fa-repeat"></i>
-                            Explain loops
-                        </button>
-
-                        <button onclick="quickAsk('What is a function in Python?')">
-                            <i class="fa-solid fa-puzzle-piece"></i>
-                            Explain functions
-                        </button>
-
-                        <button onclick="quickAsk('How do I debug Python code?')">
-                            <i class="fa-solid fa-bug"></i>
-                            Debugging
-                        </button>
-
-                    </div>
-
-
-                    <!-- INPUT -->
-
-                    <div class="chat-input-area">
-
-                        <textarea id="chatInput"
-                                  placeholder="Ask your tutor anything..."
-                                  rows="1"></textarea>
-
-                        <button id="sendMessage">
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-
-                    </div>
-
-                    <div class="input-hint">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        StudySense AI can explain, guide and debug your code.
-                    </div>
-
-                </div>
-
-
-                <!-- RIGHT PANEL -->
-
-                <aside class="tutor-side-panel">
-
-                    <div class="side-card">
-
-                        <div class="side-card-title">
-                            <i class="fa-solid fa-lightbulb"></i>
-                            Learning Tip
-                        </div>
-
-                        <p>
-                            Don't just memorize code. Try to understand
-                            why it works. Ask the tutor to explain any
-                            line you're unsure about.
-                        </p>
-
-                    </div>
-
-
-                    <div class="side-card">
-
-                        <div class="side-card-title">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                            What I can help with
-                        </div>
-
-                        <div class="help-items">
-
-                            <span>
-                                <i class="fa-brands fa-python"></i>
-                                Python
-                            </span>
-
-                            <span>
-                                <i class="fa-brands fa-html5"></i>
-                                HTML
-                            </span>
-
-                            <span>
-                                <i class="fa-brands fa-css3-alt"></i>
-                                CSS
-                            </span>
-
-                            <span>
-                                <i class="fa-brands fa-js"></i>
-                                JavaScript
-                            </span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="side-card challenge-card">
-
-                        <div class="challenge-icon">
-                            <i class="fa-solid fa-bolt"></i>
-                        </div>
-
-                        <h3>Want to practice?</h3>
-
-                        <p>
-                            Switch to the Coding Workspace and
-                            practice what you've learned.
-                        </p>
-
-                        <button onclick="openMode('coding')">
-                            Open Workspace
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-
-                    </div>
-
-                </aside>
-
-            </div>
-
-        </section>
-
-
-        <!-- ================= CODING WORKSPACE ================= -->
-
-        <section id="codingMode" class="workspace-section hidden">
-
-            <div class="workspace-header">
-
-                <button class="back-button" onclick="goBack()">
-                    <i class="fa-solid fa-arrow-left"></i>
-                    Back
-                </button>
-
-                <div class="section-heading">
-
-                    <div class="small-code-icon">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-
-                    <div>
-                        <h2>Coding Workspace</h2>
-                        <p>Practice • Experiment • Improve</p>
-                    </div>
-
-                </div>
-
-                <div class="language-selector">
-
-                    <i class="fa-solid fa-code"></i>
-
-                    <select id="languageSelect">
-
-                        <option value="python">Python</option>
-                        <option value="javascript">JavaScript</option>
-                        <option value="html">HTML</option>
-                        <option value="css">CSS</option>
-                        <option value="java">Java</option>
-                        <option value="c">C</option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-
-            <div class="coding-layout">
-
-                <!-- CODE EDITOR -->
-
-                <div class="editor-panel">
-
-                    <div class="editor-topbar">
-
-                        <div class="file-info">
-
-                            <span class="file-dot"></span>
-
-                            <span id="fileName">
-                                main.py
-                            </span>
-
-                        </div>
-
-                        <div class="editor-actions">
-
-                            <button id="resetCode">
-                                <i class="fa-solid fa-rotate-left"></i>
-                                Reset
-                            </button>
-
-                            <button id="runCode" class="run-button">
-                                <i class="fa-solid fa-play"></i>
-                                Run Code
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="editor">
-
-                        <div class="line-numbers" id="lineNumbers">
-                            1
-                        </div>
-
-                        <textarea id="codeEditor"
-                                  spellcheck="false"># Write your Python code here
+            <div class="editor">
+                <div class="line-numbers" id="lineNumbers">1</div>
+                <textarea id="codeEditor" spellcheck="false"># Write your Python code here
 
 name = input("Enter your name: ")
 print("Hello", name)</textarea>
-
-                    </div>
-
-
-                    <div class="editor-footer">
-
-                        <span>
-                            <i class="fa-solid fa-circle-info"></i>
-                            Write your code and ask StudySense to improve it.
-                        </span>
-
-                        <span id="cursorPosition">
-                            Ln 1, Col 1
-                        </span>
-
-                    </div>
-
-                </div>
-
-
-                <!-- AI CODE ASSISTANT -->
-
-                <aside class="code-ai-panel">
-
-                    <div class="code-ai-header">
-
-                        <div class="code-ai-avatar">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                        </div>
-
-                        <div>
-                            <h3>AI Code Coach</h3>
-                            <p>Learn while you code</p>
-                        </div>
-
-                    </div>
-
-
-                    <div class="coach-intro">
-
-                        <i class="fa-solid fa-brain"></i>
-
-                        <h3>
-                            Your code can be better.
-                        </h3>
-
-                        <p>
-                            Write your solution first. I'll help you
-                            understand errors and find simpler ways
-                            to solve the problem.
-                        </p>
-
-                    </div>
-
-
-                    <div class="coach-actions">
-
-                        <button id="checkCode">
-
-                            <span>
-                                <i class="fa-solid fa-magnifying-glass"></i>
-                            </span>
-
-                            Check My Code
-
-                        </button>
-
-                        <button id="simplifyCode">
-
-                            <span>
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </span>
-
-                            Find Simpler Way
-
-                        </button>
-
-                        <button id="explainCode">
-
-                            <span>
-                                <i class="fa-solid fa-book-open"></i>
-                            </span>
-
-                            Explain My Code
-
-                        </button>
-
-                        <button id="getHint">
-
-                            <span>
-                                <i class="fa-solid fa-lightbulb"></i>
-                            </span>
-
-                            Give Me a Hint
-
-                        </button>
-
-                    </div>
-
-
-                    <div id="coachResponse" class="coach-response">
-
-                        <div class="response-placeholder">
-
-                            <i class="fa-solid fa-comments"></i>
-
-                            <p>
-                                Your AI feedback will appear here.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </aside>
-
             </div>
 
+            <div class="editor-footer">
+                <span>
+                    <i class="fa-solid fa-circle-info"></i>
+                    Write your code and ask StudySense to improve it.
+                </span>
+                <span id="cursorPosition">Ln 1, Col 1</span>
+            </div>
+        </div>
 
-            <!-- OUTPUT -->
-
-            <div class="output-panel">
-
-                <div class="output-header">
-
-                    <span>
-                        <i class="fa-solid fa-terminal"></i>
-                        Output
-                    </span>
-
-                    <button id="clearOutput">
-                        Clear
-                    </button>
-
+        <!-- AI CODE ASSISTANT -->
+        <aside class="code-ai-panel">
+            <div class="code-ai-header">
+                <div class="code-ai-avatar">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
                 </div>
-
-                <pre id="codeOutput">Run your code to see the output here...</pre>
-
+                <div>
+                    <h3>AI Code Coach</h3>
+                    <p>Learn while you code</p>
+                </div>
             </div>
 
-        </section>
+            <div class="coach-intro">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Your code can be better.</h3>
+                <p>
+                    Write your solution first. I'll help you
+                    understand errors and find simpler ways
+                    to solve the problem.
+                </p>
+            </div>
 
-    </main>
+            <div class="coach-actions">
+                <button id="checkCode">
+                    <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                    Check My Code
+                </button>
+                <button id="simplifyCode">
+                    <span><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+                    Find Simpler Way
+                </button>
+                <button id="explainCode">
+                    <span><i class="fa-solid fa-book-open"></i></span>
+                    Explain My Code
+                </button>
+                <button id="getHint">
+                    <span><i class="fa-solid fa-lightbulb"></i></span>
+                    Give Me a Hint
+                </button>
+            </div>
 
-</div>
+            <div id="coachResponse" class="coach-response">
+                <div class="response-placeholder">
+                    <i class="fa-solid fa-comments"></i>
+                    <p>Your AI feedback will appear here.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
 
+    <!-- OUTPUT -->
+    <div class="output-panel">
+        <div class="output-header">
+            <span>
+                <i class="fa-solid fa-terminal"></i> Output
+            </span>
+            <button id="clearOutput">Clear</button>
+        </div>
+        <pre id="codeOutput">Run your code to see the output here...</pre>
+    </div>
+</section>
+{% endblock %}
 
+{% block extra_js %}
 <script src="{{ url_for('static', filename='js/ai_tutor.js') }}"></script>
-
-</body>
-</html>
+{% endblock %}

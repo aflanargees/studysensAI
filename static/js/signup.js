@@ -137,41 +137,41 @@ confirmPassword.addEventListener("input",()=>{
 /* ==========================================
    FORM SUBMIT
 ========================================== */
+/* ==========================================
+   FORM SUBMIT
+========================================== */
 
-const form=document.getElementById("signupForm");
+const form = document.getElementById("signupForm");
 
-form.addEventListener("submit",(e)=>{
+form.addEventListener("submit", (e) => {
 
-    e.preventDefault();
+    // Validate password confirmation
+    if (password.value !== confirmPassword.value) {
 
-    if(password.value!==confirmPassword.value){
+        e.preventDefault();
 
         alert("Passwords do not match!");
 
         return;
-
     }
 
-    if(password.value.length<8){
+    // Validate password length
+    if (password.value.length < 8) {
+
+        e.preventDefault();
 
         alert("Password should contain at least 8 characters.");
 
         return;
-
     }
 
-    const button=document.querySelector(".signup-btn");
+    // Show loading animation
+    const button = document.querySelector(".signup-btn");
 
-    button.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
 
-    button.disabled=true;
+    button.disabled = true;
 
-    setTimeout(()=>{
-
-        alert("🎉 Account Created Successfully!");
-
-        window.location.href="/login";
-
-    },1800);
-
+    // Allow the form to submit to Flask
 });

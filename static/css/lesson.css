@@ -1,107 +1,4 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: "Poppins", sans-serif;
-    background: #0b1120;
-    color: #f8fafc;
-    min-height: 100vh;
-    transition: 0.3s;
-}
-
-/* ================= SIDEBAR ================= */
-
-.sidebar {
-    position: fixed;
-    width: 245px;
-    height: 100vh;
-    left: 0;
-    top: 0;
-    background: #0f172a;
-    border-right: 1px solid #1e293b;
-    padding: 25px 16px;
-    display: flex;
-    flex-direction: column;
-    z-index: 100;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 20px;
-    font-weight: 700;
-    padding: 5px 12px 40px;
-}
-
-.logo i {
-    color: #818cf8;
-}
-
-.logo b {
-    color: #6366f1;
-}
-
-.sidebar nav {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.sidebar nav a,
-.logout a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 13px 15px;
-    border-radius: 11px;
-    text-decoration: none;
-    color: #94a3b8;
-    font-size: 13px;
-    transition: 0.3s;
-}
-
-.sidebar nav a:hover,
-.logout a:hover {
-    background: #1e293b;
-    color: white;
-}
-
-.sidebar nav a.active {
-    background: linear-gradient(135deg, #6366f1, #7c3aed);
-    color: white;
-    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.25);
-}
-
-.sidebar nav i,
-.logout i {
-    width: 20px;
-    text-align: center;
-}
-
-.logout {
-    margin-top: auto;
-}
-
-/* ================= MAIN ================= */
-
-.main {
-    margin-left: 245px;
-    padding: 0 38px 60px;
-}
-
-/* ================= TOPBAR ================= */
-
-.topbar {
-    height: 78px;
-    border-bottom: 1px solid #1e293b;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+/* ================= BREADCRUMB ================= */
 
 .breadcrumb {
     display: flex;
@@ -122,56 +19,6 @@ body {
 
 .breadcrumb strong {
     color: #cbd5e1;
-}
-
-.top-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.top-btn {
-    width: 39px;
-    height: 39px;
-    border: 1px solid #273449;
-    border-radius: 10px;
-    background: #111c31;
-    color: #cbd5e1;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.top-btn:hover {
-    background: #6366f1;
-    color: white;
-}
-
-.user {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-left: 8px;
-}
-
-.user img {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.user div {
-    display: flex;
-    flex-direction: column;
-}
-
-.user strong {
-    font-size: 12px;
-}
-
-.user small {
-    color: #64748b;
-    font-size: 10px;
 }
 
 /* ================= HERO ================= */
@@ -1030,38 +877,7 @@ body {
     margin: 0 7px;
 }
 
-/* ================= LIGHT MODE ================= */
-
-body.light-mode {
-    background: #f3f4f6;
-    color: #111827;
-}
-
-body.light-mode .sidebar {
-    background: white;
-    border-color: #e5e7eb;
-}
-
-body.light-mode .sidebar nav a,
-body.light-mode .logout a {
-    color: #64748b;
-}
-
-body.light-mode .sidebar nav a:hover,
-body.light-mode .logout a:hover {
-    background: #f1f5f9;
-    color: #111827;
-}
-
-body.light-mode .topbar {
-    border-color: #e5e7eb;
-}
-
-body.light-mode .top-btn {
-    background: white;
-    border-color: #e5e7eb;
-    color: #475569;
-}
+/* ================= LIGHT MODE (Lesson Only) ================= */
 
 body.light-mode .lesson-hero {
     background: linear-gradient(135deg, #eef2ff, #f5f3ff);
@@ -1132,19 +948,9 @@ body.light-mode .breadcrumb strong {
     color: #475569;
 }
 
-/* ================= RESPONSIVE ================= */
+/* ================= RESPONSIVE (Lesson Only) ================= */
 
 @media (max-width: 1000px) {
-
-    .sidebar {
-        width: 210px;
-    }
-
-    .main {
-        margin-left: 210px;
-        padding: 0 25px 50px;
-    }
-
     .learning-grid {
         grid-template-columns: 1fr;
     }
@@ -1156,48 +962,9 @@ body.light-mode .breadcrumb strong {
     .lesson-hero h1 {
         font-size: 32px;
     }
-
 }
 
 @media (max-width: 750px) {
-
-    .sidebar {
-        width: 70px;
-        padding: 25px 9px;
-    }
-
-    .logo {
-        justify-content: center;
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .logo span,
-    .logo b,
-    .sidebar nav span,
-    .logout span {
-        display: none;
-    }
-
-    .logo i {
-        font-size: 24px;
-    }
-
-    .sidebar nav a,
-    .logout a {
-        justify-content: center;
-        padding: 13px;
-    }
-
-    .main {
-        margin-left: 70px;
-        padding: 0 16px 40px;
-    }
-
-    .user div {
-        display: none;
-    }
-
     .breadcrumb span,
     .breadcrumb i:nth-of-type(2) {
         display: none;
@@ -1218,11 +985,9 @@ body.light-mode .breadcrumb strong {
     .world-grid {
         grid-template-columns: 1fr 1fr;
     }
-
 }
 
 @media (max-width: 500px) {
-
     .world-grid {
         grid-template-columns: 1fr;
     }
@@ -1260,7 +1025,6 @@ body.light-mode .breadcrumb strong {
     .reward {
         margin-left: 0;
     }
-
 }
 
 /* ================= INTERACTIVE TRY ================= */
@@ -1667,7 +1431,6 @@ body.light-mode .final-challenge {
 /* RESPONSIVE */
 
 @media (max-width: 700px) {
-
     .code-explanation {
         grid-template-columns: 1fr;
     }
@@ -1676,8 +1439,8 @@ body.light-mode .final-challenge {
         flex-direction: column;
         align-items: flex-start;
     }
-
 }
+
 /* ================= NAME CODING CHALLENGE ================= */
 
 .name-mission {
@@ -1970,6 +1733,7 @@ body.light-mode .hint-box p {
 body.light-mode .assignment-success {
     background: #f0fdf4;
 }
+
 /* ================= QUIZ SYSTEM ================= */
 
 .quiz-card {
@@ -2032,11 +1796,7 @@ body.light-mode .assignment-success {
 #questionProgress {
     width: 20%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        #6366f1,
-        #a855f7
-    );
+    background: linear-gradient(90deg, #6366f1, #a855f7);
     transition: width 0.4s ease;
 }
 
@@ -2215,17 +1975,12 @@ body.light-mode .assignment-success {
     height: 85px;
     margin: auto;
     border-radius: 50%;
-    background: linear-gradient(
-        135deg,
-        #f59e0b,
-        #f97316
-    );
+    background: linear-gradient(135deg, #f59e0b, #f97316);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 37px;
-    box-shadow:
-        0 0 40px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 0 40px rgba(245, 158, 11, 0.3);
     animation: float 2s infinite;
 }
 
@@ -2300,7 +2055,6 @@ body.light-mode .question-bar {
 /* MOBILE */
 
 @media (max-width: 650px) {
-
     .answer-options {
         grid-template-columns: 1fr;
     }
@@ -2313,7 +2067,6 @@ body.light-mode .question-bar {
     .quiz-xp {
         font-size: 9px;
     }
-
 }
 
 .completion-message {
@@ -2374,17 +2127,11 @@ body.light-mode .question-bar {
     align-items: center;
     justify-content: center;
     gap: 10px;
-
     padding: 13px 24px;
-
     border-radius: 12px;
-
     text-decoration: none;
-
     font-weight: 600;
-
     cursor: pointer;
-
     transition: 0.3s ease;
 }
 
@@ -2402,8 +2149,6 @@ body.light-mode .question-bar {
     min-height: 650px;
 }
 
-/* Celebration background */
-
 #complete::before,
 #complete::after {
     content: "";
@@ -2416,11 +2161,7 @@ body.light-mode .question-bar {
 #complete::before {
     width: 500px;
     height: 500px;
-    background: radial-gradient(
-        circle,
-        rgba(124, 92, 255, 0.18),
-        transparent 70%
-    );
+    background: radial-gradient(circle, rgba(124, 92, 255, 0.18), transparent 70%);
     top: -200px;
     left: -180px;
     animation: glowFloat 5s ease-in-out infinite;
@@ -2429,11 +2170,7 @@ body.light-mode .question-bar {
 #complete::after {
     width: 450px;
     height: 450px;
-    background: radial-gradient(
-        circle,
-        rgba(186, 92, 255, 0.15),
-        transparent 70%
-    );
+    background: radial-gradient(circle, rgba(186, 92, 255, 0.15), transparent 70%);
     right: -180px;
     bottom: -150px;
     animation: glowFloat 6s ease-in-out infinite reverse;
@@ -2449,9 +2186,6 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Main completion card */
-
 .completion-card {
     position: relative;
     z-index: 2;
@@ -2459,26 +2193,13 @@ body.light-mode .question-bar {
     padding: 65px 50px 55px;
     border-radius: 32px;
     overflow: hidden;
-
     background:
-        radial-gradient(
-            circle at 50% 0%,
-            rgba(125, 92, 255, 0.22),
-            transparent 40%
-        ),
-        linear-gradient(
-            135deg,
-            #111a35,
-            #171b3d 50%,
-            #241746
-        );
-
+        radial-gradient(circle at 50% 0%, rgba(125, 92, 255, 0.22), transparent 40%),
+        linear-gradient(135deg, #111a35, #171b3d 50%, #241746);
     border: 1px solid rgba(255, 255, 255, 0.12);
-
     box-shadow:
         0 30px 80px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
     animation: completionAppear 0.8s ease forwards;
 }
 
@@ -2494,30 +2215,18 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Trophy */
-
 .completion-icon {
     width: 105px;
     height: 105px;
     margin: 0 auto 25px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
-
-    background: linear-gradient(
-        135deg,
-        #7055ff,
-        #b05cff
-    );
-
+    background: linear-gradient(135deg, #7055ff, #b05cff);
     box-shadow:
         0 0 0 12px rgba(124, 92, 255, 0.08),
         0 0 50px rgba(144, 88, 255, 0.55);
-
     animation:
         trophyFloat 2.5s ease-in-out infinite,
         trophyGlow 2s ease-in-out infinite alternate;
@@ -2563,27 +2272,16 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Completion label */
-
 .completion-label {
     display: inline-block;
-
     padding: 8px 18px;
-
     border-radius: 30px;
-
     background: rgba(124, 92, 255, 0.13);
-
     border: 1px solid rgba(150, 120, 255, 0.4);
-
     color: #bcaeff;
-
     font-size: 12px;
     font-weight: 700;
-
     letter-spacing: 1.5px;
-
     animation: labelAppear 0.8s ease 0.3s both;
 }
 
@@ -2599,31 +2297,17 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Main title */
-
 .completion-card h1 {
     margin: 22px 0 5px;
-
     font-size: clamp(42px, 6vw, 68px);
-
     font-weight: 800;
-
     line-height: 1.05;
-
     color: white;
-
     animation: titleAppear 0.8s ease 0.4s both;
 }
 
 .completion-card h1::first-line {
-    background: linear-gradient(
-        90deg,
-        #ffffff,
-        #c7a4ff,
-        #8f7cff
-    );
-
+    background: linear-gradient(90deg, #ffffff, #c7a4ff, #8f7cff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -2640,19 +2324,12 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Python Complete */
-
 .completion-card > p {
     max-width: 700px;
     margin: 15px auto 30px;
-
     color: #b8c0d8;
-
     font-size: 16px;
-
     line-height: 1.8;
-
     animation: fadeUp 0.8s ease 0.55s both;
 }
 
@@ -2668,51 +2345,30 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Stats */
-
 .completion-stats {
     max-width: 700px;
-
     margin: 0 auto 35px;
-
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-
     gap: 15px;
 }
 
 .completion-stats > div {
     padding: 20px 15px;
-
     border-radius: 18px;
-
     background: rgba(255, 255, 255, 0.055);
-
     border: 1px solid rgba(255, 255, 255, 0.09);
-
     transition: 0.3s ease;
-
     animation: statPop 0.6s ease both;
 }
 
-.completion-stats > div:nth-child(1) {
-    animation-delay: 0.7s;
-}
-
-.completion-stats > div:nth-child(2) {
-    animation-delay: 0.85s;
-}
-
-.completion-stats > div:nth-child(3) {
-    animation-delay: 1s;
-}
+.completion-stats > div:nth-child(1) { animation-delay: 0.7s; }
+.completion-stats > div:nth-child(2) { animation-delay: 0.85s; }
+.completion-stats > div:nth-child(3) { animation-delay: 1s; }
 
 .completion-stats > div:hover {
     transform: translateY(-6px);
-
     background: rgba(124, 92, 255, 0.12);
-
     border-color: rgba(160, 130, 255, 0.35);
 }
 
@@ -2730,94 +2386,55 @@ body.light-mode .question-bar {
 
 .completion-stats strong {
     display: block;
-
     font-size: 27px;
-
     color: #a98cff;
-
     margin-bottom: 5px;
 }
 
 .completion-stats span {
     color: #9da7c1;
-
     font-size: 13px;
 }
 
-
-/* Skills */
-
 .skills-earned {
     max-width: 850px;
-
     margin: 0 auto 35px;
 }
 
 .skills-earned h3 {
     color: white;
-
     font-size: 18px;
-
     margin-bottom: 18px;
 }
 
 .skill-list {
     display: flex;
-
     flex-wrap: wrap;
-
     justify-content: center;
-
     gap: 10px;
 }
 
 .skill-list span {
     padding: 10px 15px;
-
     border-radius: 30px;
-
     color: #d8d2ff;
-
     background: rgba(124, 92, 255, 0.1);
-
     border: 1px solid rgba(142, 119, 255, 0.22);
-
     font-size: 13px;
-
     transition: all 0.3s ease;
-
     animation: skillPop 0.5s ease both;
 }
 
-.skill-list span:nth-child(1) {
-    animation-delay: 1.1s;
-}
-
-.skill-list span:nth-child(2) {
-    animation-delay: 1.2s;
-}
-
-.skill-list span:nth-child(3) {
-    animation-delay: 1.3s;
-}
-
-.skill-list span:nth-child(4) {
-    animation-delay: 1.4s;
-}
-
-.skill-list span:nth-child(5) {
-    animation-delay: 1.5s;
-}
-
-.skill-list span:nth-child(6) {
-    animation-delay: 1.6s;
-}
+.skill-list span:nth-child(1) { animation-delay: 1.1s; }
+.skill-list span:nth-child(2) { animation-delay: 1.2s; }
+.skill-list span:nth-child(3) { animation-delay: 1.3s; }
+.skill-list span:nth-child(4) { animation-delay: 1.4s; }
+.skill-list span:nth-child(5) { animation-delay: 1.5s; }
+.skill-list span:nth-child(6) { animation-delay: 1.6s; }
 
 .skill-list span:hover {
     transform: translateY(-4px);
-
     background: rgba(124, 92, 255, 0.2);
-
     border-color: rgba(170, 140, 255, 0.5);
 }
 
@@ -2833,93 +2450,54 @@ body.light-mode .question-bar {
     }
 }
 
-
-/* Buttons */
-
 .completion-actions {
     display: flex;
-
     justify-content: center;
-
     gap: 14px;
-
     flex-wrap: wrap;
 }
 
 .completion-actions .next-btn {
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 9px;
-
     min-width: 210px;
-
     padding: 14px 22px;
-
     border-radius: 14px;
-
-    background: linear-gradient(
-        135deg,
-        #7055ff,
-        #a14fff
-    );
-
+    background: linear-gradient(135deg, #7055ff, #a14fff);
     color: white;
-
     text-decoration: none;
-
     font-weight: 600;
-
-    box-shadow:
-        0 10px 30px rgba(111, 79, 255, 0.35);
-
+    box-shadow: 0 10px 30px rgba(111, 79, 255, 0.35);
     transition: all 0.3s ease;
 }
 
 .completion-actions .next-btn:hover {
     transform: translateY(-4px);
-
-    box-shadow:
-        0 15px 40px rgba(111, 79, 255, 0.55);
+    box-shadow: 0 15px 40px rgba(111, 79, 255, 0.55);
 }
 
 .completion-actions .secondary-btn {
     display: inline-flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 9px;
-
     min-width: 190px;
-
     padding: 14px 22px;
-
     border-radius: 14px;
-
     color: #c5baff;
-
     text-decoration: none;
-
     font-weight: 600;
-
     background: rgba(255, 255, 255, 0.05);
-
     border: 1px solid rgba(255, 255, 255, 0.12);
-
     transition: all 0.3s ease;
 }
 
 .completion-actions .secondary-btn:hover {
     transform: translateY(-4px);
-
     background: rgba(255, 255, 255, 0.09);
 }
-
 
 /* =====================================================
    CONFETTI
@@ -2927,45 +2505,31 @@ body.light-mode .question-bar {
 
 .confetti {
     position: fixed;
-
     width: 10px;
     height: 16px;
-
     top: -30px;
-
     z-index: 99999;
-
     pointer-events: none;
-
-    animation:
-        confettiFall linear forwards;
+    animation: confettiFall linear forwards;
 }
 
 @keyframes confettiFall {
-
     0% {
-        transform:
-            translateY(0)
-            rotate(0deg);
+        transform: translateY(0) rotate(0deg);
         opacity: 1;
     }
 
     100% {
-        transform:
-            translateY(110vh)
-            rotate(720deg);
+        transform: translateY(110vh) rotate(720deg);
         opacity: 0;
     }
-
 }
-
 
 /* =====================================================
    RESPONSIVE
 ===================================================== */
 
 @media (max-width: 700px) {
-
     .completion-card {
         padding: 45px 20px;
     }
@@ -2982,5 +2546,4 @@ body.light-mode .question-bar {
         width: 85px;
         height: 85px;
     }
-
 }

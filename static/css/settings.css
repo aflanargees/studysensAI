@@ -1,15 +1,7 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #f3f4f6;
-    color: #111827;
-    overflow-x: hidden;
-}
+/* =========================================
+   STUDYSENSE SETTINGS (Page-specific CSS)
+   Layout/sidebar/topbar come from base.html
+========================================= */
 
 button,
 input,
@@ -21,125 +13,15 @@ button {
     cursor: pointer;
 }
 
-
 /* ================================
-   LAYOUT
+   PAGE TITLE
 ================================ */
-
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/* ================================
-   SIDEBAR
-================================ */
-
-.sidebar {
-    width: 270px;
-    background: #ffffff;
-    border-right: 1px solid #e5e7eb;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px 20px;
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex-shrink: 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.logo i {
-    font-size: 30px;
-    color: #6366f1;
-}
-
-.logo h2 {
-    font-size: 22px;
-    color: #111827;
-    font-weight: 600;
-}
-
-.menu {
-    list-style: none;
-}
-
-.menu li {
-    margin: 10px 0;
-}
-
-.menu li a {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: #334155;
-    text-decoration: none;
-    padding: 14px 18px;
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.menu li a i {
-    width: 20px;
-    text-align: center;
-}
-
-.menu li:hover a {
-    background: #f1f5f9;
-}
-
-.menu .active a {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: #ffffff;
-}
-
-.logout a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    background: #ef4444;
-}
-
-
-/* ================================
-   MAIN
-================================ */
-
-.main {
-    flex: 1;
-    padding: 30px 35px;
-    min-width: 0;
-}
-
-
-/* ================================
-   TOPBAR
-================================ */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-}
 
 .page-title {
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-bottom: 30px;
 }
 
 .title-icon {
@@ -163,36 +45,6 @@ button {
     color: #64748b;
     font-size: 13px;
     margin-top: 2px;
-}
-
-.top-icons {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.top-icons button {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    border: 1px solid #e5e7eb;
-    background: #ffffff;
-    color: #334155;
-    font-size: 17px;
-}
-
-.profile-avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: 2px solid #6366f1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #6366f1;
-    background: #ffffff;
-    font-size: 20px;
-    text-decoration: none;
 }
 
 
@@ -441,7 +293,7 @@ button {
     padding: 13px 18px;
     border-radius: 10px;
     font-size: 11px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
     transform: translateY(20px);
     opacity: 0;
     transition: .3s;
@@ -458,31 +310,9 @@ button {
    DARK MODE
 ================================ */
 
-body.dark-mode {
-    background: #0f172a;
-    color: #ffffff;
-}
-
-body.dark-mode .sidebar {
-    background: #111827;
-    border-color: rgba(255,255,255,.08);
-}
-
-body.dark-mode .logo h2 {
-    color: #ffffff;
-}
-
-body.dark-mode .menu li a {
-    color: #cbd5e1;
-}
-
-body.dark-mode .menu li:hover a {
-    background: #1e293b;
-}
-
 body.dark-mode .settings-card {
     background: #1e293b;
-    border-color: rgba(255,255,255,.06);
+    border-color: rgba(255, 255, 255, .06);
 }
 
 body.dark-mode .page-title h1,
@@ -494,16 +324,6 @@ body.dark-mode .setting-info h4 {
 body.dark-mode .page-title p,
 body.dark-mode .card-heading p {
     color: #94a3b8;
-}
-
-body.dark-mode .top-icons button {
-    background: #1e293b;
-    border-color: #334155;
-    color: #ffffff;
-}
-
-body.dark-mode .profile-avatar {
-    background: #1e293b;
 }
 
 body.dark-mode .setting-row,
@@ -550,41 +370,7 @@ body.dark-mode .settings-message {
    RESPONSIVE
 ================================ */
 
-@media (max-width: 800px) {
-
-    .sidebar {
-        width: 90px;
-        padding: 25px 12px;
-    }
-
-    .logo h2,
-    .menu span {
-        display: none;
-    }
-
-    .logo {
-        justify-content: center;
-    }
-
-    .menu li a {
-        justify-content: center;
-    }
-
-    .main {
-        padding: 25px;
-    }
-}
-
 @media (max-width: 600px) {
-
-    .sidebar {
-        display: none;
-    }
-
-    .main {
-        padding: 18px;
-    }
-
     .page-title p {
         display: none;
     }

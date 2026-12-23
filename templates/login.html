@@ -63,13 +63,31 @@
 
             <div class="card">
 
-                <h2>Welcome Back 👋</h2>
+                    <h2>Welcome Back 👋</h2>
 
-                <p class="subtitle">
-                    Login to continue your coding journey.
-                </p>
+<p class="subtitle">
+    Login to continue your coding journey.
+</p>
 
-                <form method="POST">
+<!-- Error Message -->
+{% if error %}
+<div style="color: #ef4444; background: rgba(239,68,68,0.1);
+            padding: 12px; border-radius: 10px;
+            margin-bottom: 15px;" role="alert">
+    {{ error }}
+</div>
+{% endif %}
+
+<!-- Success Message -->
+{% if success %}
+<div style="color: #10b981; background: rgba(16,185,129,0.1);
+            padding: 12px; border-radius: 10px;
+            margin-bottom: 15px;" role="status">
+    {{ success }}
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('login') }}">
 
                     <!-- EMAIL -->
                     <div class="input-box">

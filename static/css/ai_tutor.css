@@ -1,19 +1,7 @@
 /* =========================================
-   STUDYSENSE AI TUTOR
+   STUDYSENSE AI TUTOR (Page-specific CSS)
+   Layout/sidebar/topbar come from base.html
 ========================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-body {
-    background: #0f172a;
-    color: #fff;
-    overflow-x: hidden;
-}
 
 button,
 textarea,
@@ -21,142 +9,28 @@ select {
     font-family: inherit;
 }
 
-
 /* =========================================
-   MAIN LAYOUT
+   PAGE TITLE
 ========================================= */
-
-.dashboard {
-    display: flex;
-    min-height: 100vh;
-}
-
-
-/* =========================================
-   SIDEBAR
-========================================= */
-
-.sidebar {
-    width: 270px;
-    background: #111827;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 30px 20px;
-    border-right: 1px solid rgba(255,255,255,.08);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    flex-shrink: 0;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
-}
-
-.logo i {
-    font-size: 30px;
-    color: #6366f1;
-}
-
-.logo h2 {
-    font-size: 22px;
-    font-weight: 600;
-}
-
-.menu {
-    list-style: none;
-}
-
-.menu li {
-    margin: 10px 0;
-}
-
-.menu li a {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    color: #cbd5e1;
-    text-decoration: none;
-    padding: 14px 18px;
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.menu li a i {
-    width: 20px;
-    text-align: center;
-}
-
-.menu li:hover a {
-    background: #1e293b;
-    color: #fff;
-}
-
-.menu .active a {
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
-    color: white;
-}
-
-.logout a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    text-decoration: none;
-    color: white;
-    padding: 14px;
-    border-radius: 12px;
-    background: #ef4444;
-    transition: .3s;
-}
-
-.logout a:hover {
-    background: #dc2626;
-}
-
-
-/* =========================================
-   MAIN
-========================================= */
-
-.main {
-    flex: 1;
-    padding: 30px 35px;
-    min-width: 0;
-}
-
-
-/* =========================================
-   TOP BAR
-========================================= */
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
 
 .page-title {
     display: flex;
     align-items: center;
     gap: 15px;
+    margin-bottom: 30px;
 }
 
 .title-icon {
     width: 55px;
     height: 55px;
     border-radius: 16px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 23px;
-    box-shadow: 0 10px 25px rgba(99,102,241,.25);
+    color: #fff;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, .25);
 }
 
 .page-title h1 {
@@ -167,37 +41,6 @@ select {
     color: #94a3b8;
     font-size: 13px;
     margin-top: 2px;
-}
-
-.top-icons {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.top-icons button {
-    width: 46px;
-    height: 46px;
-    border: none;
-    border-radius: 50%;
-    background: #1e293b;
-    color: white;
-    cursor: pointer;
-    transition: .3s;
-    font-size: 18px;
-}
-
-.top-icons button:hover {
-    background: #6366f1;
-    transform: translateY(-2px);
-}
-
-.top-icons img {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #6366f1;
 }
 
 
@@ -212,7 +55,7 @@ select {
 .intro {
     text-align: center;
     max-width: 850px;
-    margin: 25px auto 45px;
+    margin: 15px auto 45px;
 }
 
 .intro-badge {
@@ -221,8 +64,8 @@ select {
     gap: 8px;
     padding: 8px 16px;
     border-radius: 30px;
-    background: rgba(99,102,241,.12);
-    border: 1px solid rgba(99,102,241,.3);
+    background: rgba(99, 102, 241, .12);
+    border: 1px solid rgba(99, 102, 241, .3);
     color: #a5b4fc;
     font-size: 13px;
     margin-bottom: 20px;
@@ -235,7 +78,7 @@ select {
 }
 
 .intro h1 span {
-    background: linear-gradient(135deg,#818cf8,#c084fc);
+    background: linear-gradient(135deg, #818cf8, #c084fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
@@ -255,7 +98,7 @@ select {
     max-width: 1050px;
     margin: auto;
     display: grid;
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 25px;
 }
 
@@ -263,21 +106,21 @@ select {
     position: relative;
     overflow: hidden;
     background: #1e293b;
-    border: 1px solid rgba(255,255,255,.06);
+    border: 1px solid rgba(255, 255, 255, .06);
     border-radius: 25px;
     padding: 35px;
     min-height: 420px;
     cursor: pointer;
     transition: .4s;
-    box-shadow: 0 15px 40px rgba(0,0,0,.2);
-      display: flex;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .2);
+    display: flex;
     flex-direction: column;
 }
 
 .mode-card:hover {
     transform: translateY(-8px);
-    border-color: rgba(99,102,241,.45);
-    box-shadow: 0 25px 50px rgba(99,102,241,.18);
+    border-color: rgba(99, 102, 241, .45);
+    box-shadow: 0 25px 50px rgba(99, 102, 241, .18);
 }
 
 .mode-glow {
@@ -304,17 +147,18 @@ select {
     align-items: center;
     justify-content: center;
     font-size: 30px;
+    color: #fff;
     margin-bottom: 25px;
 }
 
 .purple-icon {
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
-    box-shadow: 0 12px 30px rgba(99,102,241,.3);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, .3);
 }
 
 .blue-icon {
-    background: linear-gradient(135deg,#3b82f6,#06b6d4);
-    box-shadow: 0 12px 30px rgba(59,130,246,.25);
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, .25);
 }
 
 .mode-number {
@@ -353,16 +197,10 @@ select {
 }
 
 .mode-button {
-    position: relative;
-    left: auto;
-    bottom: auto;
-
     align-self: flex-start;
-
     margin-top: 25px;
-
     border: none;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     padding: 13px 20px;
     border-radius: 12px;
@@ -380,7 +218,7 @@ select {
 }
 
 .blue-button {
-    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
 }
 
 
@@ -442,14 +280,15 @@ select {
     width: 48px;
     height: 48px;
     border-radius: 14px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .small-code-icon {
-    background: linear-gradient(135deg,#3b82f6,#06b6d4);
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
 }
 
 .online-status {
@@ -476,7 +315,7 @@ select {
 
 .tutor-layout {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 20px;
 }
 
@@ -487,7 +326,7 @@ select {
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
 }
 
 .chat-messages {
@@ -507,7 +346,8 @@ select {
     height: 40px;
     border-radius: 12px;
     flex-shrink: 0;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -543,7 +383,7 @@ select {
 }
 
 .user-message .bubble {
-    background: linear-gradient(135deg,#6366f1,#7c3aed);
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
     border-radius: 18px 5px 18px 18px;
 }
 
@@ -620,7 +460,7 @@ select {
     height: 42px;
     border: none;
     border-radius: 12px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: white;
     cursor: pointer;
     transition: .3s;
@@ -655,7 +495,7 @@ select {
     background: #1e293b;
     border-radius: 18px;
     padding: 20px;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
 }
 
 .side-card-title {
@@ -697,14 +537,14 @@ select {
 }
 
 .challenge-card {
-    background: linear-gradient(145deg,#312e81,#1e293b);
+    background: linear-gradient(145deg, #312e81, #1e293b);
 }
 
 .challenge-icon {
     width: 42px;
     height: 42px;
     border-radius: 12px;
-    background: rgba(255,255,255,.1);
+    background: rgba(255, 255, 255, .1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -766,7 +606,7 @@ select {
 
 .coding-layout {
     display: grid;
-    grid-template-columns: minmax(0,1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     gap: 20px;
 }
 
@@ -775,7 +615,7 @@ select {
 .output-panel {
     background: #1e293b;
     border-radius: 18px;
-    border: 1px solid rgba(255,255,255,.05);
+    border: 1px solid rgba(255, 255, 255, .05);
     overflow: hidden;
 }
 
@@ -866,7 +706,7 @@ select {
 }
 
 #codeEditor::selection {
-    background: rgba(99,102,241,.35);
+    background: rgba(99, 102, 241, .35);
 }
 
 .editor-footer {
@@ -902,7 +742,8 @@ select {
     width: 43px;
     height: 43px;
     border-radius: 13px;
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -971,7 +812,7 @@ select {
     width: 29px;
     height: 29px;
     border-radius: 8px;
-    background: rgba(99,102,241,.15);
+    background: rgba(99, 102, 241, .15);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1053,40 +894,6 @@ select {
    LIGHT MODE
 ========================================= */
 
-body.light-mode {
-    background: #f3f4f6;
-    color: #111827;
-}
-
-body.light-mode .sidebar {
-    background: #ffffff;
-    border-right: 1px solid #e5e7eb;
-}
-
-body.light-mode .logo h2 {
-    color: #111827;
-}
-
-body.light-mode .menu li a {
-    color: #334155;
-}
-
-body.light-mode .menu li:hover a {
-    background: #f1f5f9;
-    color: #111827;
-}
-
-body.light-mode .menu .active a {
-    background: linear-gradient(135deg,#6366f1,#8b5cf6);
-    color: white;
-}
-
-body.light-mode .top-icons button {
-    background: #ffffff;
-    color: #111827;
-    border: 1px solid #e5e7eb;
-}
-
 body.light-mode .page-title h1,
 body.light-mode .section-heading h2,
 body.light-mode .intro h1 {
@@ -1107,7 +914,7 @@ body.light-mode .code-ai-panel,
 body.light-mode .output-panel {
     background: #ffffff;
     color: #111827;
-    box-shadow: 0 10px 30px rgba(0,0,0,.07);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
 }
 
 body.light-mode .mode-content p,
@@ -1206,7 +1013,6 @@ body.light-mode .mode-number {
 ========================================= */
 
 @keyframes fadeUp {
-
     from {
         opacity: 0;
         transform: translateY(20px);
@@ -1216,7 +1022,6 @@ body.light-mode .mode-number {
         opacity: 1;
         transform: translateY(0);
     }
-
 }
 
 
@@ -1225,7 +1030,6 @@ body.light-mode .mode-number {
 ========================================= */
 
 @media (max-width: 1100px) {
-
     .tutor-layout,
     .coding-layout {
         grid-template-columns: 1fr;
@@ -1233,35 +1037,11 @@ body.light-mode .mode-number {
 
     .tutor-side-panel {
         display: grid;
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
-
 }
 
 @media (max-width: 850px) {
-
-    .sidebar {
-        width: 90px;
-        padding: 25px 12px;
-    }
-
-    .logo h2,
-    .menu span {
-        display: none;
-    }
-
-    .logo {
-        justify-content: center;
-    }
-
-    .menu li a {
-        justify-content: center;
-    }
-
-    .main {
-        padding: 25px;
-    }
-
     .mode-grid {
         grid-template-columns: 1fr;
     }
@@ -1269,23 +1049,9 @@ body.light-mode .mode-number {
     .intro h1 {
         font-size: 36px;
     }
-
 }
 
 @media (max-width: 600px) {
-
-    .sidebar {
-        display: none;
-    }
-
-    .main {
-        padding: 18px;
-    }
-
-    .topbar {
-        margin-bottom: 25px;
-    }
-
     .page-title p {
         display: none;
     }
@@ -1297,10 +1063,6 @@ body.light-mode .mode-number {
     .mode-card {
         min-height: 450px;
         padding: 25px;
-    }
-
-    .mode-button {
-        left: 25px;
     }
 
     .tutor-side-panel {
@@ -1323,5 +1085,4 @@ body.light-mode .mode-number {
     .editor {
         min-height: 400px;
     }
-
 }

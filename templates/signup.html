@@ -146,17 +146,28 @@ Let's begin your AI learning journey.
 
 </p>
 
-<form id="signupForm">
+<!-- Error Message -->
+{% if error %}
+<div style="color: #ef4444; background: rgba(239,68,68,0.1);
+            padding: 12px; border-radius: 10px;
+            margin-bottom: 15px;" role="alert">
+    {{ error }}
+</div>
+{% endif %}
+
+<form id="signupForm" method="POST" action="{{ url_for('signup') }}">
 
 <div class="input-box">
 
 <i class="fa-solid fa-user"></i>
 
 <input
-type="text"
-id="fullname"
-placeholder="Full Name"
-required>
+    type="text"
+    id="fullname"
+    name="fullname"
+    placeholder="Full Name"
+    maxlength="100"
+    required>
 
 </div>
 
@@ -165,10 +176,12 @@ required>
 <i class="fa-solid fa-envelope"></i>
 
 <input
-type="email"
-id="email"
-placeholder="Email Address"
-required>
+    type="email"
+    id="email"
+    name="email"
+    placeholder="Email Address"
+    maxlength="150"
+    required>
 
 </div>
 
@@ -177,10 +190,12 @@ required>
 <i class="fa-solid fa-lock"></i>
 
 <input
-type="password"
-id="password"
-placeholder="Password"
-required>
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Password"
+    minlength="8"
+    required>
 
 <button
 type="button"
@@ -213,10 +228,11 @@ Password Strength
 <i class="fa-solid fa-lock"></i>
 
 <input
-type="password"
-id="confirmPassword"
-placeholder="Confirm Password"
-required>
+    type="password"
+    id="confirmPassword"
+    name="confirm_password"
+    placeholder="Confirm Password"
+    required>
 
 <button
 type="button"
@@ -232,7 +248,7 @@ class="toggle-password">
 
 <label>
 
-<input type="checkbox" required>
+<input type="checkbox" name="terms" required>
 
 I agree to the
 

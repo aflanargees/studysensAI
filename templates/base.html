@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}StudySense AI{% endblock %}</title>
+
+    <!-- Common CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='2') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Page-specific CSS -->
+     <!-- Page-specific CSS -->
+{% block extra_css %}{% endblock %}
+
+<!-- Streak and XP CSS -->
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/streak.css', v='1') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Common Sidebar -->
+    {% include 'sidebar.html' %}
+
+    <!-- Main Area -->
+    <main class="main">
+
+        <!-- Common Top Bar -->
+        <header class="topbar">
+
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                {% block search_input %}
+                <input type="text" placeholder="Search courses...">
+                {% endblock %}
+            </div>
+
+            <div class="top-icons">
+
+                <!-- Daily Streak -->
+                <div class="streak-container">
+
+                    <button id="streakBtn"
+                            class="streak-btn"
+                            type="button"
+                            title="Daily Learning Streak"
+                            aria-expanded="false"
+                            aria-controls="streakPopup">
+
+                        <i class="fa-solid fa-fire"></i>
+                        <span id="streakCount">
+                            {{ current_streak | default(0) }}
+                        </span>
+
+                    </button>
+
+                    <!-- Streak Popup -->
+                    <div id="streakPopup" class="streak-popup" hidden>
+
+                        <div class="streak-header">
+                            <i class="fa-solid fa-fire"></i>
+
+                            <h2>
+                                {{ current_streak | default(0) }} Day Streak
+                            </h2>
+
+                            <p>Keep your learning journey alive!</p>
+                        </div>
+
+                        <!-- Weekly Calendar -->
+                        <div class="streak-week">
+
+                            {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
+
+                            <div class="streak-day">
+                                <span>{{ day }}</span>
+
+                                <div class="day-circle">
+                                    <i class="fa-solid fa-fire"></i>
+                                </div>
+                            </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="streak-stats">
+
+                            <div>
+                                <span>Current Streak</span>
+                                <strong>
+                                    {{ current_streak | default(0) }} days
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Longest Streak</span>
+                                <strong>
+                                    {{ longest_streak | default(0) }} days
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <p class="streak-message">
+                            Complete a lesson or quiz today to build your streak!
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- XP Counter -->
+                <div class="xp-counter" title="Experience Points">
+                    <i class="fa-solid fa-bolt"></i>
+
+                    <span id="xpCount">
+                        {{ total_xp | default(0) }} XP
+                    </span>
+                </div>
+
+                <!-- Notifications -->
+                <button id="notificationBtn"
+                        type="button"
+                        title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle"
+                        type="button"
+                        title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Profile -->
+                <a href="{{ url_for('profile') }}" title="Profile">
+                    <img src="{{ url_for('static', filename='images/profile.png') }}"
+                         alt="Profile">
+                </a>
+
+            </div>
+
+        </header>
+
+        <!-- Page-specific Content -->
+        {% block content %}{% endblock %}
+
+    </main>
+
+</div>
+
+<!-- Common JavaScript -->
+<script src="{{ url_for('static', filename='js/base.js', v='2') }}"></script>
+
+<!-- Page-specific JavaScript -->
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>
