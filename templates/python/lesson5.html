@@ -1,148 +1,13 @@
-{% extends "base.html" %}
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 5 %}
+{% set lesson_title = "Conditional Statements" %}
+{% set lesson_description = "Learn how Python makes decisions using if, elif and else statements." %}
+{% set lesson_duration = 20 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Small steps every day lead to big results." %}
+{% block learn_content %}
 
-{% block title %}Lesson 5 | Conditional Statements{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 5</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 5
-        </span>
-
-        <h1>Conditional Statements</h1>
-
-        <p>
-            Learn how Python makes decisions using
-            <strong>if, elif and else</strong> statements.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                20 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's make decisions!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
     <div class="section-title">
         <span class="number">01</span>
         <div>
@@ -151,136 +16,49 @@
         </div>
     </div>
 
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                Conditional statements allow a Python program
-                to make decisions based on a condition.
-            </p>
-            <p>
-                Python checks whether a condition is
-                <strong>True</strong> or <strong>False</strong>
-                and then executes the appropriate code.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Think about it</strong>
-                    <p>
-                        If it is raining, you take an umbrella.
-                        Otherwise, you don't.
-                    </p>
-                </div>
-            </div>
-        </div>
+<style>.l5-chart{display:block;width:100%;max-width:420px;margin:18px auto;color:inherit}.l5-chart text{fill:currentColor;font-size:12px;text-anchor:middle;font-family:inherit}.l5-chart .terminal{fill:#8b5cf626;stroke:#8b5cf6}.l5-chart .condition{fill:#eab30820;stroke:#ca8a04}.l5-chart .yesbox{fill:#22c55e20;stroke:#16a34a}.l5-chart .nobox{fill:#ef444420;stroke:#ef4444}.l5-chart .connector{fill:none;stroke:currentColor;stroke-width:1.3}.l5-chart .yes{fill:#16a34a}.l5-chart .no{fill:#ef4444}.l5-visual{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:center}.l5-visual .example-code{min-width:0}</style><p>Conditional statements let Python choose which code to run.</p><div class="mini-lesson"><h3>1. if</h3><p>Runs the indented block only when the condition is True.</p><div class="l5-visual"><svg viewBox="0 0 340 235" role="img" aria-label="Conditional statement flowchart" class="l5-chart"><defs><marker id="l5arrow1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><rect x="125" y="5" width="90" height="30" rx="15" class="terminal"/><text x="170.0" y="24.0" class="">Start</text><path d="M170 35 V52" class="connector" marker-end="url(#l5arrow1)"/><path d="M170 52 L245 92 L170 132 L95 92 Z" class="condition"/><text x="170" y="96" class="">age ≥ 18?</text><path d="M95 92 H76 V150" class="connector" marker-end="url(#l5arrow1)"/><text x="75" y="82" class="yes">True</text><rect x="16" y="150" width="120" height="32" rx="5" class="yesbox"/><text x="76.0" y="170.0" class="">Print “Adult”</text><text x="265" y="82" class="no">False</text><path d="M76 182 V196 H170 V204" class="connector" marker-end="url(#l5arrow1)"/><path d="M245 92 H290 V196 H170 V204" class="connector" marker-end="url(#l5arrow1)"/><rect x="125" y="204" width="90" height="28" rx="15" class="terminal"/><text x="170.0" y="222.0" class="">End</text></svg><div class="example-code"><span>Python</span><pre><code>age = 20
 
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-code-branch"></i>
-            </div>
-            <h3>Conditional Keywords</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>if</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>elif</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>else</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Conditions</span></div>
-        </div>
-    </div>
+if age &gt;= 18:
+    print("Adult")</code></pre></div></div></div><div class="mini-lesson"><h3>2. if...else</h3><p>Chooses one of two branches.</p><div class="l5-visual"><svg viewBox="0 0 340 235" role="img" aria-label="Conditional statement flowchart" class="l5-chart"><defs><marker id="l5arrow2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><rect x="125" y="5" width="90" height="30" rx="15" class="terminal"/><text x="170.0" y="24.0" class="">Start</text><path d="M170 35 V52" class="connector" marker-end="url(#l5arrow2)"/><path d="M170 52 L245 92 L170 132 L95 92 Z" class="condition"/><text x="170" y="96" class="">age ≥ 18?</text><path d="M95 92 H76 V150" class="connector" marker-end="url(#l5arrow2)"/><text x="75" y="82" class="yes">True</text><rect x="16" y="150" width="120" height="32" rx="5" class="yesbox"/><text x="76.0" y="170.0" class="">Print “Adult”</text><text x="265" y="82" class="no">False</text><path d="M76 182 V196 H170 V204" class="connector" marker-end="url(#l5arrow2)"/><path d="M245 92 H264 V150" class="connector" marker-end="url(#l5arrow2)"/><rect x="204" y="150" width="120" height="32" rx="5" class="nobox"/><text x="264.0" y="170.0" class="">Print “Minor”</text><path d="M264 182 V196 H170 V204" class="connector" marker-end="url(#l5arrow2)"/><rect x="125" y="204" width="90" height="28" rx="15" class="terminal"/><text x="170.0" y="222.0" class="">End</text></svg><div class="example-code"><span>Python</span><pre><code>age = 16
 
-    <!-- BASIC EXAMPLE -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-code"></i></div>
-            <div>
-                <small>BASIC EXAMPLE</small>
-                <h2>Using an if Statement</h2>
-            </div>
-        </div>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>age = 20
-
-if age >= 18:
-    print("You are an adult")</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-user"></i>
-                <h3>age</h3>
-                <p>Stores the number 20.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-scale-balanced"></i>
-                <h3>age >= 18</h3>
-                <p>Checks whether age is at least 18.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-code-branch"></i>
-                <h3>if</h3>
-                <p>Checks the condition.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-comment"></i>
-                <h3>print()</h3>
-                <p>Displays the result.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- IF ELSE -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT CONCEPT</span>
-            <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <h3>if...else</h3>
-        <p>
-            Use <strong>else</strong> when you want Python
-            to execute another block when the condition is False.
-        </p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>age = 16
-
-if age >= 18:
+if age &gt;= 18:
     print("Adult")
 else:
-    print("Minor")</code></pre>
-        </div>
-    </div>
+    print("Minor")</code></pre></div></div></div><div class="mini-lesson"><h3>3. if...elif...else</h3><p>Checks conditions in order and runs only the first matching branch.</p><div class="l5-visual"><svg viewBox="0 0 340 340" role="img" aria-label="Conditional statement flowchart" class="l5-chart"><defs><marker id="l5arrow3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><rect x="65" y="5" width="100" height="30" rx="15" class="terminal"/><text x="115.0" y="24.0" class="">Start</text><path d="M115 35 V50" class="connector" marker-end="url(#l5arrow3)"/><path d="M115 50 L190 90 L115 130 L40 90 Z" class="condition"/><text x="115" y="94" class="">marks ≥ 90?</text><path d="M190 90 H220" class="connector" marker-end="url(#l5arrow3)"/><text x="205" y="80" class="yes">True</text><rect x="220" y="74" width="105" height="32" rx="5" class="yesbox"/><text x="272.5" y="94.0" class="">Excellent</text><path d="M115 130 V155" class="connector" marker-end="url(#l5arrow3)"/><text x="137" y="145" class="no">False</text><path d="M115 155 L190 195 L115 235 L40 195 Z" class="condition"/><text x="115" y="199" class="">marks ≥ 50?</text><path d="M190 195 H220" class="connector" marker-end="url(#l5arrow3)"/><text x="205" y="185" class="yes">True</text><rect x="220" y="179" width="105" height="32" rx="5" class="yesbox"/><text x="272.5" y="199.0" class="">Pass</text><path d="M115 235 V255" class="connector" marker-end="url(#l5arrow3)"/><text x="137" y="249" class="no">False</text><rect x="65" y="255" width="100" height="30" rx="5" class="nobox"/><text x="115.0" y="274.0" class="">Fail</text><path d="M115 285 V310" class="connector" marker-end="url(#l5arrow3)"/><path d="M325 90 H335 V300 H115 V310" class="connector" marker-end="url(#l5arrow3)"/><path d="M325 195 H335" class="connector" marker-end="url(#l5arrow3)"/><rect x="65" y="310" width="100" height="28" rx="15" class="terminal"/><text x="115.0" y="328.0" class="">End</text></svg><div class="example-code"><span>Python</span><pre><code>marks = 75
 
-    <!-- ELIF -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>MULTIPLE CONDITIONS</span>
-            <i class="fa-solid fa-code-branch"></i>
-        </div>
-        <h3>if...elif...else</h3>
-        <p>
-            Use <strong>elif</strong> when you need to check
-            more than one condition.
-        </p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>marks = 75
-
-if marks >= 90:
+if marks &gt;= 90:
     print("Excellent")
-elif marks >= 50:
+elif marks &gt;= 50:
     print("Pass")
 else:
-    print("Fail")</code></pre>
-        </div>
+    print("Fail")</code></pre></div></div></div>
+    <div class="mini-lesson"><h3>Indentation matters</h3><p>End each if, elif and else header with a colon. Indent the statements inside each branch consistently (four spaces is recommended). Python executes only the first matching branch.</p></div>
+    <div class="animation-card" id="decisionLab">
+      <div class="animation-header"><div class="animation-icon"><i class="fa-solid fa-code-branch"></i></div><div><small>INTERACTIVE SIMULATION</small><h2>Python Decision Simulator</h2></div></div>
+      <p>Choose marks and watch Python evaluate the conditions in order.</p>
+      <label for="decisionMarks">Student marks: <strong id="decisionNumber">75</strong></label>
+      <input id="decisionMarks" type="range" min="0" max="100" value="75" style="width:100%;accent-color:#8b5cf6">
+      <div class="example-code"><span>Python</span><pre><code id="decisionCode"></code></pre></div>
+      <div class="decision-flow">
+        <div id="decisionIf">if marks &gt;= 90 → Excellent <small></small></div>
+        <div id="decisionElif">elif marks &gt;= 50 → Pass <small></small></div>
+        <div id="decisionElse">else → Fail <small></small></div>
+      </div>
+      <div class="example-code"><span>Output</span><pre id="decisionOutput" aria-live="polite">Press Run to begin.</pre></div>
+      <div class="animation-controls"><button type="button" class="animation-btn" id="decisionRun">Run decision</button><button type="button" class="animation-btn secondary" id="decisionReset">Reset</button></div>
     </div>
+    <style>
+    #decisionLab .decision-flow{display:grid;gap:12px;margin:20px 0} #decisionLab .decision-flow>div{padding:16px;border:2px solid #64748b;border-radius:12px;transition:background .3s,border-color .3s,transform .3s} #decisionLab .decision-flow small{display:block;margin-top:6px;font-weight:bold} #decisionLab .checking{border-color:#a78bfa!important;transform:translateX(5px)} #decisionLab .chosen{border-color:#22c55e!important;background:rgba(34,197,94,.15)} #decisionLab .rejected{border-color:#ef4444!important} #decisionLab .skipped{opacity:.55} @media(prefers-reduced-motion:reduce){ #decisionLab .decision-flow>div{transition:none;transform:none}}
+    
+#decisionLab .example-code { background: #020617; color: #f8fafc; }
+#decisionLab .example-code span { color: #94a3b8 !important; }
+#decisionLab .example-code pre, #decisionLab .example-code code { color: #f8fafc !important; }
+#decisionLab #decisionOutput { color: #4ade80 !important; font-size: 20px; font-weight: 600; }
+</style>
 
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+{% endblock %}
+{% block try_content %}
 
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -313,7 +91,7 @@ print(age >= 18)</code></pre>
             <i class="fa-solid fa-puzzle-piece"></i>
         </div>
         <h3>Check the Age 🎯</h3>
-        <p>Create an <strong>if</strong> statement that prints <strong>"Adult"</strong> when age is 18 or above.</p>
+        <p>Set <strong>age = 20</strong>. Create an <strong>if</strong> statement that prints <strong>"Adult"</strong> when age is 18 or above.</p>
         <div class="code-editor">
             <div class="editor-bar">
                 <span><i class="fa-brands fa-python"></i> Python</span>
@@ -369,7 +147,7 @@ print(age >= 18)</code></pre>
         </div>
         <h3>Create a Grade Checker 🏆</h3>
         <p>Create a program using <strong>if, elif and else</strong>.</p>
-        <p>Use <strong>marks = 85</strong> and display:</p>
+        <p>Use <strong>marks = 85</strong>. Print "Excellent" for 90 or above, "Good" for 70 or above, and "Needs improvement" otherwise. Expected output:</p>
         <div class="target-output">Good</div>
         <div class="final-editor">
             <textarea id="gradeCode" placeholder="# Write your Python code here"></textarea>
@@ -378,15 +156,10 @@ print(age >= 18)</code></pre>
         <div id="gradeResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
 
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+{% endblock %}
+{% block practice_content %}
+
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -461,167 +234,10 @@ print(age >= 18)</code></pre>
         </div>
     </div>
 
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
 
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>KNOWLEDGE CHECK</small>
-            <h2>Conditional Statements Quiz 🧠</h2>
-        </div>
-    </div>
-
-    <div class="quiz-card">
-        <div class="quiz-top">
-            <div>
-                <span>LESSON 5 QUIZ</span>
-                <h3>Test What You Learned</h3>
-            </div>
-            <div class="quiz-xp">⭐ +50 XP</div>
-        </div>
-
-        <div class="question-progress">
-            <div class="question-count">
-                Question <strong id="questionNumber">1</strong> of 5
-            </div>
-            <div class="question-bar">
-                <div id="questionProgress"></div>
-            </div>
-        </div>
-
-        <div class="question-area">
-            <div class="question-icon"><i class="fa-solid fa-question"></i></div>
-            <h2 id="questionText">Which keyword is used to check a condition?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-        </div>
-
-        <div id="quizFeedback" class="quiz-feedback">
-            <strong id="feedbackTitle"></strong>
-            <p id="feedbackText"></p>
-        </div>
-
-        <button id="nextQuestionBtn" class="quiz-next" onclick="nextQuestion()" disabled>
-            Select an Answer <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-
-    <!-- RESULT -->
-    <div id="quizResult" class="quiz-result">
-        <div class="result-trophy">🏆</div>
-        <span>QUIZ COMPLETE</span>
-        <h2>Great Job!</h2>
-        <p id="scoreText">You scored 0 out of 5.</p>
-        <div class="score-xp">⭐ <strong id="xpEarned">0 XP</strong></div>
-        <button class="continue-complete" onclick="goToSection('complete')">
-            Continue <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-    <div class="completion">
-        <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
-        <span class="complete-label">ALMOST THERE!</span>
-        <h1>Complete Lesson 5</h1>
-        <p>Finish the lesson and continue your Python journey.</p>
-        <div class="reward-box">
-            <div><i class="fa-solid fa-star"></i> <strong>+100 XP</strong></div>
-            <div><i class="fa-solid fa-fire"></i> <strong>Keep your streak!</strong></div>
-        </div>
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i> Complete Lesson
-        </button>
-        <div id="completionMessage" class="completion-message">
-            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>🎉 Great Job!</h3>
-            <p>You completed Lesson 5: Conditional Statements.</p>
-            <div class="completion-xp"><i class="fa-solid fa-star"></i> +100 XP Earned</div>
-            <a href="/lesson/python/6" class="primary-btn">
-                Continue to Lesson 6 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     MOTIVATION
-===================================================== -->
-<div class="motivation">
-    <i class="fa-solid fa-quote-left"></i>
-    <span>Small steps every day lead to big results.</span>
-    <i class="fa-solid fa-quote-right"></i>
-</div>
 {% endblock %}
-
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const tabs = document.querySelectorAll(".nav-tab");
-const sections = document.querySelectorAll(".learning-section");
-const steps = document.querySelectorAll(".step");
-const sectionOrder = ["learn", "try", "practice", "quiz", "complete"];
-
-function goToSection(sectionName) {
-    sections.forEach(section => section.classList.remove("active-section"));
-    tabs.forEach(tab => tab.classList.remove("active"));
-    steps.forEach(step => step.classList.remove("active"));
-
-    const section = document.getElementById(sectionName);
-    if (!section) return;
-    section.classList.add("active-section");
-
-    const tab = document.querySelector(`.nav-tab[data-section="${sectionName}"]`);
-    if (tab) tab.classList.add("active");
-
-    const step = document.querySelector(`.step[data-step="${sectionName}"]`);
-    if (step) step.classList.add("active");
-
-    updateProgress(sectionName);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (sectionName === "quiz") {
-        currentQuestion = 0;
-        quizScore = 0;
-        document.querySelector(".quiz-card").style.display = "block";
-        document.querySelector(".quiz-result").classList.remove("show");
-        loadQuestion();
-    }
-}
-
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   PROGRESS
-===================================================== */
-function updateProgress(sectionName) {
-    const index = sectionOrder.indexOf(sectionName);
-    const percent = Math.round((index / (sectionOrder.length - 1)) * 100);
-    document.getElementById("progressPercent").innerText = percent + "%";
-    document.getElementById("progressFill").style.width = percent + "%";
-    steps.forEach((step, i) => {
-        if (i <= index) step.classList.add("active");
-    });
-}
-
-/* =====================================================
-   AGE CHALLENGE
-===================================================== */
 function runAgeCondition() {
     const code = document.getElementById("ageConditionCode").value.trim();
     const output = document.getElementById("ageConditionOutput");
@@ -633,11 +249,7 @@ function runAgeCondition() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("age=20") &&
-        normalized.includes("ifage>=18") &&
-        normalized.includes("print");
+    const valid = /^age\s*=\s*20\s*\nif age\s*>=\s*18:\s*\n[ \t]+print\(\s*([\'\"])Adult\1\s*\)$/.test(code);
 
     if (valid) {
         output.innerText = "Adult";
@@ -667,12 +279,7 @@ function runPassChallenge() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("marks=65") &&
-        normalized.includes("ifmarks>=50") &&
-        normalized.includes("else") &&
-        normalized.includes("print");
+    const valid = /^marks\s*=\s*65\s*\nif marks\s*>=\s*50:\s*\n[ \t]+print\(\s*([\'\"])Pass\1\s*\)\s*\nelse:\s*\n[ \t]+print\(\s*([\'\"])Fail\2\s*\)$/.test(code);
 
     if (valid) {
         output.innerText = "Pass";
@@ -702,15 +309,7 @@ function checkGradeChallenge() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("marks=85") &&
-        normalized.includes("if") &&
-        normalized.includes("elif") &&
-        normalized.includes("else") &&
-        normalized.includes("marks>=90") &&
-        normalized.includes("marks>=70") &&
-        normalized.includes("print");
+    const valid = /^marks\s*=\s*85\s*\nif marks\s*>=\s*90:\s*\n[ \t]+print\(\s*([\'\"])Excellent\1\s*\)\s*\nelif marks\s*>=\s*70:\s*\n[ \t]+print\(\s*([\'\"])Good\2\s*\)\s*\nelse:\s*\n[ \t]+print\(\s*([\'\"])Needs improvement\3\s*\)$/.test(code);
 
     if (valid) {
         result.innerHTML = "🎉 Amazing! Your grade checker is correct! <strong>+10 XP</strong>";
@@ -760,20 +359,11 @@ function runAssignment() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const hasMarks = normalized.includes("marks=75");
-    const hasIf = normalized.includes("if");
-    const hasElif = normalized.includes("elif");
-    const hasElse = normalized.includes("else");
-    const has90 = normalized.includes("marks>=90");
-    const has50 = normalized.includes("marks>=50");
-    const printCount = (code.match(/\bprint\s*\(/gi) || []).length;
-
-    if (hasMarks && hasIf && hasElif && hasElse && has90 && has50 && printCount >= 3) {
+    if (/^marks\s*=\s*75\s*\nif marks\s*>=\s*90:\s*\n[ \t]+print\(\s*([\'\"])Excellent\1\s*\)\s*\nelif marks\s*>=\s*50:\s*\n[ \t]+print\(\s*([\'\"])Pass\2\s*\)\s*\nelse:\s*\n[ \t]+print\(\s*([\'\"])Fail\3\s*\)$/.test(code)) {
         output.innerHTML = "Pass";
         output.classList.add("correct");
         success.classList.add("show");
-        document.getElementById("practiceNext").classList.add("unlocked");
+        document.getElementById("practiceNext")?.classList.add("unlocked");
     } else {
         output.innerText = "Not quite! Check your conditions and print statements.";
         output.classList.remove("correct");
@@ -786,103 +376,23 @@ function runAssignment() {
 ===================================================== */
 const quizQuestions = [
     { question: "Which keyword is used to check a condition in Python?", options: ["if", "for", "def", "print"], answer: 0, explanation: "The if keyword is used to check a condition." },
-    { question: "Which keyword runs when the if condition is False?", options: ["elif", "else", "when", "check"], answer: 1, explanation: "The else block runs when the if condition is False." },
+    { question: "Which keyword runs when the if condition is False?", options: ["elif", "else", "when", "check"], answer: 1, explanation: "The else block runs when no preceding if or elif condition is True." },
     { question: "Which keyword is used to check another condition?", options: ["else", "elif", "again", "next"], answer: 1, explanation: "The elif keyword is used to check another condition." },
     { question: "What is the result of 10 > 5?", options: ["True", "False", "10", "5"], answer: 0, explanation: "10 is greater than 5, so the result is True." },
     { question: "Which operator checks whether two values are equal?", options: ["=", "==", "!=", ">"], answer: 1, explanation: "The == operator checks whether two values are equal." }
 ];
 
-let currentQuestion = 0;
-let quizScore = 0;
-let answered = false;
 
-function loadQuestion() {
-    const question = quizQuestions[currentQuestion];
-    document.getElementById("questionNumber").innerText = currentQuestion + 1;
-    document.getElementById("questionText").innerText = question.question;
-    const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
-    document.getElementById("questionProgress").style.width = progress + "%";
+(() => {
+ const lab=document.getElementById('decisionLab');
+ if(!lab) return;
+ const marks=lab.querySelector('#decisionMarks'), out=lab.querySelector('#decisionOutput');
+ const nodes=['decisionIf','decisionElif','decisionElse'].map(id=>lab.querySelector('#'+id));
+ let timer, version=0;
+ function reset(){clearTimeout(timer);version++;nodes.forEach(n=>{n.className='';n.querySelector('small').textContent='';});out.textContent='Press Run to begin.';lab.querySelector('#decisionNumber').textContent=marks.value;lab.querySelector('#decisionCode').textContent=`marks = ${marks.value}\n\nif marks >= 90:\n    print("Excellent")\nelif marks >= 50:\n    print("Pass")\nelse:\n    print("Fail")`;}
+ function run(){reset();const token=version;const m=Number(marks.value);const chosen=m>=90?0:m>=50?1:2;function step(i){if(token!==version)return;nodes[i].className='checking';nodes[i].querySelector('small').textContent=i===2?'Fallback branch':'Checking condition...';timer=setTimeout(()=>{if(token!==version)return;const hit=i===chosen;nodes[i].className=hit?'chosen':'rejected';nodes[i].querySelector('small').textContent=hit?(i===2?'Selected fallback':'True — selected'):'False — continue';if(hit){nodes.slice(i+1).forEach(n=>{n.className='skipped';n.querySelector('small').textContent='Skipped';});out.textContent=['Excellent','Pass','Fail'][i];}else step(i+1);},650);}step(0);}
+ marks.addEventListener('input',reset);lab.querySelector('#decisionRun').addEventListener('click',run);lab.querySelector('#decisionReset').addEventListener('click',()=>{marks.value=75;reset();});reset();
+})();
 
-    const optionsContainer = document.getElementById("answerOptions");
-    optionsContainer.innerHTML = "";
-    document.getElementById("quizFeedback").classList.remove("show", "correct-feedback", "wrong-feedback");
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = true;
-    nextBtn.innerHTML = 'Select an Answer <i class="fa-solid fa-arrow-right"></i>';
-    answered = false;
-
-    question.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-option";
-        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
-        button.onclick = () => selectAnswer(index);
-        optionsContainer.appendChild(button);
-    });
-}
-
-function selectAnswer(selected) {
-    if (answered) return;
-    answered = true;
-    const question = quizQuestions[currentQuestion];
-
-    document.querySelectorAll(".answer-option").forEach((option, index) => {
-        option.disabled = true;
-        if (index === question.answer) option.classList.add("correct");
-        if (index === selected && selected !== question.answer) option.classList.add("wrong");
-    });
-
-    const feedback = document.getElementById("quizFeedback");
-    feedback.classList.add("show");
-    if (selected === question.answer) {
-        quizScore++;
-        feedback.classList.add("correct-feedback");
-        document.getElementById("feedbackTitle").innerText = "🎉 Correct!";
-    } else {
-        feedback.classList.add("wrong-feedback");
-        document.getElementById("feedbackTitle").innerText = "💡 Not quite!";
-    }
-    document.getElementById("feedbackText").innerText = question.explanation;
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = false;
-    nextBtn.innerHTML = currentQuestion === quizQuestions.length - 1
-        ? 'See My Result <i class="fa-solid fa-trophy"></i>'
-        : 'Next Question <i class="fa-solid fa-arrow-right"></i>';
-}
-
-function nextQuestion() {
-    if (!answered) return;
-    if (currentQuestion < quizQuestions.length - 1) {
-        currentQuestion++;
-        loadQuestion();
-    } else {
-        showQuizResult();
-    }
-}
-
-function showQuizResult() {
-    document.querySelector(".quiz-card").style.display = "none";
-    document.querySelector(".quiz-result").classList.add("show");
-    const percentage = Math.round((quizScore / quizQuestions.length) * 100);
-    document.getElementById("scoreText").innerText = `You scored ${quizScore} out of 5 (${percentage}%).`;
-    document.getElementById("xpEarned").innerText = `${quizScore * 10} XP`;
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-    document.querySelectorAll(".step").forEach(step => step.classList.add("active"));
-    const message = document.getElementById("completionMessage");
-    if (message) message.classList.add("show");
-}
 </script>
 {% endblock %}

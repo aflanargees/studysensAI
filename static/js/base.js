@@ -2,70 +2,130 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     /* ===========================
-       Theme Toggle
+       COMMON THEME SYSTEM
     =========================== */
 
     const themeBtn = document.getElementById("themeToggle");
-    const themeIcon = themeBtn ? themeBtn.querySelector("i") : null;
+
+    const themeIcon = themeBtn
+        ? themeBtn.querySelector("i")
+        : null;
+
+    const appearanceBtn =
+        document.getElementById("appearanceButton");
+
+    const darkModeToggle =
+        document.getElementById("darkModeToggle");
+
     const savedTheme = localStorage.getItem("theme");
 
-    // Default to light mode
-    if (savedTheme !== "dark") {
-        document.body.classList.add("light-mode");
+
+    function applyTheme(theme) {
+
+        const isLight = theme === "light";
+
+        document.body.classList.toggle("light-mode", isLight);
+
+        localStorage.setItem("theme", theme);
+
+
+        // Topbar icon
 
         if (themeIcon) {
-            themeIcon.classList.remove("fa-moon");
-            themeIcon.classList.add("fa-sun");
+
+            themeIcon.classList.toggle("fa-sun", isLight);
+            themeIcon.classList.toggle("fa-moon", !isLight);
+
         }
 
-    } else {
-        document.body.classList.remove("light-mode");
 
-        if (themeIcon) {
-            themeIcon.classList.remove("fa-sun");
-            themeIcon.classList.add("fa-moon");
+        // Profile Appearance button
+
+        if (appearanceBtn) {
+
+            appearanceBtn.textContent =
+                isLight ? "Dark" : "Light";
+
         }
+
+
+        // Settings Dark Mode switch
+
+        if (darkModeToggle) {
+
+            darkModeToggle.checked = !isLight;
+
+        }
+
     }
+
+
+    function toggleTheme() {
+
+        const isLight =
+            document.body.classList.contains("light-mode");
+
+        applyTheme(isLight ? "dark" : "light");
+
+    }
+
+
+    // Load saved theme
+
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+
+    // Topbar button
 
     if (themeBtn) {
 
-        themeBtn.addEventListener("click", function () {
+        themeBtn.addEventListener("click", toggleTheme);
 
-            document.body.classList.toggle("light-mode");
-
-            if (document.body.classList.contains("light-mode")) {
-
-                localStorage.setItem("theme", "light");
-
-                if (themeIcon) {
-                    themeIcon.classList.remove("fa-moon");
-                    themeIcon.classList.add("fa-sun");
-                }
-
-            } else {
-
-                localStorage.setItem("theme", "dark");
-
-                if (themeIcon) {
-                    themeIcon.classList.remove("fa-sun");
-                    themeIcon.classList.add("fa-moon");
-                }
-            }
-        });
     }
 
+
+    // Profile button
+
+    if (appearanceBtn) {
+
+        appearanceBtn.addEventListener("click", toggleTheme);
+
+    }
+
+
+    // Settings switch
+
+    if (darkModeToggle) {
+
+        darkModeToggle.addEventListener("change", function () {
+
+            applyTheme(this.checked ? "dark" : "light");
+
+        });
+
+    }
+
+
     /* ===========================
-       Daily Streak Popup
+       DAILY STREAK POPUP
     =========================== */
 
-    const streakBtn = document.getElementById("streakBtn");
-    const streakPopup = document.getElementById("streakPopup");
+    const streakBtn =
+        document.getElementById("streakBtn");
+
+    const streakPopup =
+        document.getElementById("streakPopup");
+
 
     if (streakBtn && streakPopup) {
+
         streakPopup.hidden = true;
+
         streakBtn.setAttribute("aria-expanded", "false");
 
+
         // Open or close the popup
+
         function toggleStreakPopup() {
 
             streakPopup.hidden = !streakPopup.hidden;
@@ -74,67 +134,128 @@ document.addEventListener("DOMContentLoaded", function () {
                 "aria-expanded",
                 String(!streakPopup.hidden)
             );
+
         }
 
+
         // Close the popup
+
         function closeStreakPopup() {
 
             streakPopup.hidden = true;
 
-            streakBtn.setAttribute("aria-expanded", "false");
+            streakBtn.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
         }
 
+
         // Click on streak button
+
         streakBtn.addEventListener("click", function (event) {
 
             event.stopPropagation();
 
             toggleStreakPopup();
+
         });
 
+
         // Prevent closing when clicking inside the popup
+
         streakPopup.addEventListener("click", function (event) {
 
             event.stopPropagation();
+
         });
 
+
         // Close when clicking outside
+
         document.addEventListener("click", function (event) {
 
             if (
                 !streakPopup.contains(event.target) &&
                 !streakBtn.contains(event.target)
             ) {
+
                 closeStreakPopup();
+
             }
+
         });
+
 
         // Close when pressing Escape
+
         document.addEventListener("keydown", function (event) {
 
-            if (event.key === "Escape" && !streakPopup.hidden) {
+            if (
+                event.key === "Escape" &&
+                !streakPopup.hidden
+            ) {
 
                 closeStreakPopup();
+
                 streakBtn.focus();
+
             }
+
         });
 
+
         /* ===========================
-           Highlight Current Day
+           HIGHLIGHT CURRENT DAY (IST)
         =========================== */
 
-        const streakDays = streakPopup.querySelectorAll(".day-circle");
+        const streakDays =
+            streakPopup.querySelectorAll(".day-circle");
 
-        // JavaScript: Sunday = 0
-        // Our calendar: Monday = 0
 
-        const today = new Date().getDay();
-        const dayIndex = (today + 6) % 7;
+        const today = new Intl.DateTimeFormat("en-US", {
+
+            weekday: "short",
+
+            timeZone: "Asia/Kolkata"
+
+        }).format(new Date());
+
+
+        const weekDays = [
+
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+
+        ];
+
+
+        const dayIndex = weekDays.indexOf(today);
+
+
+        // Remove previous current-day highlighting
+
+        streakDays.forEach(day => {
+
+            day.classList.remove("today");
+
+        });
+
+
+        // Highlight today's date
 
         if (streakDays[dayIndex]) {
 
             streakDays[dayIndex].classList.add("today");
+
         }
+
     }
 
 });

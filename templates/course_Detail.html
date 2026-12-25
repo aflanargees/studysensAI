@@ -1,287 +1,122 @@
 {% extends "base.html" %}
-
 {% block title %}Python Programming | StudySense AI{% endblock %}
-
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/course_details.css') }}">
+<style>
+.lesson.completed-lesson .lesson-icon { background: #dcfce7; color: #15803d; }
+.lesson.completed-lesson .lesson-icon i { color: #15803d; }
+.lesson-completed-label { color: #16a34a; font-size: 13px; font-weight: 600; }
+</style>
 {% endblock %}
-
 {% block content %}
-<!-- ================= COURSE HEADER ================= -->
+{% set modules = [
+('Python Basics', 'Learn the fundamentals of Python programming.', [(1, 'Introduction to Python', 'Learn what Python is and write your first Python program.'), (2, 'Variables', 'Learn to store and use values in Python.'), (3, 'Data Types', 'Explore the different types of data in Python.')]),
+('Operators & Control Flow', 'Control the flow of your Python programs.', [(4, 'Operators', 'Explore arithmetic, comparison and logical operators.'), (5, 'Conditional Statements', 'Learn if, elif and else statements.'), (6, 'Loops', 'Learn for loops and while loops in Python.')]),
+('Functions', 'Organize your Python programs using functions.', [(7, 'Functions', 'Learn how to create and use functions.')]),
+('Data Structures', 'Store and organize collections of data.', [(8, 'Lists & Dictionaries', 'Work with lists and key-value pairs.'), (9, 'Tuples & Sets', 'Explore tuples and sets.')]),
+('Advanced Functions', 'Build more flexible Python functions.', [(10, 'Advanced Functions', 'Explore advanced function concepts.')]),
+('Error & File Handling', 'Handle errors and work with files.', [(11, 'Error & File Handling', 'Learn exception handling and file operations.')]),
+('Mini Project', 'Apply your Python programming skills.', [(12, 'Python Mini Project', 'Build a Student Grade Manager.')])
+] %}
 <section class="course-header">
     <div class="back-link">
-        <a href="{{ url_for('courses') }}">
-            <i class="fa-solid fa-arrow-left"></i>
-            Back to Courses
-        </a>
+        <a href="{{ url_for('courses') }}"><i class="fa-solid fa-arrow-left"></i> Back to Courses</a>
     </div>
-
     <div class="course-header-content">
-        <div class="course-icon python-icon">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
+        <div class="course-icon python-icon"><i class="fa-brands fa-python"></i></div>
         <div class="course-title">
             <span class="course-level">BEGINNER TO ADVANCED</span>
             <h1>Python Programming</h1>
-            <p>
-                Learn Python from the basics and build practical
-                programming skills step by step.
-            </p>
-
+            <p>Learn Python from the basics and build practical programming skills step by step.</p>
             <div class="course-meta">
-                <span>
-                    <i class="fa-solid fa-layer-group"></i>
-                    7 Modules
-                </span>
-                <span>
-                    <i class="fa-regular fa-clock"></i>
-                    8 Hours
-                </span>
-                <span>
-                    <i class="fa-solid fa-signal"></i>
-                    Beginner
-                </span>
+                <span><i class="fa-solid fa-layer-group"></i> 7 Modules</span>
+                <span><i class="fa-regular fa-clock"></i> 8 Hours</span>
+                <span><i class="fa-solid fa-signal"></i> Beginner</span>
             </div>
         </div>
     </div>
 </section>
-
-<!-- ================= PROGRESS ================= -->
 <section class="progress-card">
     <div class="progress-info">
         <div>
             <h3>Your Progress</h3>
-            <p>Start learning to track your progress.</p>
+            <p>{{ completed_count }} of {{ total_lessons }} lessons completed{% if course_completed %} — Course completed!{% endif %}</p>
         </div>
-        <strong>0%</strong>
+        <strong>{{ python_progress }}%</strong>
     </div>
-
     <div class="progress-bar">
-        <div class="progress-fill"></div>
+        <div class="progress-fill" data-progress="{{ python_progress }}" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ python_progress }}"></div>
     </div>
+    {% if not course_completed %}
+    <a href="{{ url_for('python_lesson_' ~ next_lesson) }}" class="start-btn" style="display:inline-flex; margin-top:16px; text-decoration:none;">{% if completed_count %}Continue Learning{% else %}Start Learning{% endif %} <i class="fa-solid fa-arrow-right"></i></a>
+    {% endif %}
 </section>
-
-<!-- ================= COURSE CONTENT ================= -->
 <section class="course-content">
     <div class="section-heading">
-        <div>
-            <h2>Course Content</h2>
-            <p>Learn step by step with lessons, assignments and quizzes.</p>
-        </div>
-        <span>7 Modules • 8 Hours</span>
+        <div><h2>Course Content</h2><p>Learn step by step with lessons, assignments and quizzes.</p></div>
+        <span>7 Modules • 12 Lessons • 8 Hours</span>
     </div>
-
-    <!-- ================= MODULE 1 ================= -->
+    {% for module_title, module_description, lessons in modules %}
     <div class="module">
         <div class="module-header" onclick="toggleModule(this)">
             <div>
-                <span class="module-number">MODULE 01</span>
-                <h3>Python Basics</h3>
-                <p>Learn the fundamentals of Python programming.</p>
+                <span class="module-number">MODULE {{ '%02d' | format(loop.index) }}</span>
+                <h3>{{ module_title }}</h3>
+                <p>{{ module_description }}</p>
             </div>
             <i class="fa-solid fa-chevron-down"></i>
         </div>
-
         <div class="lessons">
-            <!-- LESSON 1 -->
-            <div class="lesson active-lesson">
+            {% for number, title, description in lessons %}
+            {% set is_completed = number in completed_lessons %}
+            {% set is_next = number == next_lesson %}
+            <div class="lesson {% if is_completed %}completed-lesson{% elif is_next %}active-lesson{% else %}locked{% endif %}">
                 <div class="lesson-icon">
-                    <i class="fa-solid fa-play"></i>
+                    <i class="fa-solid {% if is_completed %}fa-check{% elif is_next %}fa-play{% else %}fa-lock{% endif %}"></i>
                 </div>
-
                 <div class="lesson-info">
-                    <h4>Lesson 1 — Introduction to Python</h4>
-                    <p>
-                        Learn what Python is, why it is used,
-                        and write your first Python program.
-                    </p>
+                    <h4>Lesson {{ number }} — {{ title }}</h4>
+                    <p>{{ description }}</p>
                     <div class="lesson-tools">
-                        <span>
-                            <i class="fa-solid fa-book-open"></i>
-                            Lesson
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-pen"></i>
-                            Assignment
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-circle-question"></i>
-                            Quiz
-                        </span>
+                        <span><i class="fa-solid fa-book-open"></i> Lesson</span>
+                        <span><i class="fa-solid fa-pen"></i> Assignment</span>
+                        <span><i class="fa-solid fa-circle-question"></i> Quiz</span>
                     </div>
+                    {% if is_completed %}<span class="lesson-completed-label">Completed</span>{% endif %}
                 </div>
-
-                <a href="{{ url_for('python_lesson_1') }}" class="start-btn">
-                    Start Lesson
+                {% if is_completed or is_next %}
+                <a href="{{ url_for('python_lesson_' ~ number) }}" class="start-btn">
+                    {% if is_completed %}Review Lesson{% else %}Start Lesson{% endif %}
                     <i class="fa-solid fa-arrow-right"></i>
                 </a>
-            </div>
-
-            <!-- LESSON 2 -->
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-
-                <div class="lesson-info">
-                    <h4>Lesson 2 — Variables &amp; Data Types</h4>
-                    <p>
-                        Understand variables and the basic data types
-                        used in Python.
-                    </p>
-                    <div class="lesson-tools">
-                        <span>
-                            <i class="fa-solid fa-book-open"></i>
-                            Lesson
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-pen"></i>
-                            Assignment
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-circle-question"></i>
-                            Quiz
-                        </span>
-                    </div>
-                </div>
-
+                {% else %}
                 <span class="locked-text">Locked</span>
+                {% endif %}
             </div>
-
-            <!-- LESSON 3 -->
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-
-                <div class="lesson-info">
-                    <h4>Lesson 3 — Input &amp; Output</h4>
-                    <p>
-                        Learn how to take input from users and display
-                        output using Python.
-                    </p>
-                    <div class="lesson-tools">
-                        <span>
-                            <i class="fa-solid fa-book-open"></i>
-                            Lesson
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-pen"></i>
-                            Assignment
-                        </span>
-                        <span>
-                            <i class="fa-solid fa-circle-question"></i>
-                            Quiz
-                        </span>
-                    </div>
-                </div>
-
-                <span class="locked-text">Locked</span>
-            </div>
+            {% endfor %}
         </div>
     </div>
-
-    <!-- ================= MODULE 2 ================= -->
-    <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
-            <div>
-                <span class="module-number">MODULE 02</span>
-                <h3>Control Flow</h3>
-                <p>Control the flow of your Python programs.</p>
-            </div>
-            <i class="fa-solid fa-chevron-down"></i>
-        </div>
-
-        <div class="lessons">
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div class="lesson-info">
-                    <h4>Lesson 4 — Conditional Statements</h4>
-                    <p>Learn if, elif and else statements.</p>
-                </div>
-                <span class="locked-text">Locked</span>
-            </div>
-
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div class="lesson-info">
-                    <h4>Lesson 5 — Loops</h4>
-                    <p>Learn for loops and while loops in Python.</p>
-                </div>
-                <span class="locked-text">Locked</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= MODULE 3 ================= -->
-    <div class="module">
-        <div class="module-header" onclick="toggleModule(this)">
-            <div>
-                <span class="module-number">MODULE 03</span>
-                <h3>Functions &amp; Modules</h3>
-                <p>Organize your Python programs using functions.</p>
-            </div>
-            <i class="fa-solid fa-chevron-down"></i>
-        </div>
-
-        <div class="lessons">
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div class="lesson-info">
-                    <h4>Lesson 6 — Functions</h4>
-                    <p>Learn how to create and use functions.</p>
-                </div>
-                <span class="locked-text">Locked</span>
-            </div>
-
-            <div class="lesson locked">
-                <div class="lesson-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div class="lesson-info">
-                    <h4>Lesson 7 — Modules</h4>
-                    <p>Learn how to use modules and organize code.</p>
-                </div>
-                <span class="locked-text">Locked</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- ================= UPCOMING ================= -->
-    <div class="more-modules">
-        <i class="fa-solid fa-layer-group"></i>
-        <div>
-            <h3>More Modules Coming Soon</h3>
-            <p>
-                Complete the current modules to continue your
-                programming journey.
-            </p>
-        </div>
-    </div>
+    {% endfor %}
 </section>
 {% endblock %}
-
 {% block extra_js %}
 <script>
 function toggleModule(header) {
     const module = header.parentElement;
-    const lessons = module.querySelector(".lessons");
-    const icon = header.querySelector(".fa-chevron-down");
-
-    if (lessons.style.display === "none") {
-        lessons.style.display = "block";
-        icon.style.transform = "rotate(0deg)";
+    const lessons = module.querySelector('.lessons');
+    const icon = header.querySelector('.fa-chevron-down');
+    if (getComputedStyle(lessons).display === 'none') {
+        lessons.style.display = 'block';
+        icon.style.transform = 'rotate(0deg)';
     } else {
-        lessons.style.display = "none";
-        icon.style.transform = "rotate(-90deg)";
+        lessons.style.display = 'none';
+        icon.style.transform = 'rotate(-90deg)';
     }
+}
+const courseProgressFill = document.querySelector('.progress-card .progress-fill');
+if (courseProgressFill) {
+    const progress = Math.max(0, Math.min(100, Number(courseProgressFill.dataset.progress) || 0));
+    courseProgressFill.style.width = `${progress}%`;
 }
 </script>
 {% endblock %}

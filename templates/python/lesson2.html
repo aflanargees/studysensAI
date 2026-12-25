@@ -4,6 +4,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='animation/lesson_animations.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -173,7 +174,190 @@ age = 20</code></pre>
 Name = "Rahul"</code></pre>
         </div>
     </div>
+    <!-- VARIABLE EXECUTION ANIMATION -->
+<div class="animation-card" data-execution-demo>
 
+    <div class="animation-header">
+        <div class="animation-icon">
+            <i class="fa-solid fa-box-open"></i>
+        </div>
+
+        <div>
+            <small>INTERACTIVE ANIMATION</small>
+            <h2>How Python Variables Work</h2>
+        </div>
+    </div>
+
+    <p class="animation-description">
+        Watch how Python assigns values to variables
+        and displays them using the print() function.
+    </p>
+
+    <!-- CODE WINDOW -->
+    <div class="execution-window">
+
+        <div class="execution-header">
+            <div class="execution-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <span>variables.py</span>
+
+            <i class="fa-brands fa-python"></i>
+        </div>
+
+        <div class="execution-code">
+
+            <div class="execution-line"
+                 data-variable="name"
+                 data-value="Rahul"
+                 data-explanation='Python assigns the string "Rahul" to the variable name.'>
+
+                <span class="line-number">1</span>
+
+                <code>name = <span class="python-string">"Rahul"</span></code>
+
+            </div>
+
+            <div class="execution-line"
+                 data-variable="age"
+                 data-value="20"
+                 data-explanation="Python assigns the integer 20 to the variable age.">
+
+                <span class="line-number">2</span>
+
+                <code>age = 20</code>
+
+            </div>
+
+            <div class="execution-line"
+                 data-output="Rahul 20"
+                 data-explanation="Python retrieves both variable values and displays them using print().">
+
+                <span class="line-number">3</span>
+
+                <code><span class="python-function">print</span>(name, age)</code>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- EXECUTION FLOW -->
+    <div class="execution-flow">
+
+        <div class="flow-node">
+            <i class="fa-solid fa-code"></i>
+            <h4>Python Code</h4>
+            <p>Read instruction</p>
+        </div>
+
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+
+        <div class="flow-node">
+            <i class="fa-solid fa-microchip"></i>
+            <h4>Python Interpreter</h4>
+            <p>Execute instruction</p>
+        </div>
+
+        <i class="fa-solid fa-arrow-right flow-arrow"></i>
+
+        <div class="flow-node">
+            <i class="fa-solid fa-terminal"></i>
+            <h4>Output</h4>
+            <p>Display result</p>
+        </div>
+
+    </div>
+
+    <!-- VARIABLE STORAGE -->
+    <div class="variable-memory">
+
+        <h3>
+            <i class="fa-solid fa-boxes-stacked"></i>
+            Variable Storage
+        </h3>
+
+        <div class="variable-grid">
+
+            <div class="variable-box" data-memory="name">
+
+                <span class="variable-label">name</span>
+
+                <div class="variable-value">
+                    Not assigned
+                </div>
+
+                <small>String (str)</small>
+
+            </div>
+
+            <div class="variable-box" data-memory="age">
+
+                <span class="variable-label">age</span>
+
+                <div class="variable-value">
+                    Not assigned
+                </div>
+
+                <small>Integer (int)</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- TERMINAL -->
+    <div class="animation-terminal">
+
+        <div class="terminal-label">
+            <i class="fa-solid fa-terminal"></i>
+            TERMINAL OUTPUT
+        </div>
+
+        <div class="terminal-content terminal-placeholder">
+            Waiting for execution...
+        </div>
+
+    </div>
+
+    <!-- EXPLANATION -->
+    <div class="animation-explanation">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <p>
+            Click Run Code or Next Step to understand
+            how Python variables work.
+        </p>
+
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="animation-controls">
+
+        <button type="button" class="animation-btn run-animation">
+            <i class="fa-solid fa-play"></i>
+            Run Code
+        </button>
+
+        <button type="button" class="animation-btn secondary next-animation">
+            <i class="fa-solid fa-forward-step"></i>
+            Next Step
+        </button>
+
+        <button type="button" class="animation-btn secondary reset-animation">
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset
+        </button>
+
+    </div>
+
+</div>
     <button class="next-btn" onclick="goToSection('try')">
         Continue to Try <i class="fa-solid fa-arrow-right"></i>
     </button>
@@ -402,40 +586,136 @@ Name = "Rahul"</code></pre>
 {% endblock %}
 
 {% block extra_js %}
+
+<script src="{{ url_for('static', filename='animation/lesson_animations.js') }}" defer></script>
+
 <script>
 const tabs = document.querySelectorAll(".nav-tab");
 const sections = document.querySelectorAll(".learning-section");
 const steps = document.querySelectorAll(".step");
 const sectionOrder = ["learn", "try", "practice", "quiz", "complete"];
+// ==========================================
+// LESSON COMPLETION TRACKING
+// ==========================================
+
+const lessonProgress = {
+    learn: false,
+    variableChallenge: false,
+    ageChallenge: false,
+    finalChallenge: false,
+    practice: false,
+    quiz: false,
+    complete: false
+};
+
+function isTryCompleted() {
+
+    return lessonProgress.variableChallenge &&
+           lessonProgress.ageChallenge &&
+           lessonProgress.finalChallenge;
+
+}
+
+function canAccessSection(sectionName) {
+
+    switch (sectionName) {
+
+        case "learn":
+            return true;
+
+        case "try":
+            return lessonProgress.learn;
+
+        case "practice":
+            return lessonProgress.learn &&
+                   isTryCompleted();
+
+        case "quiz":
+            return lessonProgress.learn &&
+                   isTryCompleted() &&
+                   lessonProgress.practice;
+
+        case "complete":
+            return lessonProgress.learn &&
+                   isTryCompleted() &&
+                   lessonProgress.practice &&
+                   lessonProgress.quiz;
+
+        default:
+            return false;
+
+    }
+
+}
 
 function goToSection(sectionName) {
-    sections.forEach(s => s.classList.remove("active-section"));
-    tabs.forEach(t => t.classList.remove("active"));
-    steps.forEach(s => s.classList.remove("active"));
+
+    // Check whether the section is unlocked
+    if (!canAccessSection(sectionName)) {
+
+        const messages = {
+            try: "Complete the Learn section first.",
+            practice: "Complete all three coding challenges first.",
+            quiz: "Complete the practice assignment first.",
+            complete: "Pass the quiz before finishing the lesson."
+        };
+
+        alert(messages[sectionName] || "This section is locked.");
+
+        return;
+    }
 
     const section = document.getElementById(sectionName);
+
     if (!section) return;
+
+    sections.forEach(s => {
+        s.classList.remove("active-section");
+    });
+
+    tabs.forEach(t => {
+        t.classList.remove("active");
+    });
+
+    steps.forEach(s => {
+        s.classList.remove("active");
+    });
+
     section.classList.add("active-section");
 
-    const tab = document.querySelector(`.nav-tab[data-section="${sectionName}"]`);
+    const tab = document.querySelector(
+        `.nav-tab[data-section="${sectionName}"]`
+    );
+
     if (tab) tab.classList.add("active");
 
-    const step = document.querySelector(`.step[data-step="${sectionName}"]`);
+    const step = document.querySelector(
+        `.step[data-step="${sectionName}"]`
+    );
+
     if (step) step.classList.add("active");
 
     updateProgress(sectionName);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 
     if (sectionName === "quiz") {
+
         currentQuestion = 0;
         quizScore = 0;
-        document.querySelector(".quiz-card").style.display = "block";
-        document.querySelector(".quiz-result").classList.remove("show");
-        loadQuestion();
-    }
-}
 
-tabs.forEach(tab => tab.addEventListener("click", () => goToSection(tab.dataset.section)));
+        document.querySelector(".quiz-card").style.display = "block";
+
+        document.querySelector(".quiz-result").classList.remove("show");
+
+        loadQuestion();
+
+    }
+
+}
 
 function updateProgress(sectionName) {
     const index = sectionOrder.indexOf(sectionName);

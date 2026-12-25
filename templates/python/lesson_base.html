@@ -1,0 +1,420 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Lesson {{ lesson_number }} | {{ lesson_title }} | StudySense AI
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/lesson.css') }}">
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='animation/lesson_animations.css') }}">
+
+      
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= BREADCRUMB ================= -->
+
+<div class="breadcrumb" style="margin-bottom: 20px;">
+    <a href="{{ url_for('courses') }}">Courses</a>
+
+    <i class="fa-solid fa-chevron-right"></i>
+
+    <a href="{{ url_for('python_course') }}">
+        Python Programming
+    </a>
+
+    <i class="fa-solid fa-chevron-right"></i>
+
+    <strong>Lesson {{ lesson_number }}</strong>
+</div>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="lesson-hero">
+
+    <div class="hero-text">
+
+        <span class="lesson-badge">
+            <i class="fa-solid fa-bolt"></i>
+            LESSON {{ lesson_number }}
+        </span>
+
+        <h1>{{ lesson_title }}</h1>
+
+        <p>{{ lesson_description }}</p>
+
+        <div class="hero-info">
+
+            <span>
+                <i class="fa-regular fa-clock"></i>
+                {{ lesson_duration | default(15) }} min
+            </span>
+
+            <span>
+                <i class="fa-solid fa-signal"></i>
+                {{ lesson_level | default('Beginner') }}
+            </span>
+
+            <span class="xp">
+                <i class="fa-solid fa-star"></i>
+                +{{ lesson_xp | default(100) }} XP
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="hero-character">
+
+        <div class="floating-star star-one">✦</div>
+        <div class="floating-star star-two">✦</div>
+
+        <div class="python-orb">
+            <i class="fa-brands fa-python"></i>
+        </div>
+
+        <span>Let's learn!</span>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROGRESS ================= -->
+
+<section class="progress-card">
+
+    <div class="progress-top">
+
+        <div>
+            <span>LESSON JOURNEY</span>
+            <h3>Your Progress</h3>
+        </div>
+
+        <strong id="progressPercent">0%</strong>
+
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    {% set learning_steps = [
+        ('learn', 'Learn', 'fa-book-open'),
+        ('try', 'Try', 'fa-code'),
+        ('practice', 'Practice', 'fa-pen'),
+        ('quiz', 'Quiz', 'fa-question'),
+        ('complete', 'Complete', 'fa-trophy')
+    ] %}
+
+    <div class="steps">
+
+        {% for key, label, icon in learning_steps %}
+
+        <div class="step {% if loop.first %}active{% endif %}"
+             data-step="{{ key }}">
+
+            <div class="step-circle">
+                <i class="fa-solid {{ icon }}"></i>
+            </div>
+
+            <span>{{ label }}</span>
+
+        </div>
+
+        {% if not loop.last %}
+        <div class="line"></div>
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ================= LEARNING NAVIGATION ================= -->
+
+<div class="learning-nav">
+
+    {% for key, label, icon in learning_steps %}
+
+    <button class="nav-tab {% if loop.first %}active{% endif %}"
+            data-section="{{ key }}">
+
+        <i class="fa-solid {{ icon }}"></i>
+
+        {{ 'Finish' if key == 'complete' else label }}
+
+    </button>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- ================= LEARN ================= -->
+
+<section class="learning-section active-section" id="learn">
+
+    {% block learn_content %}{% endblock %}
+
+    <button class="next-btn" onclick="goToSection('try')">
+        Continue to Try
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+</section>
+
+
+<!-- ================= TRY ================= -->
+
+<section class="learning-section" id="try">
+
+    {% block try_content %}{% endblock %}
+
+    <button class="next-btn" onclick="goToSection('practice')">
+        Continue to Practice
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+</section>
+
+
+<!-- ================= PRACTICE ================= -->
+
+<section class="learning-section" id="practice">
+
+    {% block practice_content %}{% endblock %}
+
+    <button class="next-btn"
+            id="practiceNext"
+            onclick="goToSection('quiz')">
+
+        Continue to Quiz
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </button>
+
+</section>
+
+
+<!-- ================= QUIZ ================= -->
+
+<section class="learning-section" id="quiz">
+
+    <div class="section-title">
+
+        <span class="number">04</span>
+
+        <div>
+            <small>KNOWLEDGE CHECK</small>
+            <h2>{{ lesson_title }} Quiz 🧠</h2>
+        </div>
+
+    </div>
+
+    <div class="quiz-card">
+
+        <div class="quiz-top">
+
+            <div>
+                <span>LESSON {{ lesson_number }} QUIZ</span>
+                <h3>Test What You Learned</h3>
+            </div>
+
+            <div class="quiz-xp">⭐ +50 XP</div>
+
+        </div>
+
+        <div class="question-progress">
+
+            <div class="question-count">
+                Question
+                <strong id="questionNumber">1</strong>
+                of <span id="totalQuestions">5</span>
+            </div>
+
+            <div class="question-bar">
+                <div id="questionProgress"></div>
+            </div>
+
+        </div>
+
+        <div class="question-area">
+
+            <div class="question-icon">
+                <i class="fa-solid fa-question"></i>
+            </div>
+
+            <h2 id="questionText"></h2>
+
+            <div id="answerOptions" class="answer-options"></div>
+
+        </div>
+
+        <div id="quizFeedback" class="quiz-feedback">
+            <strong id="feedbackTitle"></strong>
+            <p id="feedbackText"></p>
+        </div>
+
+        <button id="nextQuestionBtn"
+                class="quiz-next"
+                onclick="nextQuestion()"
+                disabled>
+
+            Select an Answer
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+    <div id="quizResult" class="quiz-result">
+
+        <div class="result-trophy">🏆</div>
+
+        <span>QUIZ COMPLETE</span>
+
+        <h2>Great Job!</h2>
+
+        <p id="scoreText"></p>
+
+        <div class="score-xp">
+            ⭐ <strong id="xpEarned">0 XP</strong>
+        </div>
+
+        <button class="continue-complete"
+                onclick="goToSection('complete')">
+
+            Continue
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COMPLETE ================= -->
+
+<section class="learning-section" id="complete">
+
+    <div class="completion">
+
+        <div class="trophy">
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+
+        <span class="complete-label">ALMOST THERE!</span>
+
+        <h1>Complete Lesson {{ lesson_number }}</h1>
+
+        <p>Finish the lesson and continue your Python journey.</p>
+
+        <div class="reward-box">
+
+            <div>
+                <i class="fa-solid fa-star"></i>
+                <strong>+{{ lesson_xp | default(100) }} XP</strong>
+            </div>
+
+            <div>
+                <i class="fa-solid fa-fire"></i>
+                <strong>Keep your streak!</strong>
+            </div>
+
+        </div>
+
+        <button class="finish-btn" onclick="finishLesson()">
+
+            <i class="fa-solid fa-check"></i>
+            Complete Lesson
+
+        </button>
+
+        <div id="completionMessage" class="completion-message">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3>🎉 Great Job!</h3>
+
+            <p>
+                You completed Lesson {{ lesson_number }}:
+                {{ lesson_title }}.
+            </p>
+
+            <div class="completion-xp">
+                <i class="fa-solid fa-star"></i>
+                +{{ lesson_xp | default(100) }} XP Earned
+            </div>
+
+            {% if lesson_number < 12 %}
+
+            <a href="{{ url_for('python_lesson_' ~ (lesson_number + 1)) }}"
+               class="primary-btn">
+
+                Continue to Lesson {{ lesson_number + 1 }}
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('python_course') }}"
+               class="primary-btn">
+
+                Back to Course
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MOTIVATION ================= -->
+
+<div class="motivation">
+
+    <i class="fa-solid fa-quote-left"></i>
+
+    <span>
+        {{ motivation | default('Every expert was once a beginner.') }}
+    </span>
+
+    <i class="fa-solid fa-quote-right"></i>
+
+</div>
+
+{% endblock %}
+
+
+<!-- ================= JAVASCRIPT ================= -->
+{% block extra_js %}
+
+    {% block lesson_scripts %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/lesson.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='animation/lesson_animations.js') }}"></script>
+
+
+   
+   
+{% endblock %}

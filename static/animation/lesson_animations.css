@@ -1,0 +1,1116 @@
+
+/* =========================================
+   EDUCATIONAL ANIMATION CARD
+========================================= */
+
+.animation-card {
+    margin: 30px 0;
+    padding: 28px;
+    background: #1e293b;
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+.animation-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.animation-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 16px;
+    color: white;
+    font-size: 24px;
+}
+
+.animation-header small {
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.animation-header h2 {
+    color: #f8fafc;
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.animation-description {
+    color: #94a3b8;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   CODE EXECUTION WINDOW
+========================================= */
+
+.execution-window {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.execution-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #172033;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.execution-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.execution-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.execution-dots span:nth-child(1) {
+    background: #ef4444;
+}
+
+.execution-dots span:nth-child(2) {
+    background: #f59e0b;
+}
+
+.execution-dots span:nth-child(3) {
+    background: #22c55e;
+}
+
+.execution-code {
+    padding: 18px;
+    overflow-x: auto;
+}
+
+.execution-line {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #e2e8f0;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: all 0.4s ease;
+}
+
+.execution-line .line-number {
+    color: #64748b;
+    min-width: 20px;
+}
+
+.execution-line.active {
+    background: rgba(139, 92, 246, 0.18);
+    border-color: #8b5cf6;
+    animation: codeGlow 1.5s ease infinite;
+}
+
+.execution-line.executed {
+    border-color: rgba(34, 197, 94, 0.3);
+}
+
+.python-function {
+    color: #c4b5fd;
+}
+
+.python-string {
+    color: #86efac;
+}
+
+@keyframes codeGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px rgba(139, 92, 246, 0.1);
+    }
+
+    50% {
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
+    }
+}
+
+
+/* =========================================
+   PYTHON EXECUTION FLOW
+========================================= */
+
+.execution-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.flow-node {
+    flex: 1;
+    padding: 24px 12px;
+    background: #0f172a;
+    border: 2px solid #334155;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.flow-node i {
+    display: block;
+    font-size: 30px;
+    color: #a78bfa;
+    margin-bottom: 12px;
+}
+
+.flow-node h4 {
+    color: #f8fafc;
+    margin: 0;
+    font-size: 15px;
+}
+
+.flow-node p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+.flow-node.active {
+    border-color: #8b5cf6;
+    background: rgba(139, 92, 246, 0.12);
+    animation: nodePulse 1s ease infinite;
+}
+
+.flow-node.done {
+    border-color: #22c55e;
+}
+
+.flow-node.done i {
+    color: #22c55e;
+}
+
+.flow-arrow {
+    color: #64748b;
+    font-size: 22px;
+    transition: color 0.3s ease;
+}
+
+.flow-arrow.active {
+    color: #a78bfa;
+    animation: arrowMove 0.8s ease infinite;
+}
+
+@keyframes nodePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes arrowMove {
+    0%, 100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   TERMINAL OUTPUT
+========================================= */
+
+.animation-terminal {
+    background: #080f1c;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 140px;
+}
+
+.terminal-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.terminal-content {
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #86efac;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.terminal-placeholder {
+    color: #64748b;
+}
+
+.terminal-new-line {
+    animation: outputAppear 0.4s ease forwards;
+}
+
+@keyframes outputAppear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   STEP EXPLANATION
+========================================= */
+
+.animation-explanation {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+    margin: 22px 0;
+    background: rgba(139, 92, 246, 0.08);
+    border-left: 4px solid #8b5cf6;
+    border-radius: 8px;
+}
+
+.animation-explanation i {
+    color: #a78bfa;
+    margin-top: 5px;
+}
+
+.animation-explanation p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   ANIMATION CONTROLS
+========================================= */
+
+.animation-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.animation-btn {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.animation-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+}
+
+.animation-btn i {
+    margin-right: 7px;
+}
+
+.animation-btn.secondary {
+    background: transparent;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+}
+
+.animation-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.animation-btn:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+body.light-mode .animation-card {
+    background: #ffffff;
+    border-color: #e2e8f0;
+}
+
+body.light-mode .animation-header h2 {
+    color: #0f172a;
+}
+
+body.light-mode .animation-header small {
+    color: #6d28d9;
+}
+
+body.light-mode .animation-description {
+    color: #475569;
+}
+
+body.light-mode .flow-node {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+body.light-mode .flow-node h4 {
+    color: #1e293b;
+}
+
+body.light-mode .flow-node p {
+    color: #64748b;
+}
+
+body.light-mode .flow-node.active {
+    background: #ede9fe;
+    border-color: #8b5cf6;
+}
+
+body.light-mode .flow-node.done {
+    border-color: #22c55e;
+}
+
+body.light-mode .animation-explanation {
+    background: #f5f3ff;
+}
+
+body.light-mode .animation-explanation p {
+    color: #334155;
+}
+
+body.light-mode .animation-btn.secondary {
+    color: #475569;
+    border-color: #cbd5e1;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .animation-card {
+        padding: 18px;
+    }
+
+    .animation-header h2 {
+        font-size: 20px;
+    }
+
+    .execution-flow {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .flow-node {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .execution-line {
+        font-size: 12px;
+    }
+
+    .animation-controls {
+        flex-direction: column;
+    }
+
+    .animation-btn {
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .animation-card *,
+    .animation-card *::before,
+    .animation-card *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   VARIABLE STORAGE ANIMATION
+========================================= */
+
+.variable-memory {
+    margin: 25px 0;
+    padding: 22px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 16px;
+}
+
+.variable-memory h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #f8fafc;
+    font-size: 17px;
+    margin: 0 0 20px;
+}
+
+.variable-memory h3 i {
+    color: #a78bfa;
+}
+
+.variable-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.variable-box {
+    padding: 20px;
+    background: #1e293b;
+    border: 2px dashed #475569;
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.4s ease;
+}
+
+.variable-label {
+    display: block;
+    color: #c4b5fd;
+    font-family: Consolas, monospace;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.variable-value {
+    padding: 18px 10px;
+    background: #0f172a;
+    border-radius: 10px;
+    color: #64748b;
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    transition: all 0.4s ease;
+}
+
+.variable-box small {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   ASSIGNED VARIABLE STATE
+========================================= */
+
+.variable-box.assigned {
+    border: 2px solid #8b5cf6;
+    background: rgba(139, 92, 246, 0.08);
+}
+
+.variable-box.assigned .variable-value {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+    animation: variableAppear 0.5s ease;
+}
+
+.variable-box.assigned small {
+    color: #a78bfa;
+}
+
+@keyframes variableAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    70% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+body.light-mode .variable-memory {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+}
+
+body.light-mode .variable-memory h3 {
+    color: #1e293b;
+}
+
+body.light-mode .variable-box {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .variable-label {
+    color: #6d28d9;
+}
+
+body.light-mode .variable-value {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+body.light-mode .variable-box.assigned {
+    background: #f5f3ff;
+    border-color: #8b5cf6;
+}
+
+body.light-mode .variable-box.assigned .variable-value {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #ffffff;
+}
+
+body.light-mode .variable-box small {
+    color: #64748b;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .variable-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .variable-memory {
+        padding: 16px;
+    }
+
+    .variable-box {
+        padding: 16px;
+    }
+
+}
+
+/* =========================================
+   LESSON 3 - PYTHON TYPE DETECTIVE
+========================================= */
+
+#typeDetective {
+    --detective-surface: #0f172a;
+    --detective-card: #1e293b;
+    --detective-text: #f8fafc;
+    --detective-muted: #94a3b8;
+    --detective-border: #334155;
+}
+
+/* GAME PROGRESS */
+
+.detective-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+.detective-progress span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--detective-muted);
+}
+
+.detective-progress strong {
+    color: #a78bfa;
+    font-size: 16px;
+}
+
+.detective-track {
+    height: 9px;
+    background: var(--detective-border);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#detectiveFill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8b5cf6, #6366f1);
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================
+   QUESTION CARD
+========================================= */
+
+.detective-question {
+    margin: 25px 0;
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--detective-surface);
+    border: 1px solid var(--detective-border);
+    border-radius: 20px;
+}
+
+.detective-question small {
+    color: var(--detective-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.detective-question h1 {
+    font-family: Consolas, monospace;
+    font-size: 42px;
+    color: var(--detective-text);
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.detective-question p {
+    color: var(--detective-muted);
+    font-size: 14px;
+}
+
+.detective-question h1.new-value {
+    animation: detectivePop 0.4s ease;
+}
+
+@keyframes detectivePop {
+    0% {
+        opacity: 0;
+        transform: scale(0.7) translateY(-10px);
+    }
+
+    70% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* =========================================
+   DATA TYPE CONTAINERS
+========================================= */
+
+.detective-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.type-container {
+    min-width: 0;
+    min-height: 190px;
+    padding: 22px 12px;
+    border: 2px solid var(--type-color);
+    border-radius: 18px;
+    background: var(--detective-card);
+    color: var(--detective-text);
+    cursor: pointer;
+    text-align: center;
+    font-family: inherit;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease;
+}
+
+.type-container:hover:not(:disabled) {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 25px var(--type-glow);
+}
+
+.type-container:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.type-container:focus-visible {
+    outline: 3px solid var(--type-color);
+    outline-offset: 4px;
+}
+
+.type-container:disabled {
+    cursor: default;
+}
+
+.type-container > i {
+    font-size: 32px;
+    color: var(--type-color);
+    margin-bottom: 15px;
+}
+
+.type-container h3 {
+    color: var(--type-color);
+    font-size: 18px;
+    margin: 0 0 6px;
+}
+
+.type-container > span {
+    color: var(--detective-muted);
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+
+/* STRING */
+
+.string-container {
+    --type-color: #a78bfa;
+    --type-glow: rgba(139, 92, 246, 0.25);
+}
+
+
+/* INTEGER */
+
+.integer-container {
+    --type-color: #60a5fa;
+    --type-glow: rgba(59, 130, 246, 0.25);
+}
+
+
+/* FLOAT */
+
+.float-container {
+    --type-color: #fbbf24;
+    --type-glow: rgba(245, 158, 11, 0.25);
+}
+
+
+/* BOOLEAN */
+
+.boolean-container {
+    --type-color: #4ade80;
+    --type-glow: rgba(34, 197, 94, 0.25);
+}
+
+
+/* =========================================
+   SORTED VALUES
+========================================= */
+
+.sorted-values {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    min-height: 35px;
+    margin-top: 18px;
+}
+
+.sorted-values:empty::before {
+    content: "Empty";
+    color: var(--detective-muted);
+    font-size: 12px;
+}
+
+.sorted-value {
+    padding: 6px 10px;
+    background: var(--type-glow);
+    border: 1px solid var(--type-color);
+    color: var(--type-color);
+    border-radius: 8px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    animation: valueDrop 0.4s ease;
+}
+
+@keyframes valueDrop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================================
+   CORRECT AND WRONG ANIMATIONS
+========================================= */
+
+.type-container.correct-choice {
+    animation: correctPulse 0.5s ease;
+}
+
+@keyframes correctPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 25px rgba(34, 197, 94, 0.5);
+        border-color: #22c55e;
+    }
+}
+
+.type-container.wrong-choice {
+    animation: wrongShake 0.4s ease;
+}
+
+@keyframes wrongShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25%, 75% {
+        transform: translateX(-6px);
+        border-color: #ef4444;
+    }
+
+    50% {
+        transform: translateX(6px);
+        border-color: #ef4444;
+    }
+}
+
+
+/* =========================================
+   FEEDBACK MESSAGE
+========================================= */
+
+.detective-feedback {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+    padding: 18px;
+    background: var(--detective-surface);
+    border: 1px solid var(--detective-border);
+    border-radius: 14px;
+    transition: background 0.3s ease;
+}
+
+.detective-feedback i {
+    color: #fbbf24;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.detective-feedback p {
+    color: var(--detective-text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.detective-feedback.correct-feedback {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: #22c55e;
+}
+
+.detective-feedback.correct-feedback i {
+    color: #22c55e;
+}
+
+.detective-feedback.wrong-feedback {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: #ef4444;
+}
+
+.detective-feedback.wrong-feedback i {
+    color: #ef4444;
+}
+
+
+/* =========================================
+   GAME COMPLETION
+========================================= */
+
+.detective-success[hidden] {
+    display: none !important;
+}
+
+.detective-success {
+    margin-top: 25px;
+    padding: 30px 20px;
+    text-align: center;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid #8b5cf6;
+    border-radius: 20px;
+    animation: detectivePop 0.5s ease;
+}
+
+.detective-trophy {
+    font-size: 60px;
+    margin-bottom: 15px;
+    animation: trophyFloat 2s ease-in-out infinite;
+}
+
+@keyframes trophyFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.detective-success h2 {
+    color: var(--detective-text);
+    margin-bottom: 10px;
+}
+
+.detective-success p {
+    color: var(--detective-muted);
+    margin-bottom: 20px;
+}
+
+.detective-success strong {
+    display: inline-block;
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+}
+
+
+/* =========================================
+   LIGHT MODE
+========================================= */
+
+body.light-mode #typeDetective {
+    --detective-surface: #f8fafc;
+    --detective-card: #ffffff;
+    --detective-text: #1e293b;
+    --detective-muted: #64748b;
+    --detective-border: #e2e8f0;
+}
+
+body.light-mode .string-container {
+    --type-color: #7c3aed;
+}
+
+body.light-mode .integer-container {
+    --type-color: #2563eb;
+}
+
+body.light-mode .float-container {
+    --type-color: #b45309;
+}
+
+body.light-mode .boolean-container {
+    --type-color: #15803d;
+}
+
+body.light-mode .detective-progress strong {
+    color: #7c3aed;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .detective-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .detective-grid {
+        gap: 10px;
+    }
+
+    .type-container {
+        padding: 18px 8px;
+        min-height: 160px;
+    }
+
+    .type-container h3 {
+        font-size: 15px;
+    }
+
+    .type-container > i {
+        font-size: 25px;
+    }
+
+    .detective-question h1 {
+        font-size: 30px;
+    }
+
+    .detective-question {
+        padding: 22px 12px;
+    }
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #typeDetective *,
+    #typeDetective *::before {
+        animation: none !important;
+        transition: none !important;
+    }
+}

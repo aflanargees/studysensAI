@@ -4,6 +4,19 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
+<style>
+#gradeLab .grade-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:18px 0} #gradeLab label{display:grid;gap:6px;font-weight:600} #gradeLab input{width:100%;box-sizing:border-box;padding:12px;border:1px solid #94a3b8;border-radius:10px;background:#fff;color:#0f172a;font:inherit} #gradeLab .grade-actions{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0} #gradeLab button{padding:12px 20px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;border:1px solid #8b5cf6;transition:transform .2s} #gradeLab button:hover{transform:translateY(-2px)} #gradeRun{background:linear-gradient(135deg,#6366f1,#7c3aed);color:white} #gradeReset{background:transparent;color:#8b5cf6} #gradeLab .grade-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px 0} #gradeLab .grade-flow div{padding:12px;border:1px solid #8b5cf6;border-radius:12px} #gradeLab .grade-flow div.active{background:#6d28d9;color:white} #gradeLab .grade-bars{display:grid;gap:10px;margin:20px 0} #gradeLab .bar-track{height:12px;background:#94a3b855;border-radius:8px;overflow:hidden} #gradeLab .bar-fill{height:100%;background:linear-gradient(90deg,#6366f1,#a78bfa);transition:width .5s} #gradeLab .grade-console{background:#020617;color:#94a3b8;padding:18px;border-radius:12px} #gradeLab pre{color:#4ade80!important;white-space:pre-wrap;margin-bottom:0} .l12-confetti{position:fixed;top:-20px;pointer-events:none;z-index:9999;animation:l12fall 4s linear forwards} @keyframes l12fall{to{transform:translateY(110vh) rotate(720deg)}} @media(prefers-reduced-motion:reduce){ .l12-confetti{display:none} #gradeLab *{transition:none!important}}
+
+body.light-mode .target-output {background:#f5f3ff!important;color:#37306b!important;border:1px dashed #8b5cf6!important;}
+body.light-mode .target-output strong {color:#5b21b6!important;}
+body:not(.light-mode) .target-output {background:#1e1b4b!important;color:#ddd6fe!important;border:1px dashed #8b5cf6!important;}
+#practiceCode,#finalCode {width:100%;min-height:450px;height:500px;padding:22px;font-family:Consolas,monospace;font-size:15px;line-height:1.8;background:#020617;color:#e2e8f0;resize:vertical;box-sizing:border-box;tab-size:4;border-radius:12px;}
+#finalCode {min-height:550px;height:600px;}
+#practiceResult:not(:empty),#finalResult:not(:empty) {display:block!important;visibility:visible!important;opacity:1!important;margin-top:16px;padding:16px;border-radius:12px;background:#fef3c7;color:#92400e!important;border:1px solid #f59e0b;}
+#practiceResult.success:not(:empty),#finalResult.success:not(:empty) {background:#dcfce7;color:#166534!important;border:1px solid #22c55e;}
+#finalContinue {margin-top:16px;padding:14px 22px;border:0;border-radius:12px;background:linear-gradient(135deg,#6366f1,#7c3aed);color:white;font:inherit;font-weight:600;cursor:pointer;}
+#finalContinue[hidden] {display:none!important;}
+</style>
 {% endblock %}
 
 {% block content %}
@@ -249,6 +262,14 @@
         </div>
     </div>
 
+<div id="gradeLab" class="mini-lesson">
+<h2>Interactive Student Grade Manager</h2><p>Change the marks and run the project to see the calculation.</p>
+<div class="grade-inputs"><label>Student name<input id="gradeName" value="Rahul" maxlength="60"></label>
+<label>Subject 1<input type="number" min="0" max="100" step="1" id="gradeMark1" value="85"></label><label>Subject 2<input type="number" min="0" max="100" step="1" id="gradeMark2" value="76"></label><label>Subject 3<input type="number" min="0" max="100" step="1" id="gradeMark3" value="92"></label><label>Subject 4<input type="number" min="0" max="100" step="1" id="gradeMark4" value="68"></label><label>Subject 5<input type="number" min="0" max="100" step="1" id="gradeMark5" value="88"></label></div>
+<div class="grade-actions"><button type="button" id="gradeRun"><i class="fa-solid fa-play"></i> Run Project</button><button type="button" id="gradeReset"><i class="fa-solid fa-rotate-left"></i> Reset</button></div>
+<div class="grade-flow"><div>Student &amp; marks</div><span>→</span><div>Store list</div><span>→</span><div>Calculate average</div><span>→</span><div>Choose grade</div><span>→</span><div>Display result</div></div>
+<div class="grade-bars" id="gradeBars"></div><div class="grade-console"><small>PROJECT OUTPUT</small><pre id="gradeOutput" aria-live="polite">Ready to run.</pre></div>
+</div>
     <button class="next-btn" onclick="goToSection('build')">
         Start Building <i class="fa-solid fa-arrow-right"></i>
     </button>
@@ -418,7 +439,7 @@ print("Grade:", grade)</code></pre>
         <p>Now write your own version of the Student Grade Manager.</p>
 
         <div class="target-output">
-            Your program should:<br><br>
+            This editor checks code structure, not Python execution.<br><br>Your program should:<br><br>
             ✓ Ask for the student's name<br>
             ✓ Store at least 5 marks<br>
             ✓ Calculate the average<br>
@@ -428,10 +449,10 @@ print("Grade:", grade)</code></pre>
 
         <div class="final-editor">
             <textarea id="practiceCode" placeholder="# Start writing your Python program here..."></textarea>
-            <button onclick="checkPractice()"><i class="fa-solid fa-play"></i> Check Code</button>
+            <button type="button" onclick="checkPractice()"><i class="fa-solid fa-play"></i> Check Code</button>
         </div>
 
-        <div id="practiceResult" class="final-result"></div>
+        <div id="practiceResult" role="status" aria-live="polite" class="final-result"></div>
     </div>
 
     <div class="mini-lesson">
@@ -479,7 +500,7 @@ print("Grade:", grade)</code></pre>
         </div>
 
         <p>
-            This time, there is no complete solution.
+            This time, there is no complete solution. The checker looks for common code patterns; run your program in Python to verify correctness.
             Use everything you learned throughout the
             Python course to create your own program.
         </p>
@@ -497,10 +518,11 @@ print("Grade:", grade)</code></pre>
 
         <div class="final-editor">
             <textarea id="finalCode" placeholder="# Your final Python project starts here..."></textarea>
-            <button onclick="submitFinalChallenge()"><i class="fa-solid fa-paper-plane"></i> Submit Challenge</button>
+            <button type="button" onclick="submitFinalChallenge()"><i class="fa-solid fa-paper-plane"></i> Submit Challenge</button>
         </div>
 
-        <div id="finalResult" class="final-result"></div>
+        <div id="finalResult" class="final-result" aria-live="polite"></div>
+        <button type="button" id="finalContinue" hidden onclick="goToSection('complete')">Continue to Course Completion <i class="fa-solid fa-arrow-right"></i></button>
     </div>
 
     <div class="highlight">
@@ -590,6 +612,9 @@ print("Grade:", grade)</code></pre>
 /* =====================================================
    SECTION LIST
 ===================================================== */
+let finalPassed = false;
+let courseFinished = false;
+let savingProgress = false;
 const sections = ["learn", "build", "practice", "challenge", "complete"];
 const sectionProgress = {
     learn: 0,
@@ -603,6 +628,13 @@ const sectionProgress = {
    GO TO SECTION
 ===================================================== */
 function goToSection(sectionName) {
+    if (
+    sectionName === "complete" &&
+    !finalPassed &&
+    !courseFinished
+) {
+    sectionName = "challenge";
+}
     sections.forEach(section => {
         const element = document.getElementById(section);
         if (element) element.classList.remove("active-section");
@@ -626,7 +658,7 @@ function goToSection(sectionName) {
         if (stepIndex <= currentIndex) step.classList.add("active");
     });
 
-    const progress = sectionProgress[sectionName] || 0;
+    const progress = courseFinished ? 100 : sectionName === "complete" ? 90 : (sectionProgress[sectionName] || 0);
     document.getElementById("progressPercent").textContent = progress + "%";
     document.getElementById("progressFill").style.width = progress + "%";
 }
@@ -643,16 +675,48 @@ document.querySelectorAll(".nav-tab").forEach(tab => {
 /* =====================================================
    PRACTICE CHECK
 ===================================================== */
-function checkPractice() {
+async function validateSyntax(code, result, editorId) {
+    result.className = "final-result";
+    result.textContent = "Checking Python syntax...";
+    try {
+        const response = await fetch("/api/python/check-syntax", {
+            method: "POST", headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({code})
+        });
+        if (!response.ok) throw new Error("Syntax checker unavailable");
+        const data = await response.json();
+        if (document.getElementById(editorId).value.trim() !== code) {
+            result.textContent = "Code changed. Please check again.";
+            return false;
+        }
+        if (!data.valid) {
+            result.textContent = data.error || "Invalid Python syntax.";
+            return false;
+        }
+        return true;
+    } catch (error) {
+        result.textContent = "Syntax checker unavailable. Check the Flask route and restart the server.";
+        return false;
+    }
+}
+document.getElementById("finalCode").addEventListener("input", () => {
+    if (courseFinished) return;
+    finalPassed = false;
+    document.getElementById("finalContinue").hidden = true;
+    document.getElementById("finalResult").textContent = "";
+});
+
+async function checkPractice() {
     const code = document.getElementById("practiceCode").value.trim();
     const result = document.getElementById("practiceResult");
 
+    if (!await validateSyntax(code, result, "practiceCode")) return;
     const hasInput = code.includes("input");
     const hasAverage = code.includes("sum") || code.includes("average");
     const hasCondition = code.includes("if");
 
     if (hasInput && hasAverage && hasCondition) {
-        result.innerHTML = "🎉 Great work! Your program contains the main building blocks of the project. +50 XP";
+        result.innerHTML = "🎉 Great work! Your program contains the main building blocks of the project. Structure check passed!";
         result.className = "final-result success";
     } else {
         result.innerHTML = "💡 Keep going! Make sure your program uses input(), calculates an average and contains an if statement.";
@@ -663,63 +727,203 @@ function checkPractice() {
 /* =====================================================
    FINAL CHALLENGE
 ===================================================== */
-function submitFinalChallenge() {
+async function submitFinalChallenge() {
     const code = document.getElementById("finalCode").value.trim();
     const result = document.getElementById("finalResult");
 
-    const checks = {
-        input: code.includes("input"),
-        condition: code.includes("if"),
-        average: code.includes("sum") || code.includes("average"),
-        error: code.includes("try") || code.includes("except"),
-        output: code.includes("print")
-    };
+    finalPassed = false;
+    document.getElementById("finalContinue").hidden = true;
+    if (!await validateSyntax(code, result, "finalCode")) return;
+    const clean = code.replace(/^\s*#.*$/gm, "");
+    const checks = [ [/\binput\s*\(/, "Student input"], [/\bfor\b|\bwhile\b/, "Repeated marks input"], [/\[.*\]|\.append\s*\(/s, "Marks storage"], [/\bsum\s*\(.*?\)\s*\/\s*len\s*\(/s, "Average calculation"], [/\bif\s+[^\n]+:/, "Grade conditions"], [/\btry\s*:/, "Try block"], [/\bexcept(?:\s+\w+)?\s*:/, "Except block"], [/\bprint\s*\(/, "Display result"] ];
+    const missing = checks.filter(([pattern]) => !pattern.test(clean)).map(([,label]) => label);
+    finalPassed = missing.length === 0;
+    result.className = finalPassed ? "final-result success" : "final-result";
+    result.textContent = finalPassed ? "Structure check passed! Test your program in Python before relying on it. Select Continue to Course Completion when ready." : "Still needed: " + missing.join(", ");
+    document.getElementById("finalContinue").hidden = !finalPassed;
 
-    const score = Object.values(checks).filter(Boolean).length;
-
-    if (score >= 4) {
-        result.innerHTML = "🏆 Excellent! You completed the final Python challenge. Your solution demonstrates the main concepts from the course.<br><br>+200 XP";
-        result.className = "final-result success";
-
-        setTimeout(() => {
-            goToSection("complete");
-        }, 1800);
-    } else {
-        result.innerHTML = "💡 You are close! Try to include input, conditions, average calculation, error handling and output.";
-        result.className = "final-result";
-    }
 }
 
 /* =====================================================
    COMPLETE LESSON
 ===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
+
+async function finishLesson() {
+
+    if (!finalPassed || courseFinished || savingProgress) {
+        return;
+    }
+
+    savingProgress = true;
 
     const button = document.querySelector(".finish-btn");
+    const originalText = button.innerHTML;
+
+    button.disabled = true;
+
+    button.innerHTML =
+        '<i class="fa-solid fa-spinner fa-spin"></i> Saving Progress...';
+
+    try {
+
+        const response = await fetch("/api/lesson/complete", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                course_name: "python",
+                lesson_number: 12
+            })
+
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+
+            throw new Error(
+                data.message || "Unable to save progress."
+            );
+
+        }
+
+        // Update XP counter
+        const xpCounter = document.getElementById("xpCount");
+
+        if (xpCounter && !data.already_completed) {
+
+            const currentXP =
+                parseInt(xpCounter.textContent, 10) || 0;
+
+            xpCounter.textContent =
+                (currentXP + data.xp_earned) + " XP";
+
+        }
+
+        // Display successful completion
+        showCompletedCourse();
+
+        // Celebrate only on first completion
+        if (!data.already_completed) {
+            celebrateCompletion();
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(error.message || "Unable to save progress.");
+
+        button.disabled = false;
+        button.innerHTML = originalText;
+
+    } finally {
+
+        savingProgress = false;
+
+    }
+
+}
+
+
+/* =====================================================
+   DISPLAY COMPLETED COURSE
+===================================================== */
+
+function showCompletedCourse() {
+
+    courseFinished = true;
+
+    document.getElementById("progressFill")
+        .style.width = "100%";
+
+    document.getElementById("progressPercent")
+        .textContent = "100%";
+
+    const button = document.querySelector(".finish-btn");
+
     if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Course Completed!';
+
+        button.innerHTML =
+            '<i class="fa-solid fa-check"></i> Course Completed!';
+
         button.disabled = true;
+
+        button.classList.add("finished");
+
     }
 
     document.querySelectorAll(".step").forEach(step => {
+
         step.classList.add("active");
+
     });
 
-    const message = document.getElementById("completionMessage");
+    const message =
+        document.getElementById("completionMessage");
+
     if (message) {
+
         message.classList.add("show");
+
     }
 
-    celebrateCompletion();
 }
+/* =====================================================
+   RESTORE SAVED COURSE PROGRESS
+===================================================== */
+
+async function restoreCourseProgress() {
+
+    try {
+
+        const response = await fetch(
+            "/api/lesson/status/12",
+            { cache: "no-store" }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            return;
+        }
+
+        if (data.completed) {
+
+            showCompletedCourse();
+
+            console.log(
+                "Python course completion restored."
+            );
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Unable to restore course progress:",
+            error
+        );
+
+    }
+
+}
+
 
 /* =====================================================
    INITIAL STATE
 ===================================================== */
+
 document.addEventListener("DOMContentLoaded", () => {
+
     goToSection("learn");
+
+    restoreCourseProgress();
+
 });
 
 /* =====================================================
@@ -730,7 +934,7 @@ function launchConfetti() {
 
     for (let i = 0; i < pieces; i++) {
         const confetti = document.createElement("div");
-        confetti.className = "confetti";
+        confetti.className = "l12-confetti";
 
         const colors = [
             "#7c5cff",
@@ -772,16 +976,22 @@ function celebrateCompletion() {
 /* =====================================================
    UPDATE GO TO SECTION
 ===================================================== */
-const originalGoToSection = goToSection;
-
-goToSection = function(sectionName) {
-    originalGoToSection(sectionName);
-
-    if (sectionName === "complete") {
-        setTimeout(() => {
-            celebrateCompletion();
-        }, 500);
-    }
-};
+(() => {
+const $ = id => document.getElementById(id);
+const fields = Array.from({length:5}, (_,i)=>$("gradeMark"+(i+1)));
+const nodes = [...document.querySelectorAll("#gradeLab .grade-flow div")];
+let timer = 0;
+function reset(){clearTimeout(timer); $("gradeName").value="Rahul"; fields.forEach((f,i)=>f.value=[85,76,92,68,88][i]); nodes.forEach(n=>n.classList.remove("active")); $("gradeBars").replaceChildren(); $("gradeOutput").textContent="Ready to run.";}
+$("gradeReset").addEventListener("click",reset);
+$("gradeRun").addEventListener("click",()=>{
+ clearTimeout(timer); nodes.forEach(n=>n.classList.remove("active")); $("gradeBars").replaceChildren();
+ const name=$("gradeName").value.trim(), marks=fields.map(f=>Number(f.value));
+ if(!name || fields.some(f=>!f.value.trim()) || marks.some(n=>!Number.isInteger(n)||n<0||n>100)){ $("gradeOutput").textContent="Enter a name and five whole-number marks from 0 to 100.";return; }
+ const sum=marks.reduce((a,b)=>a+b,0), avg=sum/marks.length, grade=avg>=90?"A+":avg>=80?"A":avg>=70?"B":avg>=60?"C":avg>=50?"D":"F";
+ marks.forEach((m,i)=>{const row=document.createElement("div"), label=document.createElement("span"), track=document.createElement("div"), fill=document.createElement("div");label.textContent=`Subject ${i+1}: ${m}/100`;track.className="bar-track";fill.className="bar-fill";fill.style.width=m+"%";track.append(fill);row.append(label,track);$("gradeBars").append(row);});
+ const messages=[`Student: ${name}`,`Marks: [${marks.join(", ")}]`,`Average: ${sum} / 5 = ${avg.toFixed(2)}`,`Grade: ${grade}`,`Student: ${name}\nAverage: ${avg.toFixed(2)}\nGrade: ${grade}`];
+ let i=0;function next(){nodes[i].classList.add("active");$("gradeOutput").textContent=messages[i];i++;if(i<nodes.length)timer=setTimeout(next,650);}next();
+});
+})();
 </script>
 {% endblock %}

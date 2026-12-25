@@ -26,8 +26,8 @@
         </div>
 
         <div class="profile-info">
-            <h2 id="profileName">Test User</h2>
-            <p id="profileEmail">test@gmail.com</p>
+            <h2 id="profileName">{{ user.name }}</h2>
+            <p id="profileEmail">{{ user.email }}</p>
             <span class="student-badge">
                 <i class="fa-solid fa-graduation-cap"></i>
                 Student
@@ -61,7 +61,7 @@
                 <label>Full Name</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-user"></i>
-                    <input type="text" id="nameInput" value="Test User" disabled>
+                    <input type="text" id="nameInput" value="{{ user.name }}" disabled>
                 </div>
             </div>
 
@@ -69,7 +69,7 @@
                 <label>Email Address</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-envelope"></i>
-                    <input type="email" id="emailInput" value="test@gmail.com" disabled>
+                    <input type="email" id="emailInput" value="{{ user.email }}" disabled>
                 </div>
             </div>
 
@@ -77,7 +77,7 @@
                 <label>Phone Number</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-phone"></i>
-                    <input type="text" id="phoneInput" placeholder="Add phone number" disabled>
+                    <input type="text" id="phoneInput" value="{{ user.phone or '' }}" placeholder="Add phone number" disabled>
                 </div>
             </div>
 
@@ -85,7 +85,7 @@
                 <label>College</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-building-columns"></i>
-                    <input type="text" id="collegeInput" placeholder="Add your college" disabled>
+                    <input type="text" id="collegeInput" value="{{ user.college or '' }}" placeholder="Add your college" disabled>
                 </div>
             </div>
 
@@ -93,7 +93,7 @@
                 <label>Course</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-book"></i>
-                    <input type="text" id="courseInput" placeholder="B.Tech CSE" disabled>
+                    <input type="text" id="courseInput" value="{{ user.course or '' }}" placeholder="Enter your course" disabled>
                 </div>
             </div>
 
@@ -101,7 +101,7 @@
                 <label>Year</label>
                 <div class="input-wrapper">
                     <i class="fa-solid fa-calendar"></i>
-                    <input type="text" id="yearInput" placeholder="4th Year" disabled>
+                    <input type="text" id="yearInput" value="{{ user.year or '' }}" placeholder="Enter your year" disabled>
                 </div>
             </div>
         </div>
@@ -126,18 +126,24 @@
             </div>
         </div>
 
-        <div class="account-option">
-            <div class="option-icon">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <div class="option-text">
-                <h4>Password</h4>
-                <p>Keep your account secure</p>
-            </div>
-            <button class="option-button" onclick="showMessage('Password change will be available soon.')">
-                Change
-            </button>
-        </div>
+       <div class="account-option">
+
+    <div class="option-icon">
+        <i class="fa-solid fa-lock"></i>
+    </div>
+
+    <div class="option-text">
+        <h4>Password</h4>
+        <p>Keep your account secure</p>
+    </div>
+
+    <a href="{{ url_for('change_password') }}"
+       class="option-button">
+        Change
+    </a>
+
+</div>
+
 
         <div class="account-option">
             <div class="option-icon">
@@ -148,8 +154,9 @@
                 <p>Manage your notifications</p>
             </div>
             <label class="switch">
-                <input type="checkbox" id="notificationToggle" checked>
-                <span class="slider"></span>
+                <input type="checkbox" id="notificationToggle"
+                    {% if user.notifications_enabled %}checked{% endif %}>
+                 <span class="slider"></span>
             </label>
         </div>
 
@@ -165,45 +172,110 @@
         </div>
     </section>
 
-    <!-- ================= LEARNING PREFERENCES ================= -->
-    <section class="profile-card preferences-card">
-        <div class="card-heading">
-            <div class="heading-icon green">
-                <i class="fa-solid fa-sliders"></i>
-            </div>
-            <div>
-                <h3>Learning Preferences</h3>
-                <p>Customize your learning experience</p>
-            </div>
+<!-- ================= LEARNING PREFERENCES ================= -->
+
+<section class="profile-card preferences-card">
+
+    <div class="card-heading">
+        <div class="heading-icon green">
+            <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div>
+            <h3>Learning Preferences</h3>
+            <p>Customize your learning experience</p>
+        </div>
+    </div>
+
+    <!-- Programming Language -->
+
+    <div class="preference-item">
+        <div class="preference-text">
+            <h4>Preferred Programming Language</h4>
+            <p>Choose the language you want to practice</p>
         </div>
 
-        <div class="preference-item">
-            <div class="preference-text">
-                <h4>Preferred Programming Language</h4>
-                <p>Choose the language you want to practice</p>
-            </div>
-            <select id="languageSelect">
-                <option value="python">Python</option>
-                <option value="javascript">JavaScript</option>
-                <option value="java">Java</option>
-                <option value="c">C</option>
-                <option value="cpp">C++</option>
-            </select>
+        <select id="languageSelect">
+            <option value="">Select language</option>
+
+            {% for value, label in [
+                ('python', 'Python'),
+                ('javascript', 'JavaScript'),
+                ('java', 'Java'),
+                ('c', 'C'),
+                ('cpp', 'C++'),
+                ('sql', 'SQL')
+            ] %}
+            <option value="{{ value }}"
+                {% if user.preferred_language == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Skill Level -->
+
+    <div class="preference-item">
+        <div class="preference-text">
+            <h4>Skill Level</h4>
+            <p>Your current programming experience</p>
         </div>
 
-        <div class="preference-item">
-            <div class="preference-text">
-                <h4>Current Learning Goal</h4>
-                <p>What do you want to focus on?</p>
-            </div>
-            <select id="goalSelect">
-                <option value="web">Web Development</option>
-                <option value="python">Python Development</option>
-                <option value="programming">Programming Fundamentals</option>
-                <option value="fullstack">Full Stack Development</option>
-            </select>
+        <select id="skillSelect">
+            <option value="">Select level</option>
+
+            {% for value, label in [
+                ('beginner', 'Beginner'),
+                ('intermediate', 'Intermediate'),
+                ('advanced', 'Advanced')
+            ] %}
+            <option value="{{ value }}"
+                {% if user.skill_level == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Learning Goal -->
+
+    <div class="preference-item">
+        <div class="preference-text">
+            <h4>Current Learning Goal</h4>
+            <p>What do you want to focus on?</p>
         </div>
-    </section>
+
+        <select id="goalSelect">
+            <option value="">Select goal</option>
+
+            {% for value, label in [
+                ('web', 'Web Development'),
+                ('app', 'App Development'),
+                ('python', 'Python Development'),
+                ('dsa', 'Data Structures & Algorithms'),
+                ('ai', 'AI & Machine Learning'),
+                ('programming', 'Programming Fundamentals'),
+                ('fullstack', 'Full Stack Development')
+            ] %}
+            <option value="{{ value }}"
+                {% if user.learning_goal == value %}selected{% endif %}>
+                {{ label }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Save Preferences -->
+
+    <div class="preferences-save">
+        <button class="save-button" id="savePreferencesBtn">
+            <i class="fa-solid fa-check"></i>
+            Save Preferences
+        </button>
+    </div>
+
+</section>
+
 
     <!-- ================= ACCOUNT INFO ================= -->
     <section class="profile-card info-card">
@@ -226,5 +298,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+<script src="{{ url_for('static', filename='js/profile.js') }}?v=3"></script>
 {% endblock %}

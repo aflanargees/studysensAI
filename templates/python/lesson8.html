@@ -1,349 +1,27 @@
-{% extends "base.html" %}
-
-{% block title %}Lesson 8 | Python Lists & Dictionaries{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 8</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 8
-        </span>
-
-        <h1>Python Lists & Dictionaries</h1>
-
-        <p>
-            Learn how to store, organize and work with
-            collections of data using <strong>lists</strong>
-            and <strong>dictionaries</strong>.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                25 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's organize!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
-    <div class="section-title">
-        <span class="number">01</span>
-        <div>
-            <small>LET'S BEGIN</small>
-            <h2>What are Lists & Dictionaries?</h2>
-        </div>
-    </div>
-
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                Lists and dictionaries are used to store
-                multiple pieces of data inside a single
-                variable.
-            </p>
-            <p>
-                A <strong>list</strong> stores items in an
-                ordered collection, while a
-                <strong>dictionary</strong> stores data using
-                key-value pairs.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Think about it</strong>
-                    <p>
-                        A list is like a shopping list where
-                        items are stored one after another.
-                        A dictionary is like a real dictionary
-                        where each word has a corresponding meaning.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <h3>They Can</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Store multiple values</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Organize data</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Be modified</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Make programs easier</span></div>
-        </div>
-    </div>
-
-    <!-- LISTS -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-list"></i></div>
-            <div>
-                <small>BASIC EXAMPLE</small>
-                <h2>Python Lists</h2>
-            </div>
-        </div>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>fruits = ["apple", "banana", "orange"]
-
-print(fruits)</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-box"></i>
-                <h3>Ordered</h3>
-                <p>Items keep their position.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-layer-group"></i>
-                <h3>Multiple</h3>
-                <p>A list can contain many values.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-pen"></i>
-                <h3>Changeable</h3>
-                <p>List items can be modified.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-hashtag"></i>
-                <h3>Index</h3>
-                <p>Items can be accessed using indexes.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- LIST INDEX -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT CONCEPT</span>
-            <i class="fa-solid fa-list-ol"></i>
-        </div>
-        <h3>Accessing List Items</h3>
-        <p>
-            Python uses indexes to access individual
-            items in a list. The first item starts at
-            index <strong>0</strong>.
-        </p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>fruits = ["apple", "banana", "orange"]
-
-print(fruits[0])
-print(fruits[1])</code></pre>
-        </div>
-        <p>Output: <strong>apple</strong> and <strong>banana</strong>.</p>
-    </div>
-
-    <!-- LIST METHODS -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>USEFUL CONCEPT</span>
-            <i class="fa-solid fa-wrench"></i>
-        </div>
-        <h3>Adding Items to a List</h3>
-        <p>The <strong>append()</strong> method adds a new item to the end of a list.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>fruits = ["apple", "banana"]
-
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 8 %}
+{% set lesson_title = "Python Lists & Dictionaries" %}
+{% set lesson_description = "Explore indexed collections and key-value pairs." %}
+{% set lesson_duration = 25 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Organize your data, simplify your code." %}
+{% block learn_content %}
+<div class="section-title"><span class="number">01</span><div><small>LET'S BEGIN</small><h2>Lists &amp; Dictionaries</h2></div></div>
+<style>
+.l8-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;align-items:center}.l8-cells{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.l8-cell{border:2px solid #8b5cf6;border-radius:12px;padding:12px;text-align:center;min-width:80px;transition:transform .25s,background .25s}.l8-cell small{display:block;color:inherit}.l8-cell.active{background:#22c55e33;border-color:#22c55e;transform:translateY(-4px)}.l8-flow{display:grid;gap:8px;text-align:center}.l8-flow div{border:1px solid #8b5cf6;border-radius:10px;padding:12px;background:#8b5cf619}#dataLab input,#dataLab select{padding:10px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;max-width:100%}#dataLab select option{background:white;color:#111827}#dataLab .example-code{background:#020617!important;color:#f8fafc!important}#dataLab .example-code pre,#dataLab .example-code code{color:#f8fafc!important}#dataLab .example-code span{color:#94a3b8!important}#l8Output{color:#4ade80!important;white-space:pre-wrap}#dataLab .l8-controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0} @media(prefers-reduced-motion:reduce){.l8-cell{transition:none;transform:none!important}}
+</style>
+<div class="mini-lesson"><h3>Lists: positions start at zero</h3><p>A list stores ordered, changeable items.</p><div class="l8-grid"><div class="l8-cells"><div class="l8-cell"><small>Index 0</small>apple</div><div class="l8-cell active"><small>Index 1</small>banana</div><div class="l8-cell"><small>Index 2</small>orange</div></div><div class="example-code"><span>Python</span><pre><code>fruits = ["apple", "banana", "orange"]
+print(fruits[1])  # banana</code></pre></div></div></div>
+<div class="mini-lesson"><h3>Adding an item</h3><div class="l8-grid"><div class="l8-flow"><div>apple | banana</div><span>↓ append("orange")</span><div>apple | banana | orange</div></div><div class="example-code"><span>Python</span><pre><code>fruits = ["apple", "banana"]
 fruits.append("orange")
+print(fruits)</code></pre></div></div></div>
+<div class="mini-lesson"><h3>Dictionaries: keys point to values</h3><p>Use a key instead of a position to retrieve a value.</p><div class="l8-grid"><div class="l8-flow"><div>name → Rahul</div><div>age → 21</div><div>course → CSE</div></div><div class="example-code"><span>Python</span><pre><code>student = {"name": "Rahul", "age": 21, "course": "CSE"}
+print(student["name"])  # Rahul</code></pre></div></div></div>
+<div class="animation-card" id="dataLab"><div class="animation-header"><div class="animation-icon"><i class="fa-solid fa-layer-group"></i></div><div><small>INTERACTIVE LEARNING</small><h2>Python Data Playground</h2></div></div><p>Choose a collection and watch how each operation changes it.</p><div class="l8-controls"><button type="button" class="animation-btn" onclick="l8Mode('list')">List Explorer</button><button type="button" class="animation-btn" onclick="l8Mode('dict')">Dictionary Explorer</button></div><div id="l8Cells" class="l8-cells"></div><div class="l8-controls"><label>Operation <select id="l8Op" onchange="l8Render()"><option value="get">Access</option><option value="add">Add</option><option value="update">Update</option><option value="remove">Remove</option></select></label><label id="l8KeyLabel">Index / key <select id="l8Key"></select></label><label id="l8NewKeyLabel" hidden>New key <input id="l8NewKey" value="city" maxlength="30"></label><label id="l8ValueLabel" hidden>Value (text) <input id="l8Value" value="mango" maxlength="40"></label></div><div class="example-code"><span>Python operation</span><pre><code id="l8Code">fruits = ["apple", "banana", "orange"]</code></pre></div><div class="example-code"><span>Output</span><pre id="l8Output" aria-live="polite">Choose an operation.</pre></div><div class="l8-controls"><button type="button" class="animation-btn" onclick="l8Run()">Run operation</button><button type="button" class="animation-btn secondary" onclick="l8Mode(l8Kind)">Reset</button></div></div>
+{% endblock %}
+{% block try_content %}
 
-print(fruits)</code></pre>
-        </div>
-        <p>Output: <strong>["apple", "banana", "orange"]</strong></p>
-    </div>
-
-    <!-- DICTIONARIES -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-book"></i></div>
-            <div>
-                <small>ANOTHER DATA STRUCTURE</small>
-                <h2>Python Dictionaries</h2>
-            </div>
-        </div>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>student = {
-    "name": "rahul",
-    "age": 21,
-    "course": "CSE"
-}
-
-print(student["name"])</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-key"></i>
-                <h3>Key</h3>
-                <p>Identifies the stored value.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-arrow-right"></i>
-                <h3>Value</h3>
-                <p>The actual information stored.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-address-card"></i>
-                <h3>Organized</h3>
-                <p>Data is stored using key-value pairs.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <h3>Easy Access</h3>
-                <p>Values can be accessed using keys.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- DICTIONARY ACCESS -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>REMEMBER</span>
-            <i class="fa-solid fa-key"></i>
-        </div>
-        <h3>Accessing Dictionary Values</h3>
-        <p>Instead of using an index, dictionaries use keys to access their values.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>student = {
-    "name": "rahul",
-    "age": 21
-}
-
-print(student["name"])
-print(student["age"])</code></pre>
-        </div>
-        <p>Output: <strong>rahul</strong> and <strong>21</strong>.</p>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -464,15 +142,11 @@ print(languages)</code></pre>
         <div id="studentResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+{% endblock %}
+{% block practice_content %}
+
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -496,7 +170,7 @@ print(languages)</code></pre>
             Create a list containing three programming
             languages. Add one more language using
             <strong>append()</strong>.
-            Then create a dictionary containing your
+            Then create a dictionary containing a sample student's
             name and course.
         </p>
 
@@ -512,290 +186,24 @@ print(languages)</code></pre>
         <div id="practiceResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>CHECK YOUR KNOWLEDGE</small>
-            <h2>Quick Lists & Dictionaries Quiz</h2>
-        </div>
-    </div>
-
-    <div class="assignment-card">
-        <div class="assignment-top">
-            <div class="assignment-icon">
-                <i class="fa-solid fa-question"></i>
-            </div>
-            <div>
-                <span>QUESTION 01</span>
-                <h3>What is the index of the first item in a Python list?</h3>
-            </div>
-        </div>
-
-        <div class="quiz-options">
-            <button class="quiz-option" onclick="checkAnswer(this, false)">A. 1</button>
-            <button class="quiz-option" onclick="checkAnswer(this, true)">B. 0</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">C. -1</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">D. 2</button>
-        </div>
-
-        <div id="quizResult" class="final-result"></div>
-    </div>
-
-    <button class="continue-complete" onclick="goToSection('complete')">
-        Continue <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-
-    <div class="completion">
-
-        <div class="trophy">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <span class="complete-label">
-            ALMOST THERE!
-        </span>
-
-        <h1>Complete Lesson 8</h1>
-
-        <p>
-            Finish the lesson and continue your Python journey.
-        </p>
-
-        <div class="reward-box">
-            <div>
-                <i class="fa-solid fa-star"></i>
-                <strong>+100 XP</strong>
-            </div>
-            <div>
-                <i class="fa-solid fa-fire"></i>
-                <strong>Keep your streak!</strong>
-            </div>
-        </div>
-
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i>
-            Complete Lesson
-        </button>
-
-        <div id="completionMessage" class="completion-message">
-
-            <div class="success-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-
-            <h3>🎉 Great Job!</h3>
-
-            <p>
-                You completed Lesson 8: Python Lists & Dictionaries.
-            </p>
-
-            <div class="completion-xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP Earned
-            </div>
-
-            <a href="/lesson/python/9" class="primary-btn">
-                Continue to Lesson 9
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
 {% endblock %}
-
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const sections = ["learn", "try", "practice", "quiz", "complete"];
-const sectionProgress = {
-    learn: 0,
-    try: 25,
-    practice: 50,
-    quiz: 75,
-    complete: 100
-};
-
-function goToSection(sectionName) {
-    sections.forEach(section => {
-        const element = document.getElementById(section);
-        if (element) element.classList.remove("active-section");
-    });
-
-    const selected = document.getElementById(sectionName);
-    if (selected) {
-        selected.classList.add("active-section");
-        selected.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.classList.remove("active");
-        if (tab.dataset.section === sectionName) tab.classList.add("active");
-    });
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.remove("active");
-        const current = sections.indexOf(sectionName);
-        const stepIndex = sections.indexOf(step.dataset.step);
-        if (stepIndex <= current) step.classList.add("active");
-    });
-
-    const progress = sectionProgress[sectionName] || 0;
-    document.getElementById("progressPercent").textContent = progress + "%";
-    document.getElementById("progressFill").style.width = progress + "%";
-}
-
-/* =====================================================
-   NAV TABS
-===================================================== */
-document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   LIST CHALLENGE
-===================================================== */
-function runListChallenge() {
-    const code = document.getElementById("listCode").value.trim();
-    const output = document.getElementById("listOutput");
-
-    if (code.includes("[") && code.includes("]")) {
-        output.innerHTML = "apple<br><br>✓ Correct! You accessed the first list item.";
-    } else {
-        output.innerHTML = "💡 Hint: Create a list using [ ] and access the first item with [0].";
-    }
-}
-
-/* =====================================================
-   APPEND CHALLENGE
-===================================================== */
-function runAppendChallenge() {
-    const code = document.getElementById("appendCode").value.trim();
-    const output = document.getElementById("appendOutput");
-    const success = document.getElementById("appendSuccess");
-
-    if (code.includes("append")) {
-        output.innerHTML = "['Python', 'Java', 'C']<br><br>✓ Item added successfully!";
-        if (success) success.style.display = "block";
-    } else {
-        output.innerHTML = "💡 Hint: Use the append() method to add a new item.";
-    }
-}
-
-/* =====================================================
-   DICTIONARY CHALLENGE
-===================================================== */
-function runDictionaryChallenge() {
-    const code = document.getElementById("dictionaryCode").value.trim();
-    const output = document.getElementById("dictionaryOutput");
-
-    if (code.includes("{") && code.includes("}") && code.includes("name")) {
-        output.innerHTML = "rahul<br><br>✓ Dictionary value accessed successfully!";
-    } else {
-        output.innerHTML = "💡 Hint: Create a dictionary with a 'name' key and access it using student['name'].";
-    }
-}
-
-/* =====================================================
-   STUDENT PROFILE CHALLENGE
-===================================================== */
-function checkStudentChallenge() {
-    const code = document.getElementById("studentCode").value.trim();
-    const result = document.getElementById("studentResult");
-
-    if (code.includes("{") && code.includes("}") && code.includes("name") && code.includes("age") && code.includes("course")) {
-        result.innerHTML = "🎉 Excellent! Your student dictionary is correct. +20 XP";
-        result.classList.add("success");
-    } else {
-        result.innerHTML = "💡 Hint: Create a dictionary with name, age and course keys.";
-    }
-}
-
-/* =====================================================
-   PRACTICE CHALLENGE
-===================================================== */
-function checkPracticeChallenge() {
-    const code = document.getElementById("practiceCode").value.trim();
-    const result = document.getElementById("practiceResult");
-
-    if (code.includes("[") && code.includes("]") && code.includes("append") && code.includes("{") && code.includes("}")) {
-        result.innerHTML = "🎉 Excellent! You successfully worked with both lists and dictionaries. +30 XP";
-        result.classList.add("success");
-    } else {
-        result.innerHTML = "💡 Hint: Use a list, append() to it, and create a dictionary.";
-    }
-}
-
-/* =====================================================
-   QUIZ
-===================================================== */
-function checkAnswer(button, correct) {
-    const result = document.getElementById("quizResult");
-    document.querySelectorAll(".quiz-option").forEach(option => {
-        option.disabled = true;
-    });
-
-    if (correct) {
-        button.classList.add("correct");
-        result.innerHTML = "🎉 Correct! Python lists start at index <strong>0</strong>. +10 XP";
-    } else {
-        button.classList.add("wrong");
-        result.innerHTML = "Not quite. The correct answer is <strong>0</strong>.";
-    }
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.add("active");
-    });
-
-    const message = document.getElementById("completionMessage");
-    if (message) {
-        message.classList.add("show");
-    }
-}
-
-/* =====================================================
-   INITIAL STATE
-===================================================== */
-document.addEventListener("DOMContentLoaded", () => {
-    goToSection("learn");
-});
+let l8Kind='list', l8List=['apple','banana','orange'], l8Dict=new Map([['name','Rahul'],['age',21],['course','CSE']]);
+const l8El=id=>document.getElementById(id);
+const l8Repr=v=>typeof v==='string'?JSON.stringify(v):String(v);
+function l8Mode(kind){l8Kind=kind;l8List=['apple','banana','orange'];l8Dict=new Map([['name','Rahul'],['age',21],['course','CSE']]);l8El('l8Op').value='get';l8El('l8Code').textContent=kind==='list'?'fruits = ["apple", "banana", "orange"]':'student = {"name": "Rahul", "age": 21, "course": "CSE"}';l8El('l8Output').textContent='Choose an operation.';l8Render();}
+function l8Render(active){const entries=l8Kind==='list'?Array.from(l8List.entries()):Array.from(l8Dict.entries());const cells=l8El('l8Cells'), select=l8El('l8Key'), old=select.value;cells.replaceChildren();select.replaceChildren();for(const [k,v] of entries){const cell=document.createElement('div');cell.className='l8-cell'+(String(k)===String(active)?' active':'');const label=document.createElement('small');label.textContent=(l8Kind==='list'?'Index ':'Key: ')+k;cell.append(label,document.createTextNode(l8Repr(v)));cells.append(cell);select.add(new Option(String(k),String(k)));}if(entries.some(([k])=>String(k)===old))select.value=old;const op=l8El('l8Op').value;l8El('l8KeyLabel').hidden=op==='add';l8El('l8NewKeyLabel').hidden=!(op==='add'&&l8Kind==='dict');l8El('l8ValueLabel').hidden=!['add','update'].includes(op);}
+function l8Run(){const op=l8El('l8Op').value, list=l8Kind==='list', key=list?Number(l8El('l8Key').value):l8El('l8Key').value, val=l8El('l8Value').value;let active=key, code='', output='';const ref=list?'fruits':'student';const access=k=>ref+'['+(list?k:l8Repr(k))+']';if(op!=='add'&&!l8El('l8Key').options.length){l8El('l8Output').textContent='Collection is empty. Add an item first.';return;}if(op==='get'){code='print('+access(key)+')';output=String(list?l8List[key]:l8Dict.get(key));}else if(op==='add'){if(list){if(l8List.length>=12){l8El('l8Output').textContent='Demo limit: 12 items.';return;}active=l8List.length;l8List.push(val);code='fruits.append('+l8Repr(val)+')';}else{active=l8El('l8NewKey').value.trim();if(!active||l8Dict.has(active)||l8Dict.size>=12){l8El('l8Output').textContent='Enter a new, unique key (maximum 12 items).';return;}l8Dict.set(active,val);code=access(active)+' = '+l8Repr(val);}}else if(op==='update'){if(list)l8List[key]=val;else l8Dict.set(key,val);code=access(key)+' = '+l8Repr(val);}else{if(list){l8List.splice(key,1);code='del '+access(key);}else{l8Dict.delete(key);code='del '+access(key);}active=undefined;}if(op!=='get'){code+='\nprint('+ref+')';output=list?'['+l8List.map(l8Repr).join(', ')+']':'{'+Array.from(l8Dict,([k,v])=>l8Repr(k)+': '+l8Repr(v)).join(', ')+'}';}l8El('l8Code').textContent=code;l8El('l8Output').textContent=output;l8Render(active);}
+function l8Check(input,out,tests,hint){const code=l8El(input).value;const ok=tests.every(r=>r.test(code));l8El(out).textContent=ok?'✓ Expected code pattern found! (Practice check, not Python execution.)':hint;l8El(out).classList.toggle('success',ok);}
+function runListChallenge(){l8Check('listCode','listOutput',[/\w+\s*=\s*\[[^\]\n]+\]/,/print\s*\(\s*\w+\s*\[\s*0\s*\]\s*\)/],'Create a list and print its first item using index 0.');}
+function runAppendChallenge(){l8Check('appendCode','appendOutput',[/\w+\s*=\s*\[/,/\w+\.append\s*\([^\n]+\)/],'Create a list and call append().');}
+function runDictionaryChallenge(){l8Check('dictionaryCode','dictionaryOutput',[/["']name["']\s*:/,/["']course["']\s*:/,/print\s*\(\s*\w+\s*\[\s*["']name["']\s*\]\s*\)/],'Create name and course keys, then print the name.');}
+function checkStudentChallenge(){l8Check('studentCode','studentResult',[/["']name["']\s*:/,/["']age["']\s*:/,/["']course["']\s*:/,/print\s*\(\s*\w+\s*\[\s*["']course["']\s*\]\s*\)/],'Create all three keys and print the course.');}
+function checkPracticeChallenge(){l8Check('practiceCode','practiceResult',[/\w+\s*=\s*\[/,/\.append\s*\(/,/["']name["']\s*:/,/["']course["']\s*:/,/print\s*\(/],'Create a language list, append a language, print the languages and create a student dictionary.');}
+const quizQuestions=[{question:'What is the first list index?',options:['1','0','2','-1'],answer:1,explanation:'Python lists use zero-based indexing.'},{question:'Which method adds an item to the end of a list?',options:['append()','add()','push()','end()'],answer:0,explanation:'append() adds one item at the end.'},{question:'How do you access the name in a student dictionary?',options:['student[0]','student.name()','student["name"]','student(name)'],answer:2,explanation:'Dictionary values are accessed by their keys.'},{question:'What does fruits[1] return for ["apple", "banana"]?',options:['apple','1','Error','banana'],answer:3,explanation:'Index 1 refers to the second item.'},{question:'Which is a dictionary?',options:['[1, 2]','{"name": "Simran"}','(1, 2)','"name"'],answer:1,explanation:'Dictionaries contain key-value pairs.'}];
+document.addEventListener('DOMContentLoaded',()=>l8Mode('list'));
 </script>
 {% endblock %}

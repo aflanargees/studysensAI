@@ -172,3 +172,23 @@ cards.forEach(card => {
     observer.observe(card);
 
 });
+
+// =====================================
+// Dynamic Progress Circle
+// =====================================
+
+const progressCircle = document.querySelector(".progress-circle");
+
+if (progressCircle) {
+
+    const progress = Number(
+        progressCircle.dataset.progress
+    ) || 0;
+
+    progressCircle.style.background =
+        `conic-gradient(
+            #8b5cf6 ${progress}%,
+            #e2e8f0 0
+        )`;
+
+}

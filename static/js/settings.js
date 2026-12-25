@@ -1,146 +1,126 @@
+
 /* =========================================
    STUDYSENSE SETTINGS
 ========================================= */
 
 
 /* ================================
-   ELEMENTS
+   SAVE SETTINGS TO DATABASE
 ================================ */
 
-const themeToggle =
-    document.getElementById("themeToggle");
+async function saveSetting(field, value) {
 
-const darkModeToggle =
-    document.getElementById("darkModeToggle");
+    try {
 
-const appearanceTheme =
-    localStorage.getItem("studySenseTheme");
+        const response = await fetch("/update-settings", {
 
+            method: "POST",
 
-/* ================================
-   APPLY THEME
-================================ */
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-function applyTheme(theme) {
+            body: JSON.stringify({
+                [field]: value
+            })
 
-    if (theme === "dark") {
+        });
 
-        document.body.classList.add("dark-mode");
+        const data = await response.json();
 
-        themeToggle.innerHTML =
-            '<i class="fa-solid fa-sun"></i>';
+        if (!response.ok || !data.success) {
 
-        darkModeToggle.checked = true;
+            showMessage(
+                data.message || "Unable to save settings."
+            );
 
-    } else {
+            return false;
+        }
 
-        document.body.classList.remove("dark-mode");
+        return true;
 
-        themeToggle.innerHTML =
-            '<i class="fa-solid fa-moon"></i>';
+    } catch (error) {
 
-        darkModeToggle.checked = false;
+        console.error("Settings error:", error);
+
+        showMessage("Unable to connect to server.");
+
+        return false;
     }
+
 }
 
 
-applyTheme(appearanceTheme || "light");
-
-
 /* ================================
-   TOP THEME BUTTON
+   CHECKBOX SETTINGS
 ================================ */
 
-themeToggle.addEventListener("click", () => {
+const checkboxSettings = [
 
-    const isDark =
-        document.body.classList.toggle("dark-mode");
-
-    const theme =
-        isDark ? "dark" : "light";
-
-    localStorage.setItem(
-        "studySenseTheme",
-        theme
-    );
-
-    applyTheme(theme);
-
-});
-
-
-/* ================================
-   DARK MODE SETTING
-================================ */
-
-darkModeToggle.addEventListener("change", function () {
-
-    const theme =
-        this.checked ? "dark" : "light";
-
-    localStorage.setItem(
-        "studySenseTheme",
-        theme
-    );
-
-    applyTheme(theme);
-
-    showMessage(
-        this.checked
-            ? "Dark mode enabled."
-            : "Light mode enabled."
-    );
-
-});
-
-
-/* ================================
-   NOTIFICATIONS
-================================ */
-
-const notificationSettings = [
     {
         id: "learningReminder",
+        field: "learning_reminder",
         name: "Learning reminders"
     },
+
     {
         id: "quizNotification",
+        field: "quiz_notification",
         name: "Quiz notifications"
     },
+
     {
         id: "projectNotification",
+        field: "project_notification",
         name: "Project notifications"
+    },
+
+    {
+        id: "simpleCode",
+        field: "simple_code",
+        name: "Simple code explanations"
     }
+
 ];
 
 
-notificationSettings.forEach(setting => {
+checkboxSettings.forEach(setting => {
 
     const element =
         document.getElementById(setting.id);
 
-    const saved =
-        localStorage.getItem(setting.id);
+    if (!element) return;
 
-    if (saved !== null) {
-        element.checked = saved === "true";
-    }
+    let previousValue = element.checked;
 
+    element.addEventListener("change", async function () {
 
-    element.addEventListener("change", function () {
+        const newValue = this.checked;
 
-        localStorage.setItem(
-            setting.id,
-            this.checked
+        this.disabled = true;
+
+        const success = await saveSetting(
+            setting.field,
+            newValue
         );
 
-        showMessage(
-            `${setting.name} ${
-                this.checked
-                    ? "enabled."
-                    : "disabled."
-            }`
-        );
+        if (success) {
+
+            previousValue = newValue;
+
+            showMessage(
+                `${setting.name} ${
+                    newValue ? "enabled." : "disabled."
+                }`
+            );
+
+        } else {
+
+            this.checked = previousValue;
+
+        }
+
+        this.disabled = false;
 
     });
 
@@ -148,123 +128,72 @@ notificationSettings.forEach(setting => {
 
 
 /* ================================
-   LANGUAGE
+   DROPDOWN SETTINGS
 ================================ */
 
-const languageSelect =
-    document.getElementById("languageSelect");
+const dropdownSettings = [
 
-const savedLanguage =
-    localStorage.getItem("preferredLanguage");
+    {
+        id: "languageSelect",
+        field: "preferred_language",
+        name: "Preferred language"
+    },
 
+    {
+        id: "difficultySelect",
+        field: "preferred_difficulty",
+        name: "Difficulty"
+    },
 
-if (savedLanguage) {
-    languageSelect.value = savedLanguage;
-}
+    {
+        id: "responseStyle",
+        field: "response_style",
+        name: "AI response style"
+    }
 
-
-languageSelect.addEventListener("change", function () {
-
-    localStorage.setItem(
-        "preferredLanguage",
-        this.value
-    );
-
-    showMessage(
-        `Preferred language set to ${this.options[this.selectedIndex].text}.`
-    );
-
-});
+];
 
 
-/* ================================
-   DIFFICULTY
-================================ */
+dropdownSettings.forEach(setting => {
 
-const difficultySelect =
-    document.getElementById("difficultySelect");
+    const element =
+        document.getElementById(setting.id);
 
-const savedDifficulty =
-    localStorage.getItem("preferredDifficulty");
+    if (!element) return;
 
+    let previousValue = element.value;
 
-if (savedDifficulty) {
-    difficultySelect.value = savedDifficulty;
-}
+    element.addEventListener("change", async function () {
 
+        const newValue = this.value;
 
-difficultySelect.addEventListener("change", function () {
+        const selectedText =
+            this.options[this.selectedIndex].text;
 
-    localStorage.setItem(
-        "preferredDifficulty",
-        this.value
-    );
+        this.disabled = true;
 
-    showMessage(
-        `Difficulty set to ${this.options[this.selectedIndex].text}.`
-    );
+        const success = await saveSetting(
+            setting.field,
+            newValue
+        );
 
-});
+        if (success) {
 
+            previousValue = newValue;
 
-/* ================================
-   AI RESPONSE STYLE
-================================ */
+            showMessage(
+                `${setting.name} set to ${selectedText}.`
+            );
 
-const responseStyle =
-    document.getElementById("responseStyle");
+        } else {
 
-const savedResponseStyle =
-    localStorage.getItem("responseStyle");
+            this.value = previousValue;
 
+        }
 
-if (savedResponseStyle) {
-    responseStyle.value = savedResponseStyle;
-}
+        this.disabled = false;
 
-
-responseStyle.addEventListener("change", function () {
-
-    localStorage.setItem(
-        "responseStyle",
-        this.value
-    );
-
-    showMessage(
-        `AI response style set to ${this.options[this.selectedIndex].text}.`
-    );
-
-});
-
-
-/* ================================
-   SIMPLE CODE
-================================ */
-
-const simpleCode =
-    document.getElementById("simpleCode");
-
-const savedSimpleCode =
-    localStorage.getItem("simpleCode");
-
-
-if (savedSimpleCode !== null) {
-    simpleCode.checked = savedSimpleCode === "true";
-}
-
-
-simpleCode.addEventListener("change", function () {
-
-    localStorage.setItem(
-        "simpleCode",
-        this.checked
-    );
-
-    showMessage(
-        this.checked
-            ? "Simple code explanations enabled."
-            : "Simple code explanations disabled."
-    );
+    });
 
 });
 
@@ -273,25 +202,34 @@ simpleCode.addEventListener("change", function () {
    NOTIFICATION BUTTON
 ================================ */
 
-document.getElementById("notificationBtn")
-    .addEventListener("click", () => {
+const notificationBtn =
+    document.getElementById("notificationBtn");
+
+if (notificationBtn) {
+
+    notificationBtn.addEventListener("click", () => {
 
         showMessage("No new notifications.");
 
     });
+
+}
 
 
 /* ================================
    DELETE ACCOUNT
 ================================ */
 
-document.getElementById("deleteAccountBtn")
-    .addEventListener("click", () => {
+const deleteAccountBtn =
+    document.getElementById("deleteAccountBtn");
 
-        const confirmed =
-            confirm(
-                "Are you sure you want to delete your account?"
-            );
+if (deleteAccountBtn) {
+
+    deleteAccountBtn.addEventListener("click", () => {
+
+        const confirmed = confirm(
+            "Are you sure you want to delete your account?"
+        );
 
         if (confirmed) {
 
@@ -302,6 +240,8 @@ document.getElementById("deleteAccountBtn")
         }
 
     });
+
+}
 
 
 /* ================================
@@ -317,26 +257,20 @@ function showMessage(message) {
         oldMessage.remove();
     }
 
-
     const messageBox =
         document.createElement("div");
 
-    messageBox.className =
-        "settings-message";
+    messageBox.className = "settings-message";
 
-    messageBox.textContent =
-        message;
-
+    messageBox.textContent = message;
 
     document.body.appendChild(messageBox);
-
 
     setTimeout(() => {
 
         messageBox.classList.add("show");
 
     }, 10);
-
 
     setTimeout(() => {
 

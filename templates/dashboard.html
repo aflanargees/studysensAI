@@ -16,9 +16,12 @@
         <p>Continue your programming journey with AI-powered learning.</p>
     </div>
 
-    <div class="progress-circle">
-        <span>{{ overall_progress | default(0) }}%</span>
-    </div>
+       <div class="progress-circle"
+     data-progress="{{ overall_progress }}">
+
+    <span>{{ overall_progress }}%</span>
+
+</div>
 </section>
 
 <!-- Statistics -->
@@ -38,8 +41,8 @@
             <i class="fa-solid fa-circle-check"></i>
         </div>
         <div>
-            <h3>{{ quiz_count | default(quizzes_completed | default(0)) }}</h3>
-            <p>Quizzes</p>
+            <h3>{{ completed_count }}</h3>
+            <p>Lessons Completed</p>
         </div>
     </div>
 
@@ -67,26 +70,80 @@
 <!-- Dashboard Grid -->
 <section class="dashboard-grid">
     <!-- Continue Learning -->
-    <div class="card continue">
-        <h2>Continue Learning</h2>
+    <!-- Continue Learning -->
 
-        <div class="course">
-            <img src="{{ url_for('static', filename='images/python.png') }}" alt="Python">
+<div class="card continue">
 
-            <div>
-                <h3>Python Programming</h3>
-                <p>Lesson 1 • Introduction to Python</p>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width:0%;"></div>
+    <h2>Continue Learning</h2>
+
+    <div class="course">
+
+        <img src="{{ url_for('static', filename='images/python.png') }}"
+             alt="Python">
+
+        <div>
+
+            <h3>Python Programming</h3>
+
+            {% if course_completed %}
+
+                <p>🎉 Course Completed!</p>
+
+            {% else %}
+
+                <p>
+                    Lesson {{ next_lesson }} •
+                    {{ next_lesson_title }}
+                </p>
+
+            {% endif %}
+
+            <div class="progress-bar">
+
+                 <div class="progress-fill"
+                     data-progress="{{ python_progress }}">
                 </div>
+                 <script>
+                    const progressFill = document.currentScript.previousElementSibling;
+                    progressFill.style.width = `${progressFill.dataset.progress}%`;
+                 </script>
+
             </div>
+
+            <p style="font-size:13px; margin-top:8px;">
+
+                {{ completed_count }} of {{ total_lessons }}
+                lessons completed • {{ python_progress }}%
+
+            </p>
+
         </div>
 
-        <a href="{{ url_for('python_course') }}" class="primary-btn" style="text-decoration:none;display:inline-block;">
-            Start Learning
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
     </div>
+
+    <a href="{{ continue_url }}"
+       class="primary-btn"
+       style="text-decoration:none; display:inline-block;">
+
+        {% if course_completed %}
+
+            Review Course
+
+        {% elif completed_count > 0 %}
+
+            Continue Learning
+
+        {% else %}
+
+            Start Learning
+
+        {% endif %}
+
+        <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+</div>
 
     <!-- AI Tutor -->
     <div class="card ai-card">

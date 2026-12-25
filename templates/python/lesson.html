@@ -1,154 +1,17 @@
-{% extends "base.html" %}
+{% extends "python/lesson_base.html" %}
 
-{% block title %}Lesson 1 | Introduction to Python | StudySense AI{% endblock %}
+{% set lesson_number = 1 %}
+{% set lesson_title = "Introduction to Python" %}
+{% set lesson_description = "Let's start your Python journey. Learn the basics, explore where Python is used, and write your first program." %}
+{% set lesson_duration = 15 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Every expert was once a beginner." %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
+{% block learn_content %}
 
-{% block content %}
-<!-- ================= BREADCRUMB ================= -->
-<div class="breadcrumb" style="margin-bottom: 20px;">
-    <a href="{{ url_for('courses') }}">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="{{ url_for('python_course') }}">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 1</strong>
-</div>
 
-<!-- ================= HERO ================= -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 1
-        </span>
 
-        <h1>Introduction to Python</h1>
-
-        <p>
-            Let's start your Python journey. Learn the basics,
-            explore where Python is used, and write your first program.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                15 min
-            </span>
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +10 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's learn!</span>
-    </div>
-</section>
-
-<!-- ================= PROGRESS ================= -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle">
-                <i class="fa-solid fa-book-open"></i>
-            </div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle">
-                <i class="fa-solid fa-code"></i>
-            </div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle">
-                <i class="fa-solid fa-pen"></i>
-            </div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle">
-                <i class="fa-solid fa-question"></i>
-            </div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle">
-                <i class="fa-solid fa-trophy"></i>
-            </div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- ================= LEARNING NAV ================= -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i>
-        Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i>
-        Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i>
-        Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i>
-        Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i>
-        Finish
-    </button>
-</div>
-
-<!-- ================= LEARN ================= -->
-<section class="learning-section active-section" id="learn">
     <div class="section-title">
         <span class="number">01</span>
         <div>
@@ -241,14 +104,217 @@
         </div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try
-        <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
 
-<!-- ================= TRY ================= -->
-<section class="learning-section" id="try">
+<!-- =====================================
+     INTERACTIVE PYTHON EXECUTION ANIMATION
+====================================== -->
+
+<div class="animation-card" data-execution-demo>
+
+    <div class="animation-header">
+
+        <div class="animation-icon">
+            <i class="fa-solid fa-clapperboard"></i>
+        </div>
+
+        <div>
+            <small>INTERACTIVE LEARNING</small>
+            <h2>How Does Python Execute Code?</h2>
+        </div>
+
+    </div>
+
+    <p class="animation-description">
+        Python executes instructions in order.
+        Watch how these Python statements are processed
+        and how the results appear in the terminal.
+    </p>
+
+
+    <!-- CODE WINDOW -->
+
+    <div class="execution-window">
+
+        <div class="execution-header">
+
+            <div class="execution-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <span>main.py</span>
+
+            <i class="fa-brands fa-python"></i>
+
+        </div>
+
+        <div class="execution-code">
+
+            <!-- LINE 1 -->
+
+            <div class="execution-line"
+                 data-output="Hello, World!"
+                 data-explanation="Python reads the first print() statement and displays Hello, World! in the terminal.">
+
+                <span class="line-number">1</span>
+
+                <code><span class="python-function">print</span>(<span class="python-string">"Hello, World!"</span>)</code>
+
+            </div>
+
+
+            <!-- LINE 2 -->
+
+            <div class="execution-line"
+                 data-output="Welcome to Python"
+                 data-explanation="Python moves to the second instruction and displays Welcome to Python.">
+
+                <span class="line-number">2</span>
+
+                <code><span class="python-function">print</span>(<span class="python-string">"Welcome to Python"</span>)</code>
+
+            </div>
+
+
+            <!-- LINE 3 -->
+
+            <div class="execution-line"
+                 data-output="Let's start coding!"
+                 data-explanation="Python executes the final print() statement and finishes the program.">
+
+                <span class="line-number">3</span>
+
+                <code><span class="python-function">print</span>(<span class="python-string">"Let's start coding!"</span>)</code>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- EXECUTION FLOW -->
+
+    <div class="execution-flow">
+
+        <div class="flow-node">
+
+            <i class="fa-solid fa-code"></i>
+
+            <h4>Python Code</h4>
+
+            <p>Instructions written by you</p>
+
+        </div>
+
+        <div class="flow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+        <div class="flow-node">
+
+            <i class="fa-brands fa-python"></i>
+
+            <h4>Interpreter</h4>
+
+            <p>Processes the instructions</p>
+
+        </div>
+
+        <div class="flow-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+        </div>
+
+        <div class="flow-node">
+
+            <i class="fa-solid fa-terminal"></i>
+
+            <h4>Output</h4>
+
+            <p>Displays the result</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- TERMINAL -->
+
+    <div class="animation-terminal">
+
+        <div class="terminal-label">
+
+            <i class="fa-solid fa-terminal"></i>
+
+            TERMINAL OUTPUT
+
+        </div>
+
+        <div class="terminal-content terminal-placeholder"
+             aria-live="polite">
+
+            Waiting for execution...
+
+        </div>
+
+    </div>
+
+
+    <!-- EXPLANATION -->
+
+    <div class="animation-explanation">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <p aria-live="polite">
+            Python executes these instructions one by one.
+            Click Run Code or Next Step to begin.
+        </p>
+
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="animation-controls">
+
+        <button type="button"
+                class="animation-btn run-animation">
+
+            <i class="fa-solid fa-play"></i>
+
+            Run Code
+
+        </button>
+
+        <button type="button"
+                class="animation-btn secondary next-animation">
+
+            <i class="fa-solid fa-forward-step"></i>
+
+            Next Step
+
+        </button>
+
+        <button type="button"
+                class="animation-btn secondary reset-animation">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+            Reset
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- END OF INTERACTIVE ANIMATION -->
+
+{% endblock %}
+
+{% block try_content %}
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -355,7 +421,7 @@
 
             <div class="example-hint">
                 <span>Example:</span>
-                <code>print("Afa")</code>
+                <code>print("rahul")</code>
             </div>
         </div>
 
@@ -371,7 +437,7 @@
                 </button>
             </div>
 
-            <textarea id="nameCode" placeholder='Example: print("Afa")'></textarea>
+            <textarea id="nameCode" placeholder='Example: print("rahul")'></textarea>
 
             <div class="output-box">
                 <small>OUTPUT</small>
@@ -415,15 +481,9 @@
 
         <div id="finalResult" class="final-result"></div>
     </div>
+{% endblock %}
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice
-        <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- ================= PRACTICE ================= -->
-<section class="learning-section" id="practice">
+{% block practice_content %}
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -511,190 +571,10 @@
             </div>
         </div>
     </div>
-
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz
-        <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- ================= QUIZ ================= -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>KNOWLEDGE CHECK</small>
-            <h2>Python Quick Quiz 🧠</h2>
-        </div>
-    </div>
-
-    <div class="quiz-card">
-        <div class="quiz-top">
-            <div>
-                <span>LESSON 1 QUIZ</span>
-                <h3>Test What You Learned</h3>
-            </div>
-            <div class="quiz-xp">⭐ +50 XP</div>
-        </div>
-
-        <div class="question-progress">
-            <div class="question-count">
-                Question <strong id="questionNumber">1</strong> of 5
-            </div>
-            <div class="question-bar">
-                <div id="questionProgress"></div>
-            </div>
-        </div>
-
-        <div class="question-area">
-            <div class="question-icon">
-                <i class="fa-solid fa-question"></i>
-            </div>
-            <h2 id="questionText">What is Python?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-        </div>
-
-        <div id="quizFeedback" class="quiz-feedback">
-            <strong id="feedbackTitle"></strong>
-            <p id="feedbackText"></p>
-        </div>
-
-        <button id="nextQuestionBtn" class="quiz-next" onclick="nextQuestion()" disabled>
-            Select an Answer
-            <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-
-    <div id="quizResult" class="quiz-result">
-        <div class="result-trophy">🏆</div>
-        <span>QUIZ COMPLETE</span>
-        <h2>Great Job!</h2>
-        <p id="scoreText">You scored 0 out of 5.</p>
-        <div class="score-xp">
-            ⭐ <strong id="xpEarned">0 XP</strong>
-        </div>
-        <button class="continue-complete" onclick="goToSection('complete')">
-            Continue
-            <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-</section>
-
-<!-- ================= COMPLETE ================= -->
-<section class="learning-section" id="complete">
-    <div class="completion">
-        <div class="trophy">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <span class="complete-label">ALMOST THERE!</span>
-        <h1>Complete Lesson 1</h1>
-        <p>Finish the lesson and continue your Python journey.</p>
-
-        <div class="reward-box">
-            <div>
-                <i class="fa-solid fa-star"></i>
-                <strong>+100 XP</strong>
-            </div>
-            <div>
-                <i class="fa-solid fa-fire"></i>
-                <strong>Keep your streak!</strong>
-            </div>
-        </div>
-
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i>
-            Complete Lesson
-        </button>
-
-        <div id="completionMessage" class="completion-message">
-            <div class="success-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <h3>🎉 Great Job!</h3>
-            <p>You completed Lesson 1: Introduction to Python.</p>
-            <div class="completion-xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP Earned
-            </div>
-            <a href="{{ url_for('python_lesson_2') }}" class="primary-btn">
-                Continue to Lesson 2
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- ================= MOTIVATION ================= -->
-<div class="motivation">
-    <i class="fa-solid fa-quote-left"></i>
-    <span>Every expert was once a beginner.</span>
-    <i class="fa-solid fa-quote-right"></i>
-</div>
 {% endblock %}
 
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-    /* ================= SECTION NAVIGATION ================= */
-    const tabs = document.querySelectorAll(".nav-tab");
-    const sections = document.querySelectorAll(".learning-section");
-    const steps = document.querySelectorAll(".step");
-
-    const sectionOrder = [
-        "learn",
-        "try",
-        "practice",
-        "quiz",
-        "complete"
-    ];
-
-    function goToSection(sectionName) {
-        sections.forEach(section => {
-            section.classList.remove("active-section");
-        });
-
-        tabs.forEach(tab => {
-            tab.classList.remove("active");
-        });
-
-        steps.forEach(step => {
-            step.classList.remove("active");
-        });
-
-        document.getElementById(sectionName).classList.add("active-section");
-        document.querySelector(`.nav-tab[data-section="${sectionName}"]`).classList.add("active");
-        document.querySelector(`.step[data-step="${sectionName}"]`).classList.add("active");
-
-        updateProgress(sectionName);
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-
-    tabs.forEach(tab => {
-        tab.addEventListener("click", () => {
-            goToSection(tab.dataset.section);
-        });
-    });
-
-    /* ================= PROGRESS ================= */
-    function updateProgress(sectionName) {
-        const index = sectionOrder.indexOf(sectionName);
-        const percent = Math.round((index / (sectionOrder.length - 1)) * 100);
-
-        document.getElementById("progressPercent").innerText = percent + "%";
-        document.getElementById("progressFill").style.width = percent + "%";
-
-        steps.forEach((step, i) => {
-            if (i <= index) {
-                step.classList.add("active");
-            }
-        });
-    }
-
-    /* ================= PRINT CHALLENGE ================= */
     function runPrintChallenge() {
         const code = document.getElementById("printChallenge").value.trim();
         const output = document.getElementById("printOutput");
@@ -738,7 +618,7 @@
         } else {
             output.innerText = "Something is not quite right.";
             output.classList.remove("correct");
-            hint.innerHTML = '💡 Hint: Write something like <strong>print("Afa")</strong>';
+            hint.innerHTML = '💡 Hint: Write something like <strong>print("rahul")</strong>';
             hint.classList.remove("correct-hint");
             success.classList.remove("show");
         }
@@ -815,7 +695,7 @@
         const matches = [...code.matchAll(/print\s*\(\s*["'](.+?)["']\s*\)/g)];
 
         if (matches.length >= 2) {
-            output.innerHTML = matches[0][1] + "<br>" + matches[1][1];
+            output.replaceChildren(document.createTextNode(matches[0][1]), document.createElement("br"), document.createTextNode(matches[1][1]));
             output.classList.add("correct");
             success.classList.add("show");
             document.getElementById("practiceNext").classList.add("unlocked");
@@ -872,150 +752,16 @@
             explanation: 'print("Python") is the correct syntax.'
         },
         {
-            question: 'What does print("Afa") do?',
+            question: 'What does print("rahul") do?',
             options: [
-                "Stores Afa in a variable",
-                "Displays Afa on the screen",
-                "Deletes Afa",
+                "Stores rahul in a variable",
+                "Displays rahul on the screen",
+                "Deletes rahul",
                 "Creates a Python file"
             ],
             answer: 1,
             explanation: 'The print() function displays the given text as output.'
         }
     ];
-
-    let currentQuestion = 0;
-    let quizScore = 0;
-    let answered = false;
-
-    function loadQuestion() {
-        const question = quizQuestions[currentQuestion];
-
-        document.getElementById("questionNumber").innerText = currentQuestion + 1;
-        document.getElementById("questionText").innerText = question.question;
-
-        const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
-        document.getElementById("questionProgress").style.width = progress + "%";
-
-        const optionsContainer = document.getElementById("answerOptions");
-        optionsContainer.innerHTML = "";
-
-        document.getElementById("quizFeedback").classList.remove("show");
-
-        const nextBtn = document.getElementById("nextQuestionBtn");
-        nextBtn.disabled = true;
-        nextBtn.innerHTML = 'Select an Answer <i class="fa-solid fa-arrow-right"></i>';
-
-        answered = false;
-
-        question.options.forEach((option, index) => {
-            const button = document.createElement("button");
-            button.className = "answer-option";
-            button.innerHTML = `
-                <span class="option-letter">${String.fromCharCode(65 + index)}</span>
-                <span>${option}</span>
-            `;
-            button.onclick = () => selectAnswer(index);
-            optionsContainer.appendChild(button);
-        });
-    }
-
-    function selectAnswer(selected) {
-        if (answered) return;
-        answered = true;
-
-        const question = quizQuestions[currentQuestion];
-        const options = document.querySelectorAll(".answer-option");
-
-        options.forEach((option, index) => {
-            option.disabled = true;
-            if (index === question.answer) {
-                option.classList.add("correct");
-            }
-            if (index === selected && selected !== question.answer) {
-                option.classList.add("wrong");
-            }
-        });
-
-        const feedback = document.getElementById("quizFeedback");
-        const feedbackTitle = document.getElementById("feedbackTitle");
-        const feedbackText = document.getElementById("feedbackText");
-
-        feedback.classList.add("show");
-
-        if (selected === question.answer) {
-            quizScore++;
-            feedback.classList.add("correct-feedback");
-            feedbackTitle.innerText = "🎉 Correct!";
-            feedbackText.innerText = question.explanation;
-        } else {
-            feedback.classList.add("wrong-feedback");
-            feedbackTitle.innerText = "💡 Not quite!";
-            feedbackText.innerText = question.explanation;
-        }
-
-        const nextBtn = document.getElementById("nextQuestionBtn");
-        nextBtn.disabled = false;
-
-        if (currentQuestion === quizQuestions.length - 1) {
-            nextBtn.innerHTML = 'See My Result <i class="fa-solid fa-trophy"></i>';
-        } else {
-            nextBtn.innerHTML = 'Next Question <i class="fa-solid fa-arrow-right"></i>';
-        }
-    }
-
-    function nextQuestion() {
-        if (!answered) return;
-
-        if (currentQuestion < quizQuestions.length - 1) {
-            currentQuestion++;
-            loadQuestion();
-        } else {
-            showQuizResult();
-        }
-    }
-
-    function showQuizResult() {
-        document.querySelector(".quiz-card").style.display = "none";
-        document.querySelector(".quiz-result").classList.add("show");
-
-        const percentage = Math.round((quizScore / quizQuestions.length) * 100);
-        document.getElementById("scoreText").innerText = `You scored ${quizScore} out of 5 (${percentage}%).`;
-        document.getElementById("xpEarned").innerText = `${quizScore * 10} XP`;
-    }
-
-    const originalGoToSection = goToSection;
-    goToSection = function (sectionName) {
-        originalGoToSection(sectionName);
-
-        if (sectionName === "quiz") {
-            currentQuestion = 0;
-            quizScore = 0;
-            document.querySelector(".quiz-card").style.display = "block";
-            document.querySelector(".quiz-result").classList.remove("show");
-            loadQuestion();
-        }
-    };
-
-    /* ================= COMPLETE LESSON ================= */
-    function finishLesson() {
-        document.getElementById("progressFill").style.width = "100%";
-        document.getElementById("progressPercent").innerText = "100%";
-
-        const button = document.querySelector(".finish-btn");
-        if (button) {
-            button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-            button.disabled = true;
-        }
-
-        document.querySelectorAll(".step").forEach(step => {
-            step.classList.add("active");
-        });
-
-        const message = document.getElementById("completionMessage");
-        if (message) {
-            message.classList.add("show");
-        }
-    }
 </script>
 {% endblock %}

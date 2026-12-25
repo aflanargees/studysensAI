@@ -310,57 +310,57 @@ button {
    DARK MODE
 ================================ */
 
-body.dark-mode .settings-card {
+body:not(.light-mode) .settings-card {
     background: #1e293b;
     border-color: rgba(255, 255, 255, .06);
 }
 
-body.dark-mode .page-title h1,
-body.dark-mode .card-heading h3,
-body.dark-mode .setting-info h4 {
+body:not(.light-mode) .page-title h1,
+body:not(.light-mode) .card-heading h3,
+body:not(.light-mode) .setting-info h4 {
     color: #ffffff;
 }
 
-body.dark-mode .page-title p,
-body.dark-mode .card-heading p {
+body:not(.light-mode) .page-title p,
+body:not(.light-mode) .card-heading p {
     color: #94a3b8;
 }
 
-body.dark-mode .setting-row,
-body.dark-mode .action-row {
+body:not(.light-mode) .setting-row,
+body:not(.light-mode) .action-row {
     border-color: #334155;
 }
 
-body.dark-mode .setting-icon {
+body:not(.light-mode) .setting-icon {
     background: #0f172a;
     color: #94a3b8;
 }
 
-body.dark-mode .setting-row select {
+body:not(.light-mode) .setting-row select {
     background: #0f172a;
     border-color: #334155;
     color: #e2e8f0;
 }
 
-body.dark-mode .action-button {
+body:not(.light-mode) .action-button {
     background: #1e293b;
     border-color: #475569;
 }
 
-body.dark-mode .logout-button {
+body:not(.light-mode) .logout-button {
     background: #475569;
 }
 
-body.dark-mode .delete-row {
+body:not(.light-mode) .delete-row {
     border-color: #7f1d1d;
 }
 
-body.dark-mode .delete-button {
+body:not(.light-mode) .delete-button {
     background: #450a0a;
     border-color: #7f1d1d;
 }
 
-body.dark-mode .settings-message {
+body:not(.light-mode) .settings-message {
     background: #ffffff;
     color: #111827;
 }
@@ -387,4 +387,28 @@ body.dark-mode .settings-message {
     .setting-info p {
         max-width: 300px;
     }
+}
+
+/* Light Mode Text Fix */
+
+body.light-mode .page-title h1,
+body.light-mode .card-heading h3,
+body.light-mode .setting-info h4 {
+    color: #111827;
+}
+
+body.light-mode .setting-info p {
+    color: #64748b;
+}
+
+body:not(.light-mode) .delete-icon {
+    background: #450a0a;
+    color: #f87171;
+}
+
+a.action-button {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }

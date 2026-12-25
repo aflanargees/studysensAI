@@ -1,944 +1,1367 @@
-{% extends "base.html" %}
+{% extends "python/lesson_base.html" %}
 
-{% block title %}Lesson 3 | Python Data Types{% endblock %}
+{% set lesson_number = 3 %}
+{% set lesson_title = "Python Data Types" %}
+{% set lesson_description = "Learn how Python stores different kinds of information using data types." %}
+{% set lesson_duration = 20 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Every line of code brings you closer to becoming a developer." %}
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
 
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 3</strong>
+<!-- =========================================
+     LEARN SECTION
+========================================= -->
+
+{% block learn_content %}
+
+<div class="section-title">
+    <span class="number">01</span>
+    <div>
+        <small>LET'S BEGIN</small>
+        <h2>What are Data Types?</h2>
+    </div>
 </div>
 
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 3
-        </span>
+<div class="learning-grid">
 
-        <h1>Python Data Types</h1>
+    <div class="lesson-card main-card">
 
         <p>
-            Learn how Python stores different kinds of
-            information using data types.
+            A data type tells Python what kind of
+            value a variable contains.
         </p>
 
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                20 min
-            </span>
+        <p>
+            For example, a person's name is text,
+            age is a whole number, and height can
+            be a decimal number.
+        </p>
 
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
+        <p>
+            Python automatically determines the
+            data type based on the assigned value.
+        </p>
 
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
+        <div class="highlight">
+            <i class="fa-solid fa-lightbulb"></i>
+
+            <div>
+                <strong>Think about it</strong>
+
+                <p>
+                    Just like different containers hold
+                    different items, Python uses different
+                    data types to represent information.
+                </p>
+            </div>
         </div>
+
     </div>
 
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
+    <div class="fact-card">
 
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
+        <div class="fact-icon">
+            <i class="fa-solid fa-cubes"></i>
         </div>
 
-        <span>Let's learn!</span>
+        <h3>Basic Data Types</h3>
+
+        <div class="fact">
+            <i class="fa-solid fa-check"></i>
+            <span>String (str)</span>
+        </div>
+
+        <div class="fact">
+            <i class="fa-solid fa-check"></i>
+            <span>Integer (int)</span>
+        </div>
+
+        <div class="fact">
+            <i class="fa-solid fa-check"></i>
+            <span>Float (float)</span>
+        </div>
+
+        <div class="fact">
+            <i class="fa-solid fa-check"></i>
+            <span>Boolean (bool)</span>
+        </div>
+
     </div>
-</section>
 
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
 </div>
 
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
-    <div class="section-title">
-        <span class="number">01</span>
-        <div>
-            <small>LET'S BEGIN</small>
-            <h2>What are Data Types?</h2>
-        </div>
-    </div>
 
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                A data type tells Python what kind of
-                value we are working with.
-            </p>
-            <p>
-                Different values need different data types.
-                For example, a name is text, while age is
-                usually a number.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Think about it</strong>
-                    <p>
-                        Data types help Python understand
-                        what kind of information a value
-                        represents.
-                    </p>
-                </div>
-            </div>
-        </div>
+<!-- STRING -->
 
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-cube"></i>
-            </div>
-            <h3>Common Data Types</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>String</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Integer</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Float</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Boolean</span></div>
-        </div>
-    </div>
+<div class="real-world">
 
-    <!-- STRING -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-font"></i></div>
-            <div>
-                <small>DATA TYPE 01</small>
-                <h2>String</h2>
-            </div>
-        </div>
-        <p>A string is used to store text. Strings are written inside quotes.</p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>name = "Rahul"</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-font"></i>
-                <h3>String</h3>
-                <p>Stores text such as a person's name.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-quote-left"></i>
-                <h3>Quotes</h3>
-                <p>Text is normally written inside quotes.</p>
-            </div>
-        </div>
-    </div>
+    <div class="real-title">
 
-    <!-- INTEGER -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-hashtag"></i></div>
-            <div>
-                <small>DATA TYPE 02</small>
-                <h2>Integer</h2>
-            </div>
-        </div>
-        <p>An integer is a whole number without a decimal point.</p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>age = 20</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-hashtag"></i>
-                <h3>Integer</h3>
-                <p>Used for whole numbers.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-calculator"></i>
-                <h3>Example</h3>
-                <p>10, 20 and 100 are integers.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- FLOAT -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-calculator"></i></div>
-            <div>
-                <small>DATA TYPE 03</small>
-                <h2>Float</h2>
-            </div>
-        </div>
-        <p>A float is a number that contains a decimal point.</p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>price = 99.50</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-calculator"></i>
-                <h3>Float</h3>
-                <p>Used for decimal numbers.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-arrow-down-1-9"></i>
-                <h3>Example</h3>
-                <p>3.14 and 99.50 are floats.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- BOOLEAN -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-toggle-on"></i></div>
-            <div>
-                <small>DATA TYPE 04</small>
-                <h2>Boolean</h2>
-            </div>
-        </div>
-        <p>A Boolean stores one of two values: <strong>True</strong> or <strong>False</strong>.</p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>is_student = True</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-check"></i>
-                <h3>True</h3>
-                <p>Represents a true condition.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-xmark"></i>
-                <h3>False</h3>
-                <p>Represents a false condition.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- TYPE -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT</span>
-            <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <h3>Use type() to check a data type</h3>
-        <p>Python provides the <strong>type()</strong> function to find the data type of a value.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>age = 20
-print(type(age))</code></pre>
-        </div>
-        <p>The output tells us that <strong>age</strong> is an integer.</p>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
-    <div class="section-title">
-        <span class="number">02</span>
-        <div>
-            <small>LEARN BY DOING</small>
-            <h2>Let's Work With Data Types</h2>
-        </div>
-    </div>
-
-    <!-- STEP 1 -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>STEP 1</span>
+        <div class="real-icon">
             <i class="fa-solid fa-font"></i>
         </div>
-        <h3>Create a String</h3>
-        <p>Create a variable called <strong>city</strong> and store <strong>"Kochi"</strong> in it.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>city = "Kochi"</code></pre>
+
+        <div>
+            <small>DATA TYPE 01</small>
+            <h2>String (str)</h2>
         </div>
-        <p>Because Kochi is text, it is stored as a string.</p>
+
     </div>
 
-    <!-- STEP 2 -->
-    <div class="mini-lesson challenge">
-        <div class="mini-step">
-            <span>STEP 2</span>
-            <i class="fa-solid fa-puzzle-piece"></i>
-        </div>
-        <h3>Create an Integer Challenge 🎯</h3>
-        <p>Create a variable called <strong>age</strong> and store the number <strong>21</strong>.</p>
-        <div class="code-editor">
-            <div class="editor-bar">
-                <span><i class="fa-brands fa-python"></i> Python</span>
-                <button onclick="runIntegerChallenge()"><i class="fa-solid fa-play"></i> Run</button>
-            </div>
-            <textarea id="integerCode" placeholder="Type your code here..."></textarea>
-            <div class="output-box">
-                <small>OUTPUT</small>
-                <div id="integerOutput">Run your code to see the result.</div>
-            </div>
-        </div>
-        <div id="integerHint" class="challenge-hint">
-            💡 Hint: Create a variable named <strong>age</strong>.
-        </div>
+    <p>
+        A string is used to represent text.
+        Strings are written inside single or double quotes.
+    </p>
+
+    <div class="example-code">
+        <span>Python</span>
+
+        <pre><code>name = "Rahul"
+city = 'Kochi'
+
+print(name)
+print(city)</code></pre>
     </div>
 
-    <!-- STEP 3 -->
-    <div class="mini-lesson challenge">
-        <div class="mini-step">
-            <span>STEP 3</span>
+    <div class="target-output">
+        Rahul<br>
+        Kochi
+    </div>
+
+    <div class="world-grid">
+
+        <div class="world-item">
+            <i class="fa-solid fa-user"></i>
+            <h3>Names</h3>
+            <p>Rahul, Simran and Priya.</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <h3>Places</h3>
+            <p>Kochi, Delhi and Mumbai.</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-message"></i>
+            <h3>Messages</h3>
+            <p>Hello World!</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- INTEGER -->
+
+<div class="real-world">
+
+    <div class="real-title">
+
+        <div class="real-icon">
+            <i class="fa-solid fa-hashtag"></i>
+        </div>
+
+        <div>
+            <small>DATA TYPE 02</small>
+            <h2>Integer (int)</h2>
+        </div>
+
+    </div>
+
+    <p>
+        An integer is a whole number without
+        a decimal point. It can be positive,
+        negative or zero.
+    </p>
+
+    <div class="example-code">
+        <span>Python</span>
+
+        <pre><code>age = 20
+marks = 95
+temperature = -5
+
+print(age)
+print(marks)
+print(temperature)</code></pre>
+    </div>
+
+    <div class="target-output">
+        20<br>
+        95<br>
+        -5
+    </div>
+
+    <div class="world-grid">
+
+        <div class="world-item">
+            <i class="fa-solid fa-user"></i>
+            <h3>Age</h3>
+            <p>20 years old.</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>Marks</h3>
+            <p>95 marks in an examination.</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <h3>Quantity</h3>
+            <p>5 items in a shopping cart.</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FLOAT -->
+
+<div class="real-world">
+
+    <div class="real-title">
+
+        <div class="real-icon">
             <i class="fa-solid fa-calculator"></i>
         </div>
-        <h3>Create a Float 🔢</h3>
-        <p>Create a variable called <strong>temperature</strong> and store <strong>36.5</strong>.</p>
-        <div class="code-editor">
-            <div class="editor-bar">
-                <span><i class="fa-brands fa-python"></i> Python</span>
-                <button onclick="runFloatChallenge()"><i class="fa-solid fa-play"></i> Run</button>
-            </div>
-            <textarea id="floatCode" placeholder="Type your code here..."></textarea>
-            <div class="output-box">
-                <small>OUTPUT</small>
-                <div id="floatOutput">Run your code to see the result.</div>
-            </div>
+
+        <div>
+            <small>DATA TYPE 03</small>
+            <h2>Float (float)</h2>
         </div>
-        <div id="floatHint" class="challenge-hint">
-            💡 Hint: Use a decimal value such as <strong>36.5</strong>.
-        </div>
+
     </div>
 
-    <!-- STEP 4 -->
-    <div class="mini-lesson challenge">
-        <div class="mini-step">
-            <span>STEP 4</span>
+    <p>
+        A float represents a floating-point number,
+        such as a number written with a decimal point.
+    </p>
+
+    <div class="example-code">
+        <span>Python</span>
+
+        <pre><code>price = 99.50
+height = 5.4
+temperature = 36.5
+
+print(price)
+print(height)
+print(temperature)</code></pre>
+    </div>
+
+    <div class="target-output">
+        99.5<br>
+        5.4<br>
+        36.5
+    </div>
+
+    <div class="world-grid">
+
+        <div class="world-item">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <h3>Price</h3>
+            <p>₹99.50</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-ruler"></i>
+            <h3>Height</h3>
+            <p>5.4 feet.</p>
+        </div>
+
+        <div class="world-item">
+            <i class="fa-solid fa-temperature-half"></i>
+            <h3>Temperature</h3>
+            <p>36.5°C</p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- BOOLEAN -->
+
+<div class="real-world">
+
+    <div class="real-title">
+
+        <div class="real-icon">
             <i class="fa-solid fa-toggle-on"></i>
         </div>
-        <h3>Create a Boolean</h3>
-        <p>Create a variable called <strong>is_learning</strong> and set it to <strong>True</strong>.</p>
-        <div class="code-editor">
-            <div class="editor-bar">
-                <span><i class="fa-brands fa-python"></i> Python</span>
-                <button onclick="runBooleanChallenge()"><i class="fa-solid fa-play"></i> Run</button>
-            </div>
-            <textarea id="booleanCode" placeholder="Type your code here..."></textarea>
-            <div class="output-box">
-                <small>OUTPUT</small>
-                <div id="booleanOutput">Run your code to see the result.</div>
-            </div>
-        </div>
-        <div id="booleanHint" class="challenge-hint">
-            💡 Hint: The Boolean value is <strong>True</strong>.
-        </div>
-    </div>
 
-    <!-- FINAL -->
-    <div class="mini-lesson final-challenge">
-        <div class="mini-step">
-            <span>FINAL CHALLENGE</span>
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-        <h3>Identify the Data Type 🏆</h3>
-        <p>
-            Create a variable called <strong>name</strong> containing
-            <strong>"Daisy"</strong>. Then use <strong>type()</strong>
-            to check its data type.
-        </p>
-        <div class="target-output">
-            Expected result:<br><br>String
-        </div>
-        <div class="final-editor">
-            <textarea id="typeCode" placeholder="# Write your Python code here"></textarea>
-            <button onclick="checkTypeChallenge()"><i class="fa-solid fa-play"></i> Run My Code</button>
-        </div>
-        <div id="typeResult" class="final-result"></div>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
-    <div class="section-title">
-        <span class="number">03</span>
         <div>
-            <small>MINI CHALLENGE</small>
-            <h2>Complete Your Assignment</h2>
+            <small>DATA TYPE 04</small>
+            <h2>Boolean (bool)</h2>
         </div>
+
     </div>
 
-    <div class="assignment-card">
-        <div class="assignment-top">
-            <div class="assignment-icon">
-                <i class="fa-solid fa-flag-checkered"></i>
-            </div>
-            <div>
-                <span>MISSION 03</span>
-                <h3>Student Data Types</h3>
-            </div>
-            <div class="reward">
-                <i class="fa-solid fa-star"></i> +20 XP
-            </div>
+    <p>
+        A Boolean represents one of two values:
+        <strong>True</strong> or <strong>False</strong>.
+    </p>
+
+    <div class="example-code">
+        <span>Python</span>
+
+        <pre><code>is_student = True
+is_absent = False
+
+print(is_student)
+print(is_absent)</code></pre>
+    </div>
+
+    <div class="target-output">
+        True<br>
+        False
+    </div>
+
+    <div class="world-grid">
+
+        <div class="world-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <h3>True</h3>
+            <p>A condition is true.</p>
         </div>
 
-        <div class="assignment-task">
-            <h4>🎯 Your Mission</h4>
-            <p>Create three variables:</p>
-            <div class="required-output">
-                <div><span>student_name = "Daisy"</span></div>
-                <div><span>age = 20</span></div>
-                <div><span>height = 5.4</span></div>
-            </div>
-            <p class="task-note">
-                Then use <strong>print()</strong> to display all three values.
+        <div class="world-item">
+            <i class="fa-solid fa-circle-xmark"></i>
+            <h3>False</h3>
+            <p>A condition is false.</p>
+        </div>
+
+    </div>
+
+    <div class="highlight">
+
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <div>
+            <strong>Remember</strong>
+
+            <p>
+                True and False must begin with
+                capital letters in Python.
+                Do not put quotes around Boolean values.
             </p>
         </div>
 
-        <div class="assignment-editor">
-            <div class="editor-bar">
-                <span><i class="fa-brands fa-python"></i> Python</span>
-                <button onclick="runAssignment()"><i class="fa-solid fa-play"></i> Run</button>
-            </div>
-            <textarea id="assignmentCode" placeholder="# Write your code here..."></textarea>
-            <div class="assignment-output">
-                <small>OUTPUT</small>
-                <div id="assignmentOutput">Run your code to check the result.</div>
-            </div>
-        </div>
-
-        <!-- HINT SYSTEM -->
-        <div class="hint-section">
-            <button class="hint-button" onclick="showHint()">
-                <i class="fa-solid fa-lightbulb"></i> Need a Hint?
-            </button>
-            <div id="hintBox" class="hint-box">
-                <strong id="hintTitle">💡 Hint 1</strong>
-                <p id="hintText">Start by creating the three variables.</p>
-                <button id="nextHint" onclick="showNextHint()">Show Next Hint</button>
-            </div>
-        </div>
-
-        <!-- SUCCESS -->
-        <div id="assignmentSuccess" class="assignment-success">
-            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
-            <div>
-                <strong>🎉 Mission Complete!</strong>
-                <p>Great work! You completed the coding challenge. <b>+20 XP</b></p>
-            </div>
-        </div>
     </div>
 
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+</div>
 
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
+
+<!-- TYPE FUNCTION -->
+
+<div class="mini-lesson">
+
+    <div class="mini-step">
+        <span>IMPORTANT CONCEPT</span>
+        <i class="fa-solid fa-circle-info"></i>
+    </div>
+
+    <h3>Checking Data Types Using type()</h3>
+
+    <p>
+        Python provides a built-in function called
+        <strong>type()</strong> to identify the
+        type of a value.
+    </p>
+
+    <div class="example-code">
+
+        <span>Python</span>
+
+        <pre><code>name = "Rahul"
+age = 20
+height = 5.4
+is_student = True
+
+print(type(name))
+print(type(age))
+print(type(height))
+print(type(is_student))</code></pre>
+
+    </div>
+
+    <div class="target-output">
+
+        &lt;class 'str'&gt;<br>
+        &lt;class 'int'&gt;<br>
+        &lt;class 'float'&gt;<br>
+        &lt;class 'bool'&gt;
+
+    </div>
+
+</div>
+
+
+<!-- COMMON MISTAKE -->
+
+<div class="mini-lesson">
+
+    <div class="mini-step">
+        <span>COMMON MISTAKE</span>
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+
+    <h3>20 and "20" are different!</h3>
+
+    <div class="example-code">
+        <span>Python</span>
+
+        <pre><code>a = 20
+b = "20"
+
+print(type(a))
+print(type(b))</code></pre>
+    </div>
+
+    <div class="target-output">
+        &lt;class 'int'&gt;<br>
+        &lt;class 'str'&gt;
+    </div>
+
+    <p>
+        Even though both values look similar,
+        Python treats the first as an integer
+        and the second as a string because
+        it is written inside quotes.
+    </p>
+
+</div>
+
+
+<!-- =========================================
+     DATA TYPES EXECUTION ANIMATION
+========================================= -->
+
+<!-- =========================================
+     DATA TYPE DETECTIVE GAME
+========================================= -->
+
+<div class="animation-card" id="typeDetective">
+
+    <div class="animation-header">
+
+        <div class="animation-icon">
+            <i class="fa-solid fa-gamepad"></i>
+        </div>
+
         <div>
-            <small>KNOWLEDGE CHECK</small>
-            <h2>Python Data Types Quiz 🧠</h2>
+            <small>INTERACTIVE LEARNING GAME</small>
+            <h2>Python Type Detective</h2>
         </div>
+
     </div>
 
-    <div class="quiz-card">
-        <div class="quiz-top">
-            <div>
-                <span>LESSON 3 QUIZ</span>
-                <h3>Test What You Learned</h3>
+    <p class="animation-description">
+        Can you identify the correct Python data type?
+        Select the correct container for each value.
+    </p>
+
+    <!-- GAME PROGRESS -->
+
+    <div class="detective-progress">
+
+        <span>YOUR PROGRESS</span>
+
+        <strong id="detectiveScore">0 / 8</strong>
+
+    </div>
+
+    <div class="detective-track">
+        <div id="detectiveFill"></div>
+    </div>
+
+    <!-- QUESTION CARD -->
+
+    <div class="detective-question">
+
+        <small>CLASSIFY THIS VALUE</small>
+
+        <h1 id="detectiveValue">"Rahul"</h1>
+
+        <p id="detectiveInstruction">
+            Which data type does this value belong to?
+        </p>
+
+    </div>
+
+    <!-- DATA TYPE CONTAINERS -->
+
+    <div class="detective-grid">
+
+        <!-- STRING -->
+
+        <button type="button"
+                class="type-container string-container"
+                onclick="classifyDataType('str')">
+
+            <i class="fa-solid fa-font"></i>
+
+            <h3>String</h3>
+
+            <span>str</span>
+
+            <div class="sorted-values"
+                 id="sorted-str">
             </div>
-            <div class="quiz-xp">⭐ +50 XP</div>
-        </div>
 
-        <div class="question-progress">
-            <div class="question-count">
-                Question <strong id="questionNumber">1</strong> of 5
+        </button>
+
+        <!-- INTEGER -->
+
+        <button type="button"
+                class="type-container integer-container"
+                onclick="classifyDataType('int')">
+
+            <i class="fa-solid fa-hashtag"></i>
+
+            <h3>Integer</h3>
+
+            <span>int</span>
+
+            <div class="sorted-values"
+                 id="sorted-int">
             </div>
-            <div class="question-bar">
-                <div id="questionProgress"></div>
+
+        </button>
+
+        <!-- FLOAT -->
+
+        <button type="button"
+                class="type-container float-container"
+                onclick="classifyDataType('float')">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            <h3>Float</h3>
+
+            <span>float</span>
+
+            <div class="sorted-values"
+                 id="sorted-float">
             </div>
-        </div>
 
-        <div class="question-area">
-            <div class="question-icon"><i class="fa-solid fa-question"></i></div>
-            <h2 id="questionText">Which data type is used for text?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-        </div>
-
-        <div id="quizFeedback" class="quiz-feedback">
-            <strong id="feedbackTitle"></strong>
-            <p id="feedbackText"></p>
-        </div>
-
-        <button id="nextQuestionBtn" class="quiz-next" onclick="nextQuestion()" disabled>
-            Select an Answer <i class="fa-solid fa-arrow-right"></i>
         </button>
+
+        <!-- BOOLEAN -->
+
+        <button type="button"
+                class="type-container boolean-container"
+                onclick="classifyDataType('bool')">
+
+            <i class="fa-solid fa-toggle-on"></i>
+
+            <h3>Boolean</h3>
+
+            <span>bool</span>
+
+            <div class="sorted-values"
+                 id="sorted-bool">
+            </div>
+
+        </button>
+
     </div>
 
-    <!-- RESULT -->
-    <div id="quizResult" class="quiz-result">
-        <div class="result-trophy">🏆</div>
-        <span>QUIZ COMPLETE</span>
-        <h2>Great Job!</h2>
-        <p id="scoreText">You scored 0 out of 5.</p>
-        <div class="score-xp">⭐ <strong id="xpEarned">0 XP</strong></div>
-        <button class="continue-complete" onclick="goToSection('complete')">
-            Continue <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-</section>
+    <!-- FEEDBACK -->
 
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-    <div class="completion">
-        <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
-        <span class="complete-label">ALMOST THERE!</span>
-        <h1>Complete Lesson 3</h1>
-        <p>Finish the lesson and continue your Python journey.</p>
-        <div class="reward-box">
-            <div><i class="fa-solid fa-star"></i> <strong>+100 XP</strong></div>
-            <div><i class="fa-solid fa-fire"></i> <strong>Keep your streak!</strong></div>
-        </div>
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i> Complete Lesson
-        </button>
-        <div id="completionMessage" class="completion-message">
-            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>🎉 Great Job!</h3>
-            <p>You completed Lesson 3: Python Data Types.</p>
-            <div class="completion-xp"><i class="fa-solid fa-star"></i> +100 XP Earned</div>
-            <a href="/lesson/python/4" class="primary-btn">
-                Continue to Lesson 4 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
+    <div class="detective-feedback"
+         id="detectiveFeedback">
 
-<!-- =====================================================
-     MOTIVATION
-===================================================== -->
-<div class="motivation">
-    <i class="fa-solid fa-quote-left"></i>
-    <span>Small steps every day lead to big results.</span>
-    <i class="fa-solid fa-quote-right"></i>
+        <i class="fa-solid fa-lightbulb"></i>
+
+        <p>
+            Look carefully at the value before
+            selecting its data type.
+        </p>
+
+    </div>
+
+    <!-- GAME COMPLETION -->
+
+    <div class="detective-success"
+         id="detectiveSuccess"
+         hidden>
+
+        <div class="detective-trophy">🏆</div>
+
+        <h2>Excellent Work!</h2>
+
+        <p>
+            You successfully identified all
+            eight Python values!
+        </p>
+
+        <strong>Data Type Master</strong>
+
+    </div>
+
+    <!-- RESET BUTTON -->
+
+    <div class="animation-controls">
+
+        <button type="button"
+                class="animation-btn secondary"
+                onclick="resetDetectiveGame()">
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            Restart Game
+
+        </button>
+
+    </div>
+
 </div>
 {% endblock %}
 
-{% block extra_js %}
+
+<!-- =========================================
+     TRY SECTION
+========================================= -->
+
+{% block try_content %}
+
+<div class="section-title">
+
+    <span class="number">02</span>
+
+    <div>
+        <small>LEARN BY DOING</small>
+        <h2>Let's Work With Data Types</h2>
+    </div>
+
+</div>
+
+
+{% set challenges = [
+    (
+        'string',
+        'Create a String',
+        'Create a variable called name and store "Rahul" in it.',
+        'Remember to use quotes around text.',
+        'fa-font'
+    ),
+    (
+        'integer',
+        'Create an Integer',
+        'Create a variable called age and store the number 21.',
+        'An integer is a whole number without quotes.',
+        'fa-hashtag'
+    ),
+    (
+        'float',
+        'Create a Float',
+        'Create a variable called temperature and store 36.5.',
+        'Use a number containing a decimal point.',
+        'fa-calculator'
+    ),
+    (
+        'boolean',
+        'Create a Boolean',
+        'Create a variable called is_learning and assign True.',
+        'Boolean values begin with a capital letter.',
+        'fa-toggle-on'
+    )
+] %}
+
+
+{% for key, title, task, hint, icon in challenges %}
+
+<div class="mini-lesson challenge">
+
+    <div class="mini-step">
+
+        <span>STEP {{ loop.index }}</span>
+
+        <i class="fa-solid {{ icon }}"></i>
+
+    </div>
+
+    <h3>{{ title }}</h3>
+
+    <p>{{ task }}</p>
+
+    <div class="code-editor">
+
+        <div class="editor-bar">
+
+            <span>
+                <i class="fa-brands fa-python"></i>
+                Python
+            </span>
+
+            <button type="button"
+                    onclick="runTypeChallenge('{{ key }}')">
+
+                <i class="fa-solid fa-play"></i>
+                Run
+
+            </button>
+
+        </div>
+
+        <textarea id="{{ key }}Code"
+                  placeholder="Write your Python code here..."
+                  spellcheck="false"></textarea>
+
+        <div class="output-box">
+
+            <small>RESULT</small>
+
+            <div id="{{ key }}Output">
+                Run your code to check the result.
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="{{ key }}Hint" class="challenge-hint">
+
+        💡 Hint: {{ hint }}
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+
+<!-- FINAL CHALLENGE -->
+
+<div class="mini-lesson final-challenge">
+
+    <div class="mini-step">
+
+        <span>FINAL CHALLENGE</span>
+
+        <i class="fa-solid fa-trophy"></i>
+
+    </div>
+
+    <h3>Identify the Data Type 🏆</h3>
+
+    <p>
+        Create a variable called <strong>name</strong>
+        containing <strong>"Simran"</strong>.
+        Then display its data type using print() and type().
+    </p>
+
+    <div class="target-output">
+
+        Expected Output:<br><br>
+
+        &lt;class 'str'&gt;
+
+    </div>
+
+    <div class="final-editor">
+
+        <textarea id="typeCode"
+                  placeholder="# Write your Python code here"
+                  spellcheck="false"></textarea>
+
+        <button type="button"
+                onclick="checkTypeChallenge()">
+
+            <i class="fa-solid fa-play"></i>
+            Run My Code
+
+        </button>
+
+    </div>
+
+    <div id="typeResult" class="final-result"></div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =========================================
+     PRACTICE SECTION
+========================================= -->
+
+{% block practice_content %}
+
+<div class="section-title">
+
+    <span class="number">03</span>
+
+    <div>
+
+        <small>MINI CHALLENGE</small>
+
+        <h2>Complete Your Assignment</h2>
+
+    </div>
+
+</div>
+
+
+<div class="assignment-card">
+
+    <div class="assignment-top">
+
+        <div class="assignment-icon">
+
+            <i class="fa-solid fa-flag-checkered"></i>
+
+        </div>
+
+        <div>
+
+            <span>MISSION 03</span>
+
+            <h3>Student Data Types</h3>
+
+        </div>
+
+        <div class="reward">
+
+            <i class="fa-solid fa-star"></i>
+
+            +20 XP
+
+        </div>
+
+    </div>
+
+
+    <div class="assignment-task">
+
+        <h4>🎯 Your Mission</h4>
+
+        <p>
+            Create a student profile using
+            four different data types.
+        </p>
+
+        <div class="required-output">
+
+            <div>
+                <span>student_name = "Simran"</span>
+            </div>
+
+            <div>
+                <span>age = 20</span>
+            </div>
+
+            <div>
+                <span>height = 5.4</span>
+            </div>
+
+            <div>
+                <span>is_student = True</span>
+            </div>
+
+        </div>
+
+        <p class="task-note">
+            Use four separate print() statements
+            to display the values in the given order.
+        </p>
+
+    </div>
+
+
+    <div class="assignment-editor">
+
+        <div class="editor-bar">
+
+            <span>
+
+                <i class="fa-brands fa-python"></i>
+
+                Python
+
+            </span>
+
+            <button type="button"
+                    onclick="runAssignment()">
+
+                <i class="fa-solid fa-play"></i>
+
+                Run
+
+            </button>
+
+        </div>
+
+        <textarea id="assignmentCode"
+                  placeholder="# Write your Python code here..."
+                  spellcheck="false"></textarea>
+
+        <div class="assignment-output">
+
+            <small>OUTPUT</small>
+
+            <div id="assignmentOutput">
+
+                Run your code to check the result.
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HINT SYSTEM -->
+
+    <div class="hint-section">
+
+        <button type="button"
+                class="hint-button"
+                onclick="showHint()">
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            Need a Hint?
+
+        </button>
+
+        <div id="hintBox" class="hint-box">
+
+            <strong id="hintTitle">💡 Hint 1</strong>
+
+            <p id="hintText"></p>
+
+            <button type="button"
+                    id="nextHint"
+                    onclick="showNextHint()">
+
+                Show Next Hint
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUCCESS MESSAGE -->
+
+    <div id="assignmentSuccess"
+         class="assignment-success">
+
+        <div class="success-icon">
+
+            <i class="fa-solid fa-check"></i>
+
+        </div>
+
+        <div>
+
+            <strong>🎉 Mission Complete!</strong>
+
+            <p>
+                Great work! You successfully used
+                all four basic data types.
+                <b>+20 XP</b>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+<!-- =========================================
+     LESSON SPECIFIC JAVASCRIPT
+========================================= -->
+
+{% block lesson_scripts %}
+
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const tabs = document.querySelectorAll(".nav-tab");
-const sections = document.querySelectorAll(".learning-section");
-const steps = document.querySelectorAll(".step");
-const sectionOrder = ["learn", "try", "practice", "quiz", "complete"];
 
-function goToSection(sectionName) {
-    sections.forEach(section => section.classList.remove("active-section"));
-    tabs.forEach(tab => tab.classList.remove("active"));
-    steps.forEach(step => step.classList.remove("active"));
+// ==========================================
+// CODING CHALLENGES
+// ==========================================
 
-    const section = document.getElementById(sectionName);
-    if (!section) return;
-    section.classList.add("active-section");
+const typeChallenges = {
 
-    const tab = document.querySelector(`.nav-tab[data-section="${sectionName}"]`);
-    if (tab) tab.classList.add("active");
+    string: {
+        pattern: /^name[ \t]*=[ \t]*(?:"Rahul"|'Rahul')$/,
+        value: "Rahul",
+        success: "Correct! Rahul is a string.",
+        hint: 'Try: name = "Rahul"'
+    },
 
-    const step = document.querySelector(`.step[data-step="${sectionName}"]`);
-    if (step) step.classList.add("active");
+    integer: {
+        pattern: /^age[ \t]*=[ \t]*21$/,
+        value: "21",
+        success: "Correct! 21 is an integer.",
+        hint: "Try: age = 21"
+    },
 
-    updateProgress(sectionName);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    float: {
+        pattern: /^temperature[ \t]*=[ \t]*36\.5$/,
+        value: "36.5",
+        success: "Correct! 36.5 is a float.",
+        hint: "Try: temperature = 36.5"
+    },
 
-    if (sectionName === "quiz") {
-        currentQuestion = 0;
-        quizScore = 0;
-        document.querySelector(".quiz-card").style.display = "block";
-        document.querySelector(".quiz-result").classList.remove("show");
-        loadQuestion();
+    boolean: {
+        pattern: /^is_learning[ \t]*=[ \t]*True$/,
+        value: "True",
+        success: "Correct! True is a Boolean.",
+        hint: "Try: is_learning = True"
     }
-}
 
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
+};
 
-/* =====================================================
-   PROGRESS
-===================================================== */
-function updateProgress(sectionName) {
-    const index = sectionOrder.indexOf(sectionName);
-    const percent = Math.round((index / (sectionOrder.length - 1)) * 100);
-    document.getElementById("progressPercent").innerText = percent + "%";
-    document.getElementById("progressFill").style.width = percent + "%";
-    steps.forEach((step, i) => {
-        if (i <= index) step.classList.add("active");
-    });
-}
 
-/* =====================================================
-   INTEGER CHALLENGE
-===================================================== */
-function runIntegerChallenge() {
-    const code = document.getElementById("integerCode").value.trim();
-    const output = document.getElementById("integerOutput");
+function runTypeChallenge(key) {
 
-    if (code === "") {
-        output.innerText = "Nothing to run yet.";
-        output.classList.remove("correct");
+    const challenge = typeChallenges[key];
+
+    const code = document
+        .getElementById(key + "Code")
+        .value.trim();
+
+    const output = document
+        .getElementById(key + "Output");
+
+    const hint = document
+        .getElementById(key + "Hint");
+
+    const correct = challenge.pattern.test(code);
+
+    output.classList.toggle("correct", correct);
+
+    hint.classList.toggle("correct-hint", correct);
+
+    if (!code) {
+
+        output.textContent = "Write your code first.";
+
+        hint.textContent = "💡 " + challenge.hint;
+
         return;
+
     }
 
-    if (/^age\s*=\s*21$/.test(code)) {
-        output.innerText = "21";
-        output.classList.add("correct");
-        document.getElementById("integerHint").innerHTML = "🎉 Correct! 21 is an integer.";
-        document.getElementById("integerHint").classList.add("correct-hint");
+    if (correct) {
+
+        output.textContent =
+            "Assigned value: " + challenge.value;
+
+        hint.textContent =
+            "🎉 " + challenge.success;
+
     } else {
-        output.innerText = "Try again!";
-        output.classList.remove("correct");
-        document.getElementById("integerHint").innerHTML = "💡 Hint: Try <strong>age = 21</strong>";
-        document.getElementById("integerHint").classList.remove("correct-hint");
+
+        output.textContent = "Try again!";
+
+        hint.textContent =
+            "💡 " + challenge.hint;
+
     }
+
 }
 
-/* =====================================================
-   FLOAT CHALLENGE
-===================================================== */
-function runFloatChallenge() {
-    const code = document.getElementById("floatCode").value.trim();
-    const output = document.getElementById("floatOutput");
 
-    if (code === "") {
-        output.innerText = "Nothing to run yet.";
-        return;
-    }
+// ==========================================
+// FINAL TYPE CHALLENGE
+// ==========================================
 
-    if (/^temperature\s*=\s*36\.5$/.test(code)) {
-        output.innerText = "36.5";
-        output.classList.add("correct");
-        document.getElementById("floatHint").innerHTML = "🎉 Correct! 36.5 is a float.";
-        document.getElementById("floatHint").classList.add("correct-hint");
-    } else {
-        output.innerText = "Try again!";
-        output.classList.remove("correct");
-        document.getElementById("floatHint").innerHTML = "💡 Hint: Create temperature = 36.5";
-        document.getElementById("floatHint").classList.remove("correct-hint");
-    }
-}
-
-/* =====================================================
-   BOOLEAN CHALLENGE
-===================================================== */
-function runBooleanChallenge() {
-    const code = document.getElementById("booleanCode").value.trim();
-    const output = document.getElementById("booleanOutput");
-
-    if (code === "") {
-        output.innerText = "Nothing to run yet.";
-        return;
-    }
-
-    if (/^is_learning\s*=\s*True$/.test(code)) {
-        output.innerText = "True";
-        output.classList.add("correct");
-        document.getElementById("booleanHint").innerHTML = "🎉 Correct! True is a Boolean value.";
-        document.getElementById("booleanHint").classList.add("correct-hint");
-    } else {
-        output.innerText = "Try again!";
-        output.classList.remove("correct");
-        document.getElementById("booleanHint").innerHTML = "💡 Hint: Create is_learning = True";
-        document.getElementById("booleanHint").classList.remove("correct-hint");
-    }
-}
-
-/* =====================================================
-   TYPE CHALLENGE
-===================================================== */
 function checkTypeChallenge() {
-    const code = document.getElementById("typeCode").value.trim();
-    const result = document.getElementById("typeResult");
 
-    if (code === "") {
-        result.innerHTML = "💡 Write your code first.";
-        result.classList.remove("correct");
+    const code = document
+        .getElementById("typeCode")
+        .value.trim();
+
+    const result = document
+        .getElementById("typeResult");
+
+    const lines = code.split(/\r?\n/)
+        .filter(line => line.trim() !== "");
+
+    const correct =
+
+        lines.length === 2 &&
+
+        /^name[ \t]*=[ \t]*(?:"Simran"|'Simran')[ \t]*$/
+            .test(lines[0]) &&
+
+        /^print[ \t]*\([ \t]*type[ \t]*\([ \t]*name[ \t]*\)[ \t]*\)[ \t]*$/
+            .test(lines[1]);
+
+    result.classList.toggle("correct", correct);
+
+    if (!code) {
+
+        result.textContent =
+            "💡 Write your code first.";
+
         return;
+
     }
 
-    const hasName = /name\s*=\s*["']Daisy["']/.test(code);
-    const hasType = /type\s*\(\s*name\s*\)/.test(code);
+    if (correct) {
 
-    if (hasName && hasType) {
-        result.innerHTML = "🎉 Correct! name is a String. <strong>+10 XP</strong>";
-        result.classList.add("correct");
-    } else if (hasName) {
-        result.innerHTML = "You created the variable. Now use <code>type(name)</code>.";
-        result.classList.remove("correct");
+        result.textContent =
+            "🎉 Correct! Output: <class 'str'>";
+
     } else {
-        result.innerHTML = '💡 Create <code>name = "Daisy"</code> first.';
-        result.classList.remove("correct");
+
+        result.textContent =
+            '💡 Create name = "Simran", then use print(type(name)).';
+
     }
+
 }
 
-/* =====================================================
-   ASSIGNMENT HINTS
-===================================================== */
+
+// ==========================================
+// ASSIGNMENT HINT SYSTEM
+// ==========================================
+
 let hintNumber = 0;
+
 const hints = [
-    "Start by creating the three variables using the names given in the mission.",
-    "Use quotes for Daisy, a whole number for age, and a decimal number for height.",
-    'For example: student_name = "Daisy"'
+
+    "Create four variables using the names given in the mission.",
+
+    "Use quotes for Simran, a whole number for age, and a decimal number for height.",
+
+    "Assign True to is_student without using quotes.",
+
+    "Use print(student_name), print(age), print(height) and print(is_student) on separate lines."
+
 ];
+
 
 function showHint() {
-    document.getElementById("hintBox").classList.add("show");
-    document.getElementById("hintTitle").innerText = "💡 Hint " + (hintNumber + 1);
-    document.getElementById("hintText").innerText = hints[hintNumber];
+
+    document
+        .getElementById("hintBox")
+        .classList.add("show");
+
+    document
+        .getElementById("hintTitle")
+        .textContent = "💡 Hint " + (hintNumber + 1);
+
+    document
+        .getElementById("hintText")
+        .textContent = hints[hintNumber];
+
 }
+
 
 function showNextHint() {
-    if (hintNumber < hints.length - 1) hintNumber++;
-    document.getElementById("hintTitle").innerText = "💡 Hint " + (hintNumber + 1);
-    document.getElementById("hintText").innerText = hints[hintNumber];
+
+    if (hintNumber < hints.length - 1) {
+
+        hintNumber++;
+
+    }
+
+    showHint();
+
     if (hintNumber === hints.length - 1) {
-        document.getElementById("nextHint").innerText = "Last Hint";
+
+        const button =
+            document.getElementById("nextHint");
+
+        button.textContent = "Last Hint";
+
+        button.disabled = true;
+
     }
+
 }
 
-/* =====================================================
-   ASSIGNMENT
-===================================================== */
+
+// ==========================================
+// PRACTICE ASSIGNMENT
+// ==========================================
+
 function runAssignment() {
-    const code = document.getElementById("assignmentCode").value.trim();
-    const output = document.getElementById("assignmentOutput");
-    const success = document.getElementById("assignmentSuccess");
 
-    if (code === "") {
-        output.innerText = "Write your code first.";
-        output.classList.remove("correct");
+    const code = document
+        .getElementById("assignmentCode")
+        .value.trim();
+
+    const output = document
+        .getElementById("assignmentOutput");
+
+    const success = document
+        .getElementById("assignmentSuccess");
+
+    const nextButton = document
+        .getElementById("practiceNext");
+
+    const lines = code.split(/\r?\n/)
+        .filter(line => line.trim() !== "");
+
+    const expected = [
+
+        /^student_name[ \t]*=[ \t]*(?:"Simran"|'Simran')[ \t]*$/,
+
+        /^age[ \t]*=[ \t]*20[ \t]*$/,
+
+        /^height[ \t]*=[ \t]*5\.4[ \t]*$/,
+
+        /^is_student[ \t]*=[ \t]*True[ \t]*$/,
+
+        /^print[ \t]*\([ \t]*student_name[ \t]*\)[ \t]*$/,
+
+        /^print[ \t]*\([ \t]*age[ \t]*\)[ \t]*$/,
+
+        /^print[ \t]*\([ \t]*height[ \t]*\)[ \t]*$/,
+
+        /^print[ \t]*\([ \t]*is_student[ \t]*\)[ \t]*$/
+
+    ];
+
+    const correct =
+
+        lines.length === expected.length &&
+
+        expected.every((pattern, index) =>
+            pattern.test(lines[index])
+        );
+
+    output.classList.toggle("correct", correct);
+
+    success.classList.toggle("show", correct);
+
+    if (nextButton) {
+
+        nextButton.classList.toggle(
+            "unlocked",
+            correct
+        );
+
+    }
+
+    if (!code) {
+
+        output.textContent =
+            "Write your code first.";
+
         return;
+
     }
 
-    const hasName = /student_name\s*=\s*["']Daisy["']/.test(code);
-    const hasAge = /age\s*=\s*20/.test(code);
-    const hasHeight = /height\s*=\s*5\.4/.test(code);
-    const printCount = (code.match(/\bprint\s*\(/g) || []).length;
+    if (correct) {
 
-    if (hasName && hasAge && hasHeight && printCount >= 3) {
-        output.innerHTML = "Daisy<br>20<br>5.4";
-        output.classList.add("correct");
-        success.classList.add("show");
-        document.getElementById("practiceNext").classList.add("unlocked");
+        output.innerHTML =
+            "Simran<br>20<br>5.4<br>True";
+
     } else {
-        output.innerText = "Not quite! Check your variables and print statements.";
-        output.classList.remove("correct");
-        success.classList.remove("show");
+
+        output.textContent =
+            "Not quite! Check your variables, data types and print statements. Follow the given order.";
+
     }
+
 }
 
-/* =====================================================
-   QUIZ
-===================================================== */
+
+// ==========================================
+// QUIZ QUESTIONS
+// ==========================================
+
 const quizQuestions = [
-    { question: "Which data type is used for text?", options: ["Integer", "String", "Float", "Boolean"], answer: 1, explanation: "A string is used to store text." },
-    { question: "What data type is the value 25?", options: ["String", "Float", "Integer", "Boolean"], answer: 2, explanation: "25 is a whole number, so it is an integer." },
-    { question: "What data type is 3.14?", options: ["Float", "Integer", "String", "Boolean"], answer: 0, explanation: "3.14 contains a decimal point, so it is a float." },
-    { question: "Which values belong to the Boolean data type?", options: ["Yes and No", "1 and 0", "True and False", "On and Off"], answer: 2, explanation: "Python Boolean values are True and False." },
-    { question: "Which function is used to check a value's data type?", options: ["check()", "type()", "datatype()", "value()"], answer: 1, explanation: "Python uses type() to identify the data type." }
+
+    {
+        question: "Which data type is used to store text?",
+
+        options: [
+            "Integer",
+            "String",
+            "Float",
+            "Boolean"
+        ],
+
+        answer: 1,
+
+        explanation:
+            "A string represents text and is written inside quotes."
+    },
+
+    {
+        question: "What is the data type of the value 25?",
+
+        options: [
+            "Float",
+            "Boolean",
+            "Integer",
+            "String"
+        ],
+
+        answer: 2,
+
+        explanation:
+            "25 is a whole number without a decimal point, so it is an integer."
+    },
+
+    {
+        question: "Which of the following is a float?",
+
+        options: [
+            "3.14",
+            "True",
+            '"Rahul"',
+            "20"
+        ],
+
+        answer: 0,
+
+        explanation:
+            "3.14 is a floating-point number."
+    },
+
+    {
+        question: "Which values belong to the Boolean data type?",
+
+        options: [
+            "Yes and No",
+            "On and Off",
+            "True and False",
+            "Positive and Negative"
+        ],
+
+        answer: 2,
+
+        explanation:
+            "Python Boolean values are True and False."
+    },
+
+    {
+        question: 'What does print(type("20")) display?',
+
+        options: [
+            "<class 'int'>",
+            "<class 'float'>",
+            "<class 'bool'>",
+            "<class 'str'>"
+        ],
+
+        answer: 3,
+
+        explanation:
+            "20 is written inside quotes, so Python treats it as a string."
+    }
+
 ];
 
-let currentQuestion = 0;
-let quizScore = 0;
-let answered = false;
-
-function loadQuestion() {
-    const question = quizQuestions[currentQuestion];
-    document.getElementById("questionNumber").innerText = currentQuestion + 1;
-    document.getElementById("questionText").innerText = question.question;
-    const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
-    document.getElementById("questionProgress").style.width = progress + "%";
-
-    const optionsContainer = document.getElementById("answerOptions");
-    optionsContainer.innerHTML = "";
-    document.getElementById("quizFeedback").classList.remove("show", "correct-feedback", "wrong-feedback");
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = true;
-    nextBtn.innerHTML = 'Select an Answer <i class="fa-solid fa-arrow-right"></i>';
-    answered = false;
-
-    question.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-option";
-        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
-        button.onclick = () => selectAnswer(index);
-        optionsContainer.appendChild(button);
-    });
-}
-
-function selectAnswer(selected) {
-    if (answered) return;
-    answered = true;
-    const question = quizQuestions[currentQuestion];
-
-    document.querySelectorAll(".answer-option").forEach((option, index) => {
-        option.disabled = true;
-        if (index === question.answer) option.classList.add("correct");
-        if (index === selected && selected !== question.answer) option.classList.add("wrong");
-    });
-
-    const feedback = document.getElementById("quizFeedback");
-    feedback.classList.add("show");
-    if (selected === question.answer) {
-        quizScore++;
-        feedback.classList.add("correct-feedback");
-        document.getElementById("feedbackTitle").innerText = "🎉 Correct!";
-    } else {
-        feedback.classList.add("wrong-feedback");
-        document.getElementById("feedbackTitle").innerText = "💡 Not quite!";
-    }
-    document.getElementById("feedbackText").innerText = question.explanation;
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = false;
-    nextBtn.innerHTML = currentQuestion === quizQuestions.length - 1
-        ? 'See My Result <i class="fa-solid fa-trophy"></i>'
-        : 'Next Question <i class="fa-solid fa-arrow-right"></i>';
-}
-
-function nextQuestion() {
-    if (!answered) return;
-    if (currentQuestion < quizQuestions.length - 1) {
-        currentQuestion++;
-        loadQuestion();
-    } else {
-        showQuizResult();
-    }
-}
-
-function showQuizResult() {
-    document.querySelector(".quiz-card").style.display = "none";
-    document.querySelector(".quiz-result").classList.add("show");
-    const percentage = Math.round((quizScore / quizQuestions.length) * 100);
-    document.getElementById("scoreText").innerText = `You scored ${quizScore} out of 5 (${percentage}%).`;
-    document.getElementById("xpEarned").innerText = `${quizScore * 10} XP`;
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-    document.querySelectorAll(".step").forEach(step => step.classList.add("active"));
-    const message = document.getElementById("completionMessage");
-    if (message) message.classList.add("show");
-}
 </script>
+
 {% endblock %}

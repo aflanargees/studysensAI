@@ -527,4 +527,41 @@ body.light-mode .form-group label {
 body.light-mode .input-wrapper input,
 body.light-mode .preference-item select {
     background: #f8fafc;
-    border-color: #e2
+    border-color: #e2e8f0;
+    color: #1e293b;
+}
+
+body.light-mode .input-wrapper input:disabled {
+    color: #334155;
+    -webkit-text-fill-color: #334155;
+    opacity: 1;
+}
+
+body.light-mode .input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+body.light-mode .student-badge {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+
+/* Learning Preferences Save Button */
+
+.preferences-save {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.preference-item select {
+    cursor: pointer;
+}
+
+a.option-button {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

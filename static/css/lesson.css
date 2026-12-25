@@ -2547,3 +2547,34 @@ body.light-mode .question-bar {
         height: 85px;
     }
 }
+
+/* Fix lesson code editor textareas */
+
+.code-editor textarea,
+.assignment-editor textarea,
+.final-editor textarea {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: #020617;
+    color: #e2e8f0;
+
+    border: none;
+    outline: none;
+
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.8;
+
+    resize: vertical;
+    tab-size: 4;
+}
+
+.code-editor textarea::placeholder,
+.assignment-editor textarea::placeholder,
+.final-editor textarea::placeholder {
+    color: #64748b;
+}

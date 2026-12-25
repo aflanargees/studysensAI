@@ -1,272 +1,24 @@
-{% extends "base.html" %}
-
-{% block title %}Lesson 6 | Python Loops{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 6</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 6
-        </span>
-
-        <h1>Python Loops</h1>
-
-        <p>
-            Learn how to repeat tasks using
-            <strong>for</strong> and <strong>while</strong> loops.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                20 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's repeat!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
-    <div class="section-title">
-        <span class="number">01</span>
-        <div>
-            <small>LET'S BEGIN</small>
-            <h2>What is a Loop?</h2>
-        </div>
-    </div>
-
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                A loop is used to repeat a block of code
-                multiple times.
-            </p>
-            <p>
-                Instead of writing the same code again and again,
-                we can use a loop to perform the task automatically.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Think about it</strong>
-                    <p>
-                        If you want to print "Hello" five times,
-                        you don't need to write print() five times.
-                        A loop can do it for you.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-repeat"></i>
-            </div>
-            <h3>Loops Can</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Repeat code</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Save time</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Process data</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Automate tasks</span></div>
-        </div>
-    </div>
-
-    <!-- FOR LOOP -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-code"></i></div>
-            <div>
-                <small>BASIC EXAMPLE</small>
-                <h2>The for Loop</h2>
-            </div>
-        </div>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>for i in range(5):
-    print("Hello")</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-repeat"></i>
-                <h3>for</h3>
-                <p>Starts a for loop.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-list-ol"></i>
-                <h3>range(5)</h3>
-                <p>Repeats the loop 5 times.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-code"></i>
-                <h3>print()</h3>
-                <p>The code that gets repeated.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-arrow-rotate-right"></i>
-                <h3>Repeat</h3>
-                <p>The code runs again and again.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- WHILE LOOP -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT CONCEPT</span>
-            <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <h3>The while Loop</h3>
-        <p>A while loop keeps running as long as its condition is True.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>count = 1
-
-while count <= 3:
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 6 %}
+{% set lesson_title = "Python Loops" %}
+{% set lesson_description = "Learn how to repeat tasks using for and while loops." %}
+{% set lesson_duration = 20 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Small steps every day lead to big results." %}
+{% block learn_content %}
+<div class="section-title"><span class="number">01</span><div><small>LET'S BEGIN</small><h2>Python Loops</h2></div></div><p>A loop repeats an indented block of code. Follow the arrows to see how repetition works.</p><div class="mini-lesson"><h3>for loop</h3><p>A for loop takes each item from a sequence. The stop value in range is excluded.</p><div class="l6-grid"><svg class="l6-chart" viewBox="0 0 340 325" role="img" aria-label="for loop flowchart"><defs><marker id="l6for" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><g class="l6-nodes"><rect x="65" y="5" width="150" height="30" rx="15"/><rect x="65" y="50" width="150" height="34" rx="5"/><path class="l6-diamond" d="M140 99 L225 140 L140 181 L55 140 Z"/><rect x="65" y="200" width="150" height="34" rx="5"/><rect x="65" y="252" width="150" height="34" rx="5"/><rect x="250" y="125" width="80" height="30" rx="15"/></g><g class="l6-lines" marker-end="url(#l6for)"><path d="M140 35 V50"/><path d="M140 84 V99"/><path d="M140 181 V200"/><path d="M140 234 V252"/><path d="M65 269 H20 V140 H55"/><path d="M225 140 H250"/></g><g class="l6-text"><text x="140" y="24">Start</text><text x="140" y="71">Get range(1, 6)</text><text x="140" y="144">Next item exists?</text><text x="140" y="221">Assign i; print(i)</text><text x="140" y="273">Advance iterator</text><text x="290" y="144">End</text><text x="163" y="193">Yes</text><text x="237" y="130">No</text></g></svg><div class="example-code"><span>Python</span><pre><code>for i in range(1, 6):
+    print(i)</code></pre></div></div></div><div class="mini-lesson"><h3>while loop</h3><p>A while loop checks its condition before every iteration. Update the counter so the loop can stop.</p><div class="l6-grid"><svg class="l6-chart" viewBox="0 0 340 325" role="img" aria-label="while loop flowchart"><defs><marker id="l6while" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><g class="l6-nodes"><rect x="65" y="5" width="150" height="30" rx="15"/><rect x="65" y="50" width="150" height="34" rx="5"/><path class="l6-diamond" d="M140 99 L225 140 L140 181 L55 140 Z"/><rect x="65" y="200" width="150" height="34" rx="5"/><rect x="65" y="252" width="150" height="34" rx="5"/><rect x="250" y="125" width="80" height="30" rx="15"/></g><g class="l6-lines" marker-end="url(#l6while)"><path d="M140 35 V50"/><path d="M140 84 V99"/><path d="M140 181 V200"/><path d="M140 234 V252"/><path d="M65 269 H20 V140 H55"/><path d="M225 140 H250"/></g><g class="l6-text"><text x="140" y="24">Start</text><text x="140" y="71">count = 1</text><text x="140" y="144">count ≤ 5?</text><text x="140" y="221">print(count)</text><text x="140" y="273">count += 1</text><text x="290" y="144">End</text><text x="163" y="193">Yes</text><text x="237" y="130">No</text></g></svg><div class="example-code"><span>Python</span><pre><code>count = 1
+while count &lt;= 5:
     print(count)
-    count = count + 1</code></pre>
-        </div>
-    </div>
+    count += 1</code></pre></div></div></div><div class="mini-lesson"><h3>Understanding range()</h3><p>range(5) → 0, 1, 2, 3, 4</p><p>range(1, 6) → 1, 2, 3, 4, 5</p><p>range(2, 11, 2) → 2, 4, 6, 8, 10</p></div>
+<div class="animation-card" id="loopLab"><div class="animation-header"><div class="animation-icon"><i class="fa-solid fa-repeat"></i></div><div><small>INTERACTIVE SIMULATION</small><h2>Loop Execution Simulator</h2></div></div><p>Choose a loop and follow each iteration.</p><label for="l6mode">Loop type</label> <select id="l6mode"><option value="for">for loop</option><option value="while">while loop</option></select><p><label for="l6limit">Iterations: <strong id="l6n">5</strong></label><input id="l6limit" type="range" min="1" max="10" value="5" style="width:100%;accent-color:#8b5cf6"></p><div class="example-code"><span>Python</span><pre><code id="l6code"></code></pre></div><div id="l6cells"></div><p id="l6status" aria-live="polite"></p><div class="example-code"><span>Output</span><pre id="l6out">Press Run or Next step.</pre></div><div class="animation-controls"><button type="button" class="animation-btn" id="l6run">Run</button><button type="button" class="animation-btn secondary" id="l6step">Next step</button><button type="button" class="animation-btn secondary" id="l6reset">Reset</button></div></div>
+<style>
+.l6-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;align-items:center}.l6-chart{width:100%;max-width:420px;margin:auto;display:block}.l6-nodes{fill:#8b5cf626;stroke:#8b5cf6}.l6-diamond{fill:#eab30826;stroke:#ca8a04}.l6-lines{fill:none;stroke:currentColor;stroke-width:1.5}.l6-text{fill:currentColor;text-anchor:middle;font-size:12px}#loopLab #l6cells{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}#loopLab #l6cells span{padding:12px;border:2px solid #64748b;border-radius:10px;transition:transform .2s,background .2s}#loopLab #l6cells .done{background:#166534;color:white;border-color:#22c55e}#loopLab #l6cells .active{transform:translateY(-5px);outline:2px solid #a78bfa}#loopLab .example-code{background:#020617!important}#loopLab .example-code span{color:#94a3b8!important}#loopLab .example-code pre,#loopLab .example-code code{color:#f8fafc!important}#loopLab #l6out{color:#4ade80!important;white-space:pre-wrap}#loopLab select{padding:8px;border-radius:8px;background:inherit;color:inherit}@media(prefers-reduced-motion:reduce){ #loopLab #l6cells span{transition:none;transform:none}}
+</style>
+{% endblock %}
+{% block try_content %}
 
-    <!-- RANGE -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>USEFUL FUNCTION</span>
-            <i class="fa-solid fa-list-ol"></i>
-        </div>
-        <h3>Using range()</h3>
-        <p>The <strong>range()</strong> function generates a sequence of numbers that can be used with loops.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>for i in range(1, 6):
-    print(i)</code></pre>
-        </div>
-        <p>This prints the numbers from <strong>1 to 5</strong>.</p>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -368,15 +120,11 @@ while count <= 3:
         <div id="tableResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+{% endblock %}
+{% block practice_content %}
+
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -451,167 +199,11 @@ while count <= 3:
         </div>
     </div>
 
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>KNOWLEDGE CHECK</small>
-            <h2>Python Loops Quiz 🧠</h2>
-        </div>
-    </div>
-
-    <div class="quiz-card">
-        <div class="quiz-top">
-            <div>
-                <span>LESSON 6 QUIZ</span>
-                <h3>Test What You Learned</h3>
-            </div>
-            <div class="quiz-xp">⭐ +50 XP</div>
-        </div>
-
-        <div class="question-progress">
-            <div class="question-count">
-                Question <strong id="questionNumber">1</strong> of 5
-            </div>
-            <div class="question-bar">
-                <div id="questionProgress"></div>
-            </div>
-        </div>
-
-        <div class="question-area">
-            <div class="question-icon"><i class="fa-solid fa-question"></i></div>
-            <h2 id="questionText">What is a loop used for?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-        </div>
-
-        <div id="quizFeedback" class="quiz-feedback">
-            <strong id="feedbackTitle"></strong>
-            <p id="feedbackText"></p>
-        </div>
-
-        <button id="nextQuestionBtn" class="quiz-next" onclick="nextQuestion()" disabled>
-            Select an Answer <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-
-    <!-- RESULT -->
-    <div id="quizResult" class="quiz-result">
-        <div class="result-trophy">🏆</div>
-        <span>QUIZ COMPLETE</span>
-        <h2>Great Job!</h2>
-        <p id="scoreText">You scored 0 out of 5.</p>
-        <div class="score-xp">⭐ <strong id="xpEarned">0 XP</strong></div>
-        <button class="continue-complete" onclick="goToSection('complete')">
-            Continue <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-    <div class="completion">
-        <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
-        <span class="complete-label">ALMOST THERE!</span>
-        <h1>Complete Lesson 6</h1>
-        <p>Finish the lesson and continue your Python journey.</p>
-        <div class="reward-box">
-            <div><i class="fa-solid fa-star"></i> <strong>+100 XP</strong></div>
-            <div><i class="fa-solid fa-fire"></i> <strong>Keep your streak!</strong></div>
-        </div>
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i> Complete Lesson
-        </button>
-        <div id="completionMessage" class="completion-message">
-            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>🎉 Great Job!</h3>
-            <p>You completed Lesson 6: Python Loops.</p>
-            <div class="completion-xp"><i class="fa-solid fa-star"></i> +100 XP Earned</div>
-            <a href="/lesson/python/7" class="primary-btn">
-                Continue to Lesson 7 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     MOTIVATION
-===================================================== -->
-<div class="motivation">
-    <i class="fa-solid fa-quote-left"></i>
-    <span>Small steps every day lead to big results.</span>
-    <i class="fa-solid fa-quote-right"></i>
-</div>
 {% endblock %}
-
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const tabs = document.querySelectorAll(".nav-tab");
-const sections = document.querySelectorAll(".learning-section");
-const steps = document.querySelectorAll(".step");
-const sectionOrder = ["learn", "try", "practice", "quiz", "complete"];
-
-function goToSection(sectionName) {
-    sections.forEach(section => section.classList.remove("active-section"));
-    tabs.forEach(tab => tab.classList.remove("active"));
-    steps.forEach(step => step.classList.remove("active"));
-
-    const section = document.getElementById(sectionName);
-    if (!section) return;
-    section.classList.add("active-section");
-
-    const tab = document.querySelector(`.nav-tab[data-section="${sectionName}"]`);
-    if (tab) tab.classList.add("active");
-
-    const step = document.querySelector(`.step[data-step="${sectionName}"]`);
-    if (step) step.classList.add("active");
-
-    updateProgress(sectionName);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (sectionName === "quiz") {
-        currentQuestion = 0;
-        quizScore = 0;
-        document.querySelector(".quiz-card").style.display = "block";
-        document.querySelector(".quiz-result").classList.remove("show");
-        loadQuestion();
-    }
-}
-
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   PROGRESS
-===================================================== */
-function updateProgress(sectionName) {
-    const index = sectionOrder.indexOf(sectionName);
-    const percent = Math.round((index / (sectionOrder.length - 1)) * 100);
-    document.getElementById("progressPercent").innerText = percent + "%";
-    document.getElementById("progressFill").style.width = percent + "%";
-    steps.forEach((step, i) => {
-        if (i <= index) step.classList.add("active");
-    });
-}
-
-/* =====================================================
-   NUMBER CHALLENGE
-===================================================== */
 function runNumberChallenge() {
     const code = document.getElementById("numberCode").value.trim();
     const output = document.getElementById("numberOutput");
@@ -622,11 +214,7 @@ function runNumberChallenge() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("for") &&
-        normalized.includes("range(1,6)") &&
-        normalized.includes("print");
+    const valid = /^for\s+([a-zA-Z_]\w*)\s+in\s+range\(\s*1\s*,\s*6\s*\)\s*:\s*\n[ \t]+print\(\s*\1\s*\)$/.test(code);
 
     if (valid) {
         output.innerHTML = "1<br>2<br>3<br>4<br>5";
@@ -656,12 +244,7 @@ function runWhileChallenge() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("count=1") &&
-        normalized.includes("whilecount<=3") &&
-        normalized.includes("print") &&
-        normalized.includes("count=count+1");
+    const valid = /^count\s*=\s*1\s*\nwhile\s+count\s*<=\s*3\s*:\s*\n[ \t]+print\(\s*count\s*\)\s*\n[ \t]+count\s*(?:=\s*count\s*\+\s*1|\+=\s*1)$/.test(code);
 
     if (valid) {
         output.innerHTML = "1<br>2<br>3";
@@ -691,12 +274,7 @@ function checkTableChallenge() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("for") &&
-        normalized.includes("range(1,6)") &&
-        normalized.includes("2*i") &&
-        normalized.includes("print");
+    const valid = /^for\s+([a-zA-Z_]\w*)\s+in\s+range\(\s*1\s*,\s*6\s*\)\s*:\s*\n[ \t]+print\(\s*(?:2\s*\*\s*\1|\1\s*\*\s*2)\s*\)$/.test(code);
 
     if (valid) {
         result.innerHTML = "🎉 Amazing! Your multiplication table is correct! <strong>+10 XP</strong>";
@@ -746,17 +324,13 @@ function runAssignment() {
         return;
     }
 
-    const normalized = code.replace(/\s/g, "").toLowerCase();
-    const valid =
-        normalized.includes("for") &&
-        normalized.includes("range(1,11)") &&
-        normalized.includes("print");
+    const valid = /^for\s+([a-zA-Z_]\w*)\s+in\s+range\(\s*1\s*,\s*11\s*\)\s*:\s*\n[ \t]+print\(\s*\1\s*\)$/.test(code);
 
     if (valid) {
         output.innerHTML = "1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10";
         output.classList.add("correct");
         success.classList.add("show");
-        document.getElementById("practiceNext").classList.add("unlocked");
+        document.getElementById("practiceNext")?.classList.add("unlocked");
     } else {
         output.innerText = "Not quite! Check your for loop and range().";
         output.classList.remove("correct");
@@ -775,102 +349,8 @@ const quizQuestions = [
     { question: "Which function is commonly used to repeat a for loop a fixed number of times?", options: ["print()", "input()", "range()", "type()"], answer: 2, explanation: "range() is commonly used to generate a sequence of numbers for a for loop." }
 ];
 
-let currentQuestion = 0;
-let quizScore = 0;
-let answered = false;
 
-function loadQuestion() {
-    const question = quizQuestions[currentQuestion];
-    document.getElementById("questionNumber").innerText = currentQuestion + 1;
-    document.getElementById("questionText").innerText = question.question;
-    const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
-    document.getElementById("questionProgress").style.width = progress + "%";
+(()=>{const lab=document.getElementById('loopLab');if(!lab)return;const q=id=>lab.querySelector('#'+id), mode=q('l6mode'),limit=q('l6limit'),out=q('l6out'),status=q('l6status'),cells=q('l6cells');let i=0,timer=null;function stop(){clearInterval(timer);timer=null;q('l6run').textContent='Run';}function reset(){stop();i=0;const n=Number(limit.value);q('l6n').textContent=n;q('l6code').textContent=mode.value==='for'?`for i in range(1, ${n+1}):\n    print(i)`:`count = 1\nwhile count <= ${n}:\n    print(count)\n    count += 1`;cells.replaceChildren();for(let j=1;j<=n;j++){const el=document.createElement('span');el.textContent=j;cells.append(el);}out.textContent='Press Run or Next step.';status.textContent='Ready to start.';}function step(){const n=Number(limit.value);if(i>=n){stop();cells.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));status.textContent=mode.value==='for'?'No more items — loop finished.':`count = ${n+1}; condition False — loop finished.`;return;}i++;cells.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));cells.children[i-1].classList.add('done','active');out.textContent=Array.from({length:i},(_,j)=>j+1).join('\n');status.textContent=mode.value==='for'?`Iteration ${i}: i = ${i}; print(${i})`:`Iteration ${i}: count = ${i}; condition True; print(${i}); count becomes ${i+1}.`;}q('l6run').addEventListener('click',()=>{if(timer!==null){stop();return;}if(i>=Number(limit.value))reset();q('l6run').textContent='Pause';step();timer=setInterval(step,750);});q('l6step').addEventListener('click',()=>{stop();step();});q('l6reset').addEventListener('click',reset);mode.addEventListener('change',reset);limit.addEventListener('input',reset);reset();})();
 
-    const optionsContainer = document.getElementById("answerOptions");
-    optionsContainer.innerHTML = "";
-    document.getElementById("quizFeedback").classList.remove("show", "correct-feedback", "wrong-feedback");
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = true;
-    nextBtn.innerHTML = 'Select an Answer <i class="fa-solid fa-arrow-right"></i>';
-    answered = false;
-
-    question.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-option";
-        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
-        button.onclick = () => selectAnswer(index);
-        optionsContainer.appendChild(button);
-    });
-}
-
-function selectAnswer(selected) {
-    if (answered) return;
-    answered = true;
-    const question = quizQuestions[currentQuestion];
-
-    document.querySelectorAll(".answer-option").forEach((option, index) => {
-        option.disabled = true;
-        if (index === question.answer) option.classList.add("correct");
-        if (index === selected && selected !== question.answer) option.classList.add("wrong");
-    });
-
-    const feedback = document.getElementById("quizFeedback");
-    feedback.classList.add("show");
-    if (selected === question.answer) {
-        quizScore++;
-        feedback.classList.add("correct-feedback");
-        document.getElementById("feedbackTitle").innerText = "🎉 Correct!";
-    } else {
-        feedback.classList.add("wrong-feedback");
-        document.getElementById("feedbackTitle").innerText = "💡 Not quite!";
-    }
-    document.getElementById("feedbackText").innerText = question.explanation;
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = false;
-    nextBtn.innerHTML = currentQuestion === quizQuestions.length - 1
-        ? 'See My Result <i class="fa-solid fa-trophy"></i>'
-        : 'Next Question <i class="fa-solid fa-arrow-right"></i>';
-}
-
-function nextQuestion() {
-    if (!answered) return;
-    if (currentQuestion < quizQuestions.length - 1) {
-        currentQuestion++;
-        loadQuestion();
-    } else {
-        showQuizResult();
-    }
-}
-
-function showQuizResult() {
-    document.querySelector(".quiz-card").style.display = "none";
-    document.querySelector(".quiz-result").classList.add("show");
-    const percentage = Math.round((quizScore / quizQuestions.length) * 100);
-    document.getElementById("scoreText").innerText = `You scored ${quizScore} out of 5 (${percentage}%).`;
-    document.getElementById("xpEarned").innerText = `${quizScore * 10} XP`;
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-    document.querySelectorAll(".step").forEach(step => step.classList.add("active"));
-    const message = document.getElementById("completionMessage");
-    if (message) message.classList.add("show");
-}
-
-/* =====================================================
-   INITIALIZE QUIZ
-===================================================== */
-loadQuestion();
 </script>
 {% endblock %}

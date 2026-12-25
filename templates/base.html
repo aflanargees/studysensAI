@@ -9,19 +9,22 @@
     <title>{% block title %}StudySense AI{% endblock %}</title>
 
     <!-- Common CSS -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css', v='2') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/base.css', v='2') }}">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
     <!-- Page-specific CSS -->
-     <!-- Page-specific CSS -->
-{% block extra_css %}{% endblock %}
+    {% block extra_css %}{% endblock %}
 
-<!-- Streak and XP CSS -->
-<link rel="stylesheet"
-      href="{{ url_for('static', filename='css/streak.css', v='1') }}">
+    <!-- Streak and XP CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/streak.css', v='2') }}">
+
+<meta name="study-token" content="{{ feature_token }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/finish.css') }}">
 </head>
 
 <body>
@@ -38,10 +41,13 @@
         <header class="topbar">
 
             <div class="search">
+
                 <i class="fa-solid fa-magnifying-glass"></i>
+
                 {% block search_input %}
-                <input type="text" placeholder="Search courses...">
+                <form action="/courses" style="width:100%"><input name="search" aria-label="Search courses" placeholder="Search courses..."></form>
                 {% endblock %}
+
             </div>
 
             <div class="top-icons">
@@ -57,6 +63,7 @@
                             aria-controls="streakPopup">
 
                         <i class="fa-solid fa-fire"></i>
+
                         <span id="streakCount">
                             {{ current_streak | default(0) }}
                         </span>
@@ -64,9 +71,13 @@
                     </button>
 
                     <!-- Streak Popup -->
-                    <div id="streakPopup" class="streak-popup" hidden>
+                    <div id="streakPopup"
+                         class="streak-popup"
+                         hidden>
 
+                        <!-- Streak Header -->
                         <div class="streak-header">
+
                             <i class="fa-solid fa-fire"></i>
 
                             <h2>
@@ -74,6 +85,7 @@
                             </h2>
 
                             <p>Keep your learning journey alive!</p>
+
                         </div>
 
                         <!-- Weekly Calendar -->
@@ -82,37 +94,62 @@
                             {% for day in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
 
                             <div class="streak-day">
+
                                 <span>{{ day }}</span>
 
-                                <div class="day-circle">
+                                <div class="day-circle {% if day in (active_days | default([])) %}completed{% endif %}">
+
                                     <i class="fa-solid fa-fire"></i>
+
                                 </div>
+
                             </div>
 
                             {% endfor %}
 
                         </div>
 
+                        <!-- Streak Statistics -->
                         <div class="streak-stats">
 
                             <div>
+
                                 <span>Current Streak</span>
+
                                 <strong>
-                                    {{ current_streak | default(0) }} days
+                                    {{ current_streak | default(0) }}
+                                    {{ 'day' if (current_streak | default(0)) == 1 else 'days' }}
                                 </strong>
+
                             </div>
 
                             <div>
+
                                 <span>Longest Streak</span>
+
                                 <strong>
-                                    {{ longest_streak | default(0) }} days
+                                    {{ longest_streak | default(0) }}
+                                    {{ 'day' if (longest_streak | default(0)) == 1 else 'days' }}
                                 </strong>
+
                             </div>
 
                         </div>
 
+                        <!-- Motivational Message -->
                         <p class="streak-message">
-                            Complete a lesson or quiz today to build your streak!
+
+                            {% if (current_streak | default(0)) > 0 %}
+
+                                🔥 Keep going! Complete a lesson every day
+                                to maintain your streak.
+
+                            {% else %}
+
+                                Complete a lesson today to start your streak!
+
+                            {% endif %}
+
                         </p>
 
                     </div>
@@ -120,38 +157,47 @@
                 </div>
 
                 <!-- XP Counter -->
-                <div class="xp-counter" title="Experience Points">
+                <div class="xp-counter"
+                     title="Experience Points">
+
                     <i class="fa-solid fa-bolt"></i>
 
                     <span id="xpCount">
                         {{ total_xp | default(0) }} XP
                     </span>
+
                 </div>
 
                 <!-- Notifications -->
                 <button id="notificationBtn"
                         type="button"
-                        title="Notifications">
+                        title="Notifications" aria-label="Notifications">
+
                     <i class="fa-regular fa-bell"></i>
+
                 </button>
 
                 <!-- Theme Toggle -->
                 <button id="themeToggle"
                         type="button"
-                        title="Toggle Theme">
+                        title="Toggle Theme" aria-label="Toggle theme">
+
                     <i class="fa-solid fa-moon"></i>
+
                 </button>
 
                 <!-- Profile -->
-                <a href="{{ url_for('profile') }}" title="Profile">
-                    <img src="{{ url_for('static', filename='images/profile.png') }}"
-                         alt="Profile">
+                <a href="{{ url_for('profile') }}"
+                   title="Profile" aria-label="Profile">
+
+                    {% include 'portrait.html' %}
                 </a>
 
             </div>
 
         </header>
 
+        <dialog id="alerts" class="ss-modal"><button class="ss-close" aria-label="Close" onclick="this.closest('dialog').close()">×</button><h2>Notifications</h2><div id="notices"></div><a class="ss-link" href="/settings">Manage notifications</a></dialog>
         <!-- Page-specific Content -->
         {% block content %}{% endblock %}
 
@@ -160,9 +206,9 @@
 </div>
 
 <!-- Common JavaScript -->
-<script src="{{ url_for('static', filename='js/base.js', v='2') }}"></script>
+<script src="{{ url_for('static', filename='js/base.js', v='6') }}"></script>
 
-<!-- Page-specific JavaScript -->
+<script src="/static/js/common.js"></script>
 {% block extra_js %}{% endblock %}
 
 </body>

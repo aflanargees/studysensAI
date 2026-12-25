@@ -3,7 +3,7 @@
 {% block title %}Settings | StudySense AI{% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}?v=2">
 {% endblock %}
 
 {% block content %}
@@ -62,7 +62,12 @@
             </div>
             <div>
                 <h3>Notifications</h3>
-                <p>Choose what StudySense can notify you about</p>
+
+                {% if user.notifications_enabled %}
+                    <p>Choose what StudySense can notify you about</p>
+                {% else %}
+                    <p>Notifications are disabled in your Profile.</p>
+                {% endif %}
             </div>
         </div>
 
@@ -78,7 +83,9 @@
             </div>
 
             <label class="switch">
-                <input type="checkbox" id="learningReminder" checked>
+                <input type="checkbox" id="learningReminder"
+    {% if user.learning_reminder %}checked{% endif %}
+    {% if not user.notifications_enabled %}disabled{% endif %}>
                 <span class="slider"></span>
             </label>
         </div>
@@ -95,7 +102,9 @@
             </div>
 
             <label class="switch">
-                <input type="checkbox" id="quizNotification" checked>
+                <input type="checkbox" id="quizNotification"
+    {% if user.quiz_notification %}checked{% endif %}
+    {% if not user.notifications_enabled %}disabled{% endif %}>
                 <span class="slider"></span>
             </label>
         </div>
@@ -112,7 +121,9 @@
             </div>
 
             <label class="switch">
-                <input type="checkbox" id="projectNotification" checked>
+                <input type="checkbox" id="projectNotification"
+    {% if user.project_notification %}checked{% endif %}
+    {% if not user.notifications_enabled %}disabled{% endif %}>
                 <span class="slider"></span>
             </label>
         </div>
@@ -142,13 +153,38 @@
             </div>
 
             <select id="languageSelect">
-                <option value="python">Python</option>
-                <option value="javascript">JavaScript</option>
-                <option value="java">Java</option>
-                <option value="c">C</option>
-                <option value="cpp">C++</option>
-                <option value="sql">SQL</option>
-            </select>
+
+    <option value="python"
+        {% if not user.preferred_language or user.preferred_language == 'python' %}selected{% endif %}>
+        Python
+    </option>
+
+    <option value="javascript"
+        {% if user.preferred_language == 'javascript' %}selected{% endif %}>
+        JavaScript
+    </option>
+
+    <option value="java"
+        {% if user.preferred_language == 'java' %}selected{% endif %}>
+        Java
+    </option>
+
+    <option value="c"
+        {% if user.preferred_language == 'c' %}selected{% endif %}>
+        C
+    </option>
+
+    <option value="cpp"
+        {% if user.preferred_language == 'cpp' %}selected{% endif %}>
+        C++
+    </option>
+
+    <option value="sql"
+        {% if user.preferred_language == 'sql' %}selected{% endif %}>
+        SQL
+    </option>
+
+</select>
         </div>
 
         <div class="setting-row">
@@ -163,11 +199,23 @@
             </div>
 
             <select id="difficultySelect">
-                <option value="easy">Easy</option>
-                <option value="medium">Medium</option>
-                <option value="hard">Hard</option>
-            </select>
-        </div>
+
+    <option value="easy"
+        {% if user.preferred_difficulty == 'easy' %}selected{% endif %}>
+        Easy
+    </option>
+
+    <option value="medium"
+        {% if user.preferred_difficulty == 'medium' %}selected{% endif %}>
+        Medium
+    </option>
+
+    <option value="hard"
+        {% if user.preferred_difficulty == 'hard' %}selected{% endif %}>
+        Hard
+    </option>
+
+</select>
     </section>
 
     <!-- ================= AI TUTOR ================= -->
@@ -194,10 +242,23 @@
             </div>
 
             <select id="responseStyle">
-                <option value="simple">Simple</option>
-                <option value="balanced">Balanced</option>
-                <option value="detailed">Detailed</option>
-            </select>
+
+    <option value="simple"
+        {% if user.response_style == 'simple' %}selected{% endif %}>
+        Simple
+    </option>
+
+    <option value="balanced"
+        {% if user.response_style == 'balanced' %}selected{% endif %}>
+        Balanced
+    </option>
+
+    <option value="detailed"
+        {% if user.response_style == 'detailed' %}selected{% endif %}>
+        Detailed
+    </option>
+
+</select>
         </div>
 
         <div class="setting-row">
@@ -212,87 +273,51 @@
             </div>
 
             <label class="switch">
-                <input type="checkbox" id="simpleCode" checked>
+                <input type="checkbox" id="simpleCode"
+    {% if user.simple_code %}checked{% endif %}>
                 <span class="slider"></span>
             </label>
         </div>
     </section>
 
     <!-- ================= SECURITY ================= -->
-    <section class="settings-card">
-        <div class="card-heading">
-            <div class="heading-icon red">
-                <i class="fa-solid fa-shield-halved"></i>
+
+
+<section class="settings-card">
+
+    <div class="card-heading">
+        <div class="heading-icon red">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div>
+            <h3>Security</h3>
+            <p>Manage your account security</p>
+        </div>
+    </div>
+
+    <div class="action-row">
+        <div class="setting-info">
+            <div class="setting-icon">
+                <i class="fa-solid fa-lock"></i>
             </div>
             <div>
-                <h3>Security</h3>
-                <p>Manage your account security</p>
+                <h4>Change Password</h4>
+                <p>Update your account password.</p>
             </div>
         </div>
 
-        <div class="action-row">
-            <div class="setting-info">
-                <div class="setting-icon">
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div>
-                    <h4>Change Password</h4>
-                    <p>Update your account password.</p>
-                </div>
-            </div>
+        <a href="{{ url_for('change_password') }}"
+           class="action-button">
+            Change
+        </a>
 
-            <button
-                class="action-button"
-                onclick="showMessage('Password change will be available when the backend is connected.')">
-                Change
-            </button>
-        </div>
-    </section>
+    </div>
 
-    <!-- ================= ACCOUNT ================= -->
-    <section class="settings-card danger-card">
-        <div class="card-heading">
-            <div class="heading-icon red">
-                <i class="fa-solid fa-user-gear"></i>
-            </div>
-            <div>
-                <h3>Account</h3>
-                <p>Manage your StudySense account</p>
-            </div>
-        </div>
-
-        <div class="action-row">
-            <div class="setting-info">
-                <div class="setting-icon">
-                    <i class="fa-solid fa-right-from-bracket"></i>
-                </div>
-                <div>
-                    <h4>Logout</h4>
-                    <p>Sign out from your StudySense account.</p>
-                </div>
-            </div>
-
-            <a href="/logout" class="logout-button">Logout</a>
-        </div>
-
-        <div class="action-row delete-row">
-            <div class="setting-info">
-                <div class="setting-icon delete-icon">
-                    <i class="fa-solid fa-trash"></i>
-                </div>
-                <div>
-                    <h4>Delete Account</h4>
-                    <p>Permanently delete your account.</p>
-                </div>
-            </div>
-
-            <button class="delete-button" id="deleteAccountBtn">Delete</button>
-        </div>
-    </section>
+</section>
 
 </div>
 {% endblock %}
 
 {% block extra_js %}
-<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+<script src="{{ url_for('static', filename='js/settings.js') }}?v=3"></script>
 {% endblock %}

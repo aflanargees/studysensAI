@@ -1,148 +1,13 @@
-{% extends "base.html" %}
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 4 %}
+{% set lesson_title = "Python Operators" %}
+{% set lesson_description = "Learn how operators are used to perform calculations and compare values in Python." %}
+{% set lesson_duration = 25 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Small steps every day lead to big results." %}
+{% block learn_content %}
 
-{% block title %}Lesson 4 | Python Operators{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 4</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 4
-        </span>
-
-        <h1>Python Operators</h1>
-
-        <p>
-            Learn how operators are used to perform
-            calculations and compare values in Python.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                25 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's calculate!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
     <div class="section-title">
         <span class="number">01</span>
         <div>
@@ -336,15 +201,42 @@ print(age &gt; 18 and age &lt; 30)</code></pre>
         <p>Here, the value <strong>100</strong> is assigned to the variable <strong>score</strong>.</p>
     </div>
 
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
+<div class="animation-card" id="operatorLab">
+    <div class="animation-header">
+        <div class="animation-icon"><i class="fa-solid fa-calculator"></i></div>
+        <div><small>INTERACTIVE LEARNING</small><h2>Python Operator Lab</h2></div>
+    </div>
+    <p>Choose two whole numbers and an operator, then watch Python's calculation unfold.</p>
+    <style>
+    #operatorLab .lab-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:20px 0;}
+    #operatorLab label {display:grid;gap:8px;}
+    #operatorLab input,#operatorLab select {width:100%;box-sizing:border-box;padding:12px;border:1px solid #64748b;border-radius:10px;background:#0f172a;color:#f8fafc;font:inherit;}
+    body.light-mode #operatorLab input,body.light-mode #operatorLab select {background:#fff;color:#0f172a;}
+    #operatorLab .lab-stage {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding:24px 8px;}
+    #operatorLab .lab-tile {min-width:55px;padding:14px;border:1px solid #8b5cf6;border-radius:12px;text-align:center;font-size:1.4rem;font-weight:bold;overflow-wrap:anywhere;max-width:100%;}
+    #operatorLab .lab-result {border-color:#22c55e;}
+    #operatorLab .lab-pop {animation:operatorPop .45s ease both;}
+    @keyframes operatorPop {from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){ #operatorLab .lab-pop{animation:none}}
+    </style>
+    <div class="lab-controls">
+        <label>First number<input id="opFirst" type="number" min="-100" max="100" step="1" value="10"></label>
+        <label>Operator<select id="opChoice">
+            <option value="+">+ Addition</option><option value="-">- Subtraction</option><option value="*">* Multiplication</option><option value="/">/ Division</option><option value="//">// Floor division</option><option value="%">% Remainder</option><option value="**">** Power</option><option value="==">== Equal</option><option value="!=">!= Not equal</option><option value="&gt;">&gt; Greater than</option><option value="&lt;">&lt; Less than</option><option value="&gt;=">&gt;= Greater or equal</option><option value="&lt;=">&lt;= Less or equal</option>
+        </select></label>
+        <label>Second number<input id="opSecond" type="number" min="-100" max="100" step="1" value="3"></label>
+    </div>
+    <div class="example-code"><span>Python</span><pre><code id="opCode">print(10 + 3)</code></pre></div>
+    <div class="lab-stage" aria-hidden="true"><div class="lab-tile" id="opLeft">10</div><div class="lab-tile" id="opSymbol">+</div><div class="lab-tile" id="opRight">3</div><span>=</span><div class="lab-tile lab-result" id="opResult">?</div></div>
+    <div class="animation-explanation" role="status"><p id="opExplanation">Press Run Operation to see the result.</p></div>
+    <div class="animation-controls"><button type="button" class="animation-btn" onclick="runOperatorLab()"><i class="fa-solid fa-play"></i> Run Operation</button><button type="button" class="animation-btn secondary" onclick="resetOperatorLab()">Reset</button></div>
+</div>
 
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
+{% endblock %}
+
+{% block try_content %}
+
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -461,15 +353,11 @@ print(age &gt; 18 and age &lt; 30)</code></pre>
         <div id="finalResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
+{% endblock %}
 
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+{% block practice_content %}
+
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -542,167 +430,11 @@ print(age &gt; 18 and age &lt; 30)</code></pre>
         </div>
     </div>
 
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>KNOWLEDGE CHECK</small>
-            <h2>Python Operators Quiz 🧠</h2>
-        </div>
-    </div>
-
-    <div class="quiz-card">
-        <div class="quiz-top">
-            <div>
-                <span>LESSON 4 QUIZ</span>
-                <h3>Test What You Learned</h3>
-            </div>
-            <div class="quiz-xp">⭐ +50 XP</div>
-        </div>
-
-        <div class="question-progress">
-            <div class="question-count">
-                Question <strong id="questionNumber">1</strong> of 5
-            </div>
-            <div class="question-bar">
-                <div id="questionProgress"></div>
-            </div>
-        </div>
-
-        <div class="question-area">
-            <div class="question-icon"><i class="fa-solid fa-question"></i></div>
-            <h2 id="questionText">Which operator is used for addition?</h2>
-            <div id="answerOptions" class="answer-options"></div>
-        </div>
-
-        <div id="quizFeedback" class="quiz-feedback">
-            <strong id="feedbackTitle"></strong>
-            <p id="feedbackText"></p>
-        </div>
-
-        <button id="nextQuestionBtn" class="quiz-next" onclick="nextQuestion()" disabled>
-            Select an Answer <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-
-    <!-- RESULT -->
-    <div id="quizResult" class="quiz-result">
-        <div class="result-trophy">🏆</div>
-        <span>QUIZ COMPLETE</span>
-        <h2>Great Job!</h2>
-        <p id="scoreText">You scored 0 out of 5.</p>
-        <div class="score-xp">⭐ <strong id="xpEarned">0 XP</strong></div>
-        <button class="continue-complete" onclick="goToSection('complete')">
-            Continue <i class="fa-solid fa-arrow-right"></i>
-        </button>
-    </div>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-    <div class="completion">
-        <div class="trophy"><i class="fa-solid fa-trophy"></i></div>
-        <span class="complete-label">ALMOST THERE!</span>
-        <h1>Complete Lesson 4</h1>
-        <p>Finish the lesson and continue your Python journey.</p>
-        <div class="reward-box">
-            <div><i class="fa-solid fa-star"></i> <strong>+100 XP</strong></div>
-            <div><i class="fa-solid fa-fire"></i> <strong>Keep your streak!</strong></div>
-        </div>
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i> Complete Lesson
-        </button>
-        <div id="completionMessage" class="completion-message">
-            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>🎉 Great Job!</h3>
-            <p>You completed Lesson 4: Python Operators.</p>
-            <div class="completion-xp"><i class="fa-solid fa-star"></i> +100 XP Earned</div>
-            <a href="/lesson/python/5" class="primary-btn">
-                Continue to Lesson 5 <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     MOTIVATION
-===================================================== -->
-<div class="motivation">
-    <i class="fa-solid fa-quote-left"></i>
-    <span>Small steps every day lead to big results.</span>
-    <i class="fa-solid fa-quote-right"></i>
-</div>
+    
 {% endblock %}
 
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const tabs = document.querySelectorAll(".nav-tab");
-const sections = document.querySelectorAll(".learning-section");
-const steps = document.querySelectorAll(".step");
-const sectionOrder = ["learn", "try", "practice", "quiz", "complete"];
-
-function goToSection(sectionName) {
-    sections.forEach(section => section.classList.remove("active-section"));
-    tabs.forEach(tab => tab.classList.remove("active"));
-    steps.forEach(step => step.classList.remove("active"));
-
-    const section = document.getElementById(sectionName);
-    if (!section) return;
-    section.classList.add("active-section");
-
-    const tab = document.querySelector(`.nav-tab[data-section="${sectionName}"]`);
-    if (tab) tab.classList.add("active");
-
-    const step = document.querySelector(`.step[data-step="${sectionName}"]`);
-    if (step) step.classList.add("active");
-
-    updateProgress(sectionName);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (sectionName === "quiz") {
-        currentQuestion = 0;
-        quizScore = 0;
-        document.querySelector(".quiz-card").style.display = "block";
-        document.querySelector(".quiz-result").classList.remove("show");
-        loadQuestion();
-    }
-}
-
-tabs.forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   PROGRESS
-===================================================== */
-function updateProgress(sectionName) {
-    const index = sectionOrder.indexOf(sectionName);
-    const percent = Math.round((index / (sectionOrder.length - 1)) * 100);
-    document.getElementById("progressPercent").innerText = percent + "%";
-    document.getElementById("progressFill").style.width = percent + "%";
-    steps.forEach((step, i) => {
-        if (i <= index) step.classList.add("active");
-    });
-}
-
-/* =====================================================
-   ADDITION CHALLENGE
-===================================================== */
 function runAdditionChallenge() {
     const code = document.getElementById("additionCode").value.trim();
     const output = document.getElementById("additionOutput");
@@ -863,10 +595,10 @@ function runAssignment() {
     const hasDiv = /print\s*\(\s*first\s*\/\s*second\s*\)/.test(code);
 
     if (hasFirst && hasSecond && hasAdd && hasSub && hasMul && hasDiv) {
-        output.innerHTML = "24<br>16<br>80<br>5";
+        output.innerHTML = "24<br>16<br>80<br>5.0";
         output.classList.add("correct");
         success.classList.add("show");
-        document.getElementById("practiceNext").classList.add("unlocked");
+        document.getElementById("practiceNext")?.classList.add("unlocked");
     } else {
         output.innerText = "Not quite! Check your variables and operators.";
         output.classList.remove("correct");
@@ -885,97 +617,47 @@ const quizQuestions = [
     { question: "Which logical operator requires both conditions to be True?", options: ["or", "not", "and", "if"], answer: 2, explanation: "The and operator requires both conditions to be True." }
 ];
 
-let currentQuestion = 0;
-let quizScore = 0;
-let answered = false;
 
-function loadQuestion() {
-    const question = quizQuestions[currentQuestion];
-    document.getElementById("questionNumber").innerText = currentQuestion + 1;
-    document.getElementById("questionText").innerText = question.question;
-    const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
-    document.getElementById("questionProgress").style.width = progress + "%";
-
-    const optionsContainer = document.getElementById("answerOptions");
-    optionsContainer.innerHTML = "";
-    document.getElementById("quizFeedback").classList.remove("show", "correct-feedback", "wrong-feedback");
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = true;
-    nextBtn.innerHTML = 'Select an Answer <i class="fa-solid fa-arrow-right"></i>';
-    answered = false;
-
-    question.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-option";
-        button.innerHTML = `<span class="option-letter">${String.fromCharCode(65 + index)}</span><span>${option}</span>`;
-        button.onclick = () => selectAnswer(index);
-        optionsContainer.appendChild(button);
-    });
-}
-
-function selectAnswer(selected) {
-    if (answered) return;
-    answered = true;
-    const question = quizQuestions[currentQuestion];
-
-    document.querySelectorAll(".answer-option").forEach((option, index) => {
-        option.disabled = true;
-        if (index === question.answer) option.classList.add("correct");
-        if (index === selected && selected !== question.answer) option.classList.add("wrong");
-    });
-
-    const feedback = document.getElementById("quizFeedback");
-    feedback.classList.add("show");
-    if (selected === question.answer) {
-        quizScore++;
-        feedback.classList.add("correct-feedback");
-        document.getElementById("feedbackTitle").innerText = "🎉 Correct!";
-    } else {
-        feedback.classList.add("wrong-feedback");
-        document.getElementById("feedbackTitle").innerText = "💡 Not quite!";
+let operatorLabTimer;
+function runOperatorLab() {
+    const el = id => document.getElementById(id);
+    clearTimeout(operatorLabTimer);
+    const a = el('opFirst').valueAsNumber, b = el('opSecond').valueAsNumber, op = el('opChoice').value;
+    const result = el('opResult');
+    result.classList.remove('lab-pop'); result.textContent = '?';
+    if (![a,b].every(n => Number.isInteger(n) && Math.abs(n)<=100)) {el('opExplanation').textContent='Enter whole numbers from -100 to 100.';return;}
+    el('opLeft').textContent=a; el('opRight').textContent=b; el('opSymbol').textContent=op;
+    el('opCode').textContent=`print(${a < 0 ? '('+a+')' : a} ${op} ${b < 0 ? '('+b+')' : b})`;
+    let value, explanation;
+    if ((['/','//','%'].includes(op) && b===0) || (op==='**' && a===0 && b<0)) {result.textContent='Error';el('opExplanation').textContent='ZeroDivisionError: division by zero is not allowed.';return;}
+    if(op==='**' && Math.abs(b)>6){el('opExplanation').textContent='For this demo, use an exponent between -6 and 6.';return;}
+    switch(op){
+        case '+': value=a+b; explanation='Add the two numbers.';break;
+        case '-': value=a-b; explanation='Subtract the second number from the first.';break;
+        case '*': value=a*b; explanation='Multiply the two numbers.';break;
+        case '/': value=a/b; explanation='True division returns a float.';break;
+        case '//': value=Math.floor(a/b); explanation='Floor division rounds down to the nearest integer.';break;
+        case '%': value=a-Math.floor(a/b)*b; explanation='Modulo returns the remainder using Python floor division.';break;
+        case '**': value=a**b; explanation='Raise the first number to the power of the second.';break;
+        case '==': value=a===b; explanation='Check whether the numbers are equal.';break;
+        case '!=': value=a!==b; explanation='Check whether the numbers are different.';break;
+        case '>': value=a>b; explanation='Check whether the first number is greater.';break;
+        case '<': value=a<b; explanation='Check whether the first number is smaller.';break;
+        case '>=': value=a>=b; explanation='Check whether the first number is greater or equal.';break;
+        case '<=': value=a<=b; explanation='Check whether the first number is smaller or equal.';break;
+        default:return;
     }
-    document.getElementById("feedbackText").innerText = question.explanation;
-
-    const nextBtn = document.getElementById("nextQuestionBtn");
-    nextBtn.disabled = false;
-    nextBtn.innerHTML = currentQuestion === quizQuestions.length - 1
-        ? 'See My Result <i class="fa-solid fa-trophy"></i>'
-        : 'Next Question <i class="fa-solid fa-arrow-right"></i>';
+    let display=typeof value==='boolean'?(value?'True':'False'):String(value);
+    if ((op==='/' || (op==='**' && b<0)) && Number.isInteger(value)) display += '.0';
+    el('opExplanation').textContent='Evaluating the expression…';
+    operatorLabTimer=setTimeout(()=>{result.textContent=display;result.classList.add('lab-pop');el('opExplanation').textContent=explanation+' Result: '+display;},500);
+}
+function resetOperatorLab(){
+    clearTimeout(operatorLabTimer);
+    const el=id=>document.getElementById(id);
+    el('opFirst').value=10;el('opSecond').value=3;el('opChoice').value='+';
+    el('opLeft').textContent='10';el('opRight').textContent='3';el('opSymbol').textContent='+';el('opResult').textContent='?';el('opResult').classList.remove('lab-pop');el('opCode').textContent='print(10 + 3)';el('opExplanation').textContent='Press Run Operation to see the result.';
 }
 
-function nextQuestion() {
-    if (!answered) return;
-    if (currentQuestion < quizQuestions.length - 1) {
-        currentQuestion++;
-        loadQuestion();
-    } else {
-        showQuizResult();
-    }
-}
-
-function showQuizResult() {
-    document.querySelector(".quiz-card").style.display = "none";
-    document.querySelector(".quiz-result").classList.add("show");
-    const percentage = Math.round((quizScore / quizQuestions.length) * 100);
-    document.getElementById("scoreText").innerText = `You scored ${quizScore} out of 5 (${percentage}%).`;
-    document.getElementById("xpEarned").innerText = `${quizScore * 10} XP`;
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-    document.querySelectorAll(".step").forEach(step => step.classList.add("active"));
-    const message = document.getElementById("completionMessage");
-    if (message) message.classList.add("show");
-}
 </script>
 {% endblock %}

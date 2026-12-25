@@ -1,398 +1,27 @@
-{% extends "base.html" %}
-
-{% block title %}Lesson 9 | Python Tuples & Sets{% endblock %}
-
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 9</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 9
-        </span>
-
-        <h1>Python Tuples & Sets</h1>
-
-        <p>
-            Learn how to work with tuples and sets,
-            two powerful Python collections for storing
-            and organizing data.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                25 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's explore collections!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN SECTION
-===================================================== -->
-<section class="learning-section active-section" id="learn">
-    <div class="section-title">
-        <span class="number">01</span>
-        <div>
-            <small>LET'S BEGIN</small>
-            <h2>Tuples & Sets</h2>
-        </div>
-    </div>
-
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                Python provides different ways to store
-                collections of data.
-            </p>
-            <p>
-                In the previous lesson, we learned about
-                <strong>lists</strong> and
-                <strong>dictionaries</strong>.
-                Now we will learn about
-                <strong>tuples</strong> and
-                <strong>sets</strong>.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Remember</strong>
-                    <p>
-                        A tuple is similar to a list,
-                        but its values cannot be changed.
-                        A set stores unique values and
-                        automatically removes duplicates.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <h3>Today's Topics</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Tuples</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Tuple indexing</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Sets</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Unique values</span></div>
-        </div>
-    </div>
-
-    <!-- TUPLES -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-box"></i></div>
-            <div>
-                <small>COLLECTION TYPE</small>
-                <h2>Python Tuples</h2>
-            </div>
-        </div>
-        <p>
-            A tuple is a collection of values that is
-            <strong>ordered</strong> and
-            <strong>unchangeable</strong>.
-        </p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>colors = ("red", "blue", "green")
-
-print(colors)</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-list"></i>
-                <h3>Ordered</h3>
-                <p>Items keep their position.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-lock"></i>
-                <h3>Unchangeable</h3>
-                <p>Items cannot be modified.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-hashtag"></i>
-                <h3>Indexed</h3>
-                <p>Items can be accessed using indexes.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-code"></i>
-                <h3>Parentheses</h3>
-                <p>Tuples normally use ( ).</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- TUPLE INDEXING -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT CONCEPT</span>
-            <i class="fa-solid fa-hashtag"></i>
-        </div>
-        <h3>Accessing Tuple Items</h3>
-        <p>
-            Just like lists, tuples use indexes.
-            Remember that indexing starts from
-            <strong>0</strong>.
-        </p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>colors = ("red", "blue", "green")
-
-print(colors[0])
-print(colors[2])</code></pre>
-        </div>
-        <p>Output: <strong>red</strong> and <strong>green</strong>.</p>
-    </div>
-
-    <!-- IMMUTABLE -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT</span>
-            <i class="fa-solid fa-lock"></i>
-        </div>
-        <h3>Why Can't We Change a Tuple?</h3>
-        <p>
-            Tuples are <strong>immutable</strong>.
-            That means their values cannot be changed
-            after the tuple is created.
-        </p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>colors = ("red", "blue", "green")
-
-# This will cause an error
-
-colors[0] = "yellow"</code></pre>
-        </div>
-        <div class="highlight">
-            <i class="fa-solid fa-lightbulb"></i>
-            <div>
-                <strong>Simple way to remember</strong>
-                <p>List = can change<br>Tuple = cannot change</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- SETS -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-layer-group"></i></div>
-            <div>
-                <small>COLLECTION TYPE</small>
-                <h2>Python Sets</h2>
-            </div>
-        </div>
-        <p>
-            A set is a collection that stores
-            <strong>unique values</strong>.
-            Duplicate values are automatically removed.
-        </p>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>numbers = {1, 2, 3, 3, 4, 4}
-
-print(numbers)</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-filter"></i>
-                <h3>Unique</h3>
-                <p>Duplicate values are removed.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-arrows-up-down"></i>
-                <h3>Unordered</h3>
-                <p>Items don't have fixed positions.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-plus"></i>
-                <h3>Add</h3>
-                <p>New values can be added.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-trash"></i>
-                <h3>Remove</h3>
-                <p>Values can be removed.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- SET METHODS -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>USEFUL METHODS</span>
-            <i class="fa-solid fa-wrench"></i>
-        </div>
-        <h3>Adding and Removing Set Items</h3>
-        <p>Use <strong>add()</strong> to add a value and <strong>remove()</strong> to remove a value.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>numbers = {1, 2, 3}
-
-numbers.add(4)
-
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 9 %}
+{% set lesson_title = "Python Tuples & Sets" %}
+{% set lesson_description = "Explore immutable tuples and unique sets." %}
+{% set lesson_duration = 25 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Small steps build strong skills." %}
+{% block learn_content %}
+<div class="section-title"><span class="number">01</span><div><small>LET'S BEGIN</small><h2>Tuples &amp; Sets</h2></div></div>
+<style>
+.l9grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;align-items:center}.l9cells{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.l9cell{border:2px solid #8b5cf6;border-radius:12px;padding:14px;text-align:center;color:inherit;background:transparent}.l9cell.active{background:#22c55e33;border-color:#22c55e;animation:l9pop .3s ease}.l9flow{text-align:center;display:grid;gap:8px}.l9flow div{border:1px solid #8b5cf6;border-radius:10px;padding:12px;background:#8b5cf619}.l9controls{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}#collectionLab input{max-width:100%;padding:10px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit}#collectionLab .example-code{background:#020617!important;color:#f8fafc!important}#collectionLab .example-code pre,#collectionLab .example-code code{color:#f8fafc!important}#collectionLab .example-code span{color:#94a3b8!important}#l9Output{color:#4ade80!important;white-space:pre-wrap}#collectionLab [hidden]{display:none!important}@keyframes l9pop{50%{transform:scale(1.08)}}@media(prefers-reduced-motion:reduce){.l9cell{animation:none!important}}
+</style>
+<div class="mini-lesson"><h3>Tuple: ordered and immutable</h3><p>Read items by index, but you cannot replace an item in a tuple.</p><div class="l9grid"><div class="l9cells"><div class="l9cell">0<br>red</div><div class="l9cell active">1<br>blue</div><div class="l9cell">2<br>green</div></div><div class="example-code"><span>Python</span><pre><code>colors = ("red", "blue", "green")
+print(colors[1])  # blue
+colors[0] = "yellow"  # TypeError</code></pre></div></div></div>
+<div class="mini-lesson"><h3>Set: unique values</h3><p>Sets have no positional indexing. Duplicate values collapse into one.</p><div class="l9grid"><div class="l9flow"><div>1, 2, 2, 3, 3, 4</div><span>↓ set() removes duplicates</span><div>1, 2, 3, 4</div></div><div class="example-code"><span>Python</span><pre><code>numbers = {1, 2, 2, 3, 3, 4}
+numbers.add(10)
 numbers.remove(2)
-
-print(numbers)</code></pre>
-        </div>
-    </div>
-
-    <!-- COMPARISON -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-scale-balanced"></i></div>
-            <div>
-                <small>REMEMBER THIS</small>
-                <h2>List vs Tuple vs Set</h2>
-            </div>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-list"></i>
-                <h3>List</h3>
-                <p>Ordered<br>Changeable<br>Allows duplicates</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-lock"></i>
-                <h3>Tuple</h3>
-                <p>Ordered<br>Unchangeable<br>Allows duplicates</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-filter"></i>
-                <h3>Set</h3>
-                <p>Unordered<br>Changeable<br>No duplicates</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-book"></i>
-                <h3>Dictionary</h3>
-                <p>Key → Value<br>Changeable<br>Keys are unique</p>
-            </div>
-        </div>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     TRY SECTION
-===================================================== -->
-<section class="learning-section" id="try">
+print(numbers)</code></pre></div></div><p>Set display order is not guaranteed. Use set() for an empty set.</p></div>
+<div class="mini-lesson"><h3>Compare collections</h3><div class="world-grid"><div class="world-item"><h3>List [ ]</h3><p>Ordered · Mutable · Duplicates allowed</p></div><div class="world-item"><h3>Tuple ( )</h3><p>Ordered · Immutable · Duplicates allowed</p></div><div class="world-item"><h3>Set { }</h3><p>Unordered · Mutable · Unique items</p></div><div class="world-item"><h3>Dictionary</h3><p>Key-value pairs · Mutable · Unique keys</p></div></div></div>
+<div class="animation-card" id="collectionLab"><div class="animation-header"><div class="animation-icon"><i class="fa-solid fa-layer-group"></i></div><div><small>INTERACTIVE LEARNING</small><h2>Python Collection Lab</h2></div></div><div class="l9controls"><button type="button" class="animation-btn" onclick="l9Mode('tuple')">Tuple Explorer</button><button type="button" class="animation-btn" onclick="l9Mode('set')">Set Explorer</button></div><p id="l9Hint"></p><div id="l9Cells" class="l9cells"></div><div id="l9Tuple" class="l9controls"><button type="button" class="animation-btn" onclick="l9Change()">Try changing first item</button></div><div id="l9Set" class="l9controls" hidden><label>Integer <input id="l9Value" type="number" min="-999" max="999" step="1" value="3"></label><button type="button" class="animation-btn" onclick="l9Edit(true)">Add</button><button type="button" class="animation-btn" onclick="l9Edit(false)">Remove</button><button type="button" class="animation-btn" onclick="l9Dedup()">Remove duplicates</button></div><div class="example-code"><span>Python operation</span><pre><code id="l9Code"></code></pre></div><div class="example-code"><span>Output</span><pre id="l9Output" aria-live="polite"></pre></div><button type="button" class="animation-btn secondary" onclick="l9Mode(l9Kind)">Reset</button></div>
+{% endblock %}
+{% block try_content %}
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -408,7 +37,7 @@ print(numbers)</code></pre>
             <i class="fa-solid fa-box"></i>
         </div>
         <h3>Create a Tuple</h3>
-        <p>Create a tuple containing three colors and print the first color.</p>
+        <p>Create colors = ("red", "blue", "green") and print colors[0].</p>
         <div class="code-editor">
             <div class="editor-bar">
                 <span><i class="fa-brands fa-python"></i> Python</span>
@@ -433,7 +62,7 @@ print(numbers)</code></pre>
         </div>
         <h3>Remove Duplicates</h3>
         <p>
-            Create a set containing repeated numbers.
+            Create numbers = {1, 2, 2, 3} and print(numbers).
             Python will automatically keep only unique values.
         </p>
         <div class="code-editor">
@@ -459,7 +88,7 @@ print(numbers)</code></pre>
             <i class="fa-solid fa-plus"></i>
         </div>
         <h3>Add an Item to a Set</h3>
-        <p>Create a set containing three numbers and use <strong>add()</strong> to add another number.</p>
+        <p>Create numbers = {1, 2, 3}, use numbers.add(4), then print(numbers).</p>
         <div class="code-editor">
             <div class="editor-bar">
                 <span><i class="fa-brands fa-python"></i> Python</span>
@@ -476,15 +105,9 @@ print(numbers)</code></pre>
         </div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+    
+{% endblock %}
+{% block practice_content %}
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -507,7 +130,7 @@ print(numbers)</code></pre>
         <p>
             You are given repeated numbers.
             Create a set from them to remove duplicates.
-            Then add the number <strong>10</strong>.
+            Name the set numbers, add the number <strong>10</strong>, then print(numbers).
         </p>
 
         <div class="target-output">
@@ -525,273 +148,23 @@ print(numbers)</code></pre>
         <div id="practiceResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>CHECK YOUR KNOWLEDGE</small>
-            <h2>Quick Quiz</h2>
-        </div>
-    </div>
-
-    <div class="assignment-card">
-        <div class="assignment-top">
-            <div class="assignment-icon">
-                <i class="fa-solid fa-question"></i>
-            </div>
-            <div>
-                <span>QUESTION 01</span>
-                <h3>Which collection cannot be changed after it is created?</h3>
-            </div>
-        </div>
-
-        <div class="quiz-options">
-            <button class="quiz-option" onclick="checkAnswer(this, false)">A. List</button>
-            <button class="quiz-option" onclick="checkAnswer(this, true)">B. Tuple</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">C. Set</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">D. Dictionary</button>
-        </div>
-
-        <div id="quizResult" class="final-result"></div>
-    </div>
-
-    <button class="continue-complete" onclick="goToSection('complete')">
-        Continue <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-
-    <div class="completion">
-
-        <div class="trophy">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <span class="complete-label">
-            ALMOST THERE!
-        </span>
-
-        <h1>Complete Lesson 9</h1>
-
-        <p>
-            Finish the lesson and continue your Python journey.
-        </p>
-
-        <div class="reward-box">
-            <div>
-                <i class="fa-solid fa-star"></i>
-                <strong>+100 XP</strong>
-            </div>
-            <div>
-                <i class="fa-solid fa-fire"></i>
-                <strong>Keep your streak!</strong>
-            </div>
-        </div>
-
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i>
-            Complete Lesson
-        </button>
-
-        <div id="completionMessage" class="completion-message">
-
-            <div class="success-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-
-            <h3>🎉 Great Job!</h3>
-
-            <p>
-                You completed Lesson 9: Python Tuples & Sets.
-            </p>
-
-            <div class="completion-xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP Earned
-            </div>
-
-            <a href="/lesson/python/10" class="primary-btn">
-                Continue to Lesson 10
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
+    
 {% endblock %}
-
-{% block extra_js %}
-<script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const sections = ["learn", "try", "practice", "quiz", "complete"];
-const sectionProgress = {
-    learn: 0,
-    try: 25,
-    practice: 50,
-    quiz: 75,
-    complete: 100
-};
-
-function goToSection(sectionName) {
-    sections.forEach(section => {
-        const element = document.getElementById(section);
-        if (element) element.classList.remove("active-section");
-    });
-
-    const selected = document.getElementById(sectionName);
-    if (selected) {
-        selected.classList.add("active-section");
-        selected.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.classList.remove("active");
-        if (tab.dataset.section === sectionName) tab.classList.add("active");
-    });
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.remove("active");
-        const current = sections.indexOf(sectionName);
-        const stepIndex = sections.indexOf(step.dataset.step);
-        if (stepIndex <= current) step.classList.add("active");
-    });
-
-    const progress = sectionProgress[sectionName] || 0;
-    document.getElementById("progressPercent").textContent = progress + "%";
-    document.getElementById("progressFill").style.width = progress + "%";
-}
-
-/* =====================================================
-   NAV TABS
-===================================================== */
-document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   TUPLE CHALLENGE
-===================================================== */
-function runTupleChallenge() {
-    const code = document.getElementById("tupleCode").value.trim();
-    const output = document.getElementById("tupleOutput");
-
-    if (code.includes("(") && code.includes(")") && code.includes("[0]")) {
-        output.innerHTML = "red<br><br>✓ Correct! You accessed the first tuple item.";
-    } else {
-        output.innerHTML = "💡 Hint: Create a tuple using ( ) and access the first item using [0].";
-    }
-}
-
-/* =====================================================
-   SET CHALLENGE
-===================================================== */
-function runSetChallenge() {
-    const code = document.getElementById("setCode").value.trim();
-    const output = document.getElementById("setOutput");
-
-    if (code.includes("{") && code.includes("}")) {
-        output.innerHTML = "{1, 2, 3, 4}<br><br>✓ Duplicate values are removed automatically!";
-    } else {
-        output.innerHTML = "💡 Hint: Create a set using curly brackets { }.";
-    }
-}
-
-/* =====================================================
-   ADD SET CHALLENGE
-===================================================== */
-function runAddSetChallenge() {
-    const code = document.getElementById("addSetCode").value.trim();
-    const output = document.getElementById("addSetOutput");
-
-    if (code.includes("add")) {
-        output.innerHTML = "{1, 2, 3, 4}<br><br>✓ Great! You added an item to the set.";
-    } else {
-        output.innerHTML = "💡 Hint: Use the add() method.";
-    }
-}
-
-/* =====================================================
-   PRACTICE
-===================================================== */
-function checkPracticeChallenge() {
-    const code = document.getElementById("practiceCode").value.trim();
-    const result = document.getElementById("practiceResult");
-
-    if (code.includes("{") && code.includes("}") && code.includes("add")) {
-        result.innerHTML = "🎉 Excellent! You created a set and added a new value. +30 XP";
-        result.classList.add("success");
-    } else {
-        result.innerHTML = "💡 Hint: Create a set with the repeated numbers and use add(10).";
-    }
-}
-
-/* =====================================================
-   QUIZ
-===================================================== */
-function checkAnswer(button, correct) {
-    const result = document.getElementById("quizResult");
-    document.querySelectorAll(".quiz-option").forEach(option => {
-        option.disabled = true;
-    });
-
-    if (correct) {
-        button.classList.add("correct");
-        result.innerHTML = "🎉 Correct! A tuple is immutable, which means it cannot be changed. +10 XP";
-    } else {
-        button.classList.add("wrong");
-        result.innerHTML = "Not quite. The correct answer is <strong>Tuple</strong>.";
-    }
-}
-
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.add("active");
-    });
-
-    const message = document.getElementById("completionMessage");
-    if (message) {
-        message.classList.add("show");
-    }
-}
-
-/* =====================================================
-   INITIAL STATE
-===================================================== */
-document.addEventListener("DOMContentLoaded", () => {
-    goToSection("learn");
-});
-</script>
-{% endblock %}
+{% block lesson_scripts %}<script>
+let l9Kind='tuple',l9Numbers=[];
+const l9El=id=>document.getElementById(id);
+function l9Show(code,out){l9El('l9Code').textContent=code;l9El('l9Output').textContent=out;}
+function l9Render(active){const root=l9El('l9Cells');root.replaceChildren();const values=l9Kind==='tuple'?['red','blue','green']:l9Numbers;values.forEach((v,i)=>{const b=document.createElement(l9Kind==='tuple'?'button':'div');b.className='l9cell'+(active===i?' active':'');b.textContent=l9Kind==='tuple'?`Index ${i}: ${v}`:v;if(l9Kind==='tuple'){b.type='button';b.onclick=()=>{l9Render(i);l9Show(`print(colors[${i}])`,v);};}root.append(b);});}
+function l9Repr(){return l9Numbers.length?'{'+l9Numbers.join(', ')+'}':'set()';}
+function l9Mode(kind){l9Kind=kind;l9Numbers=[1,2,3,4];l9El('l9Tuple').hidden=kind!=='tuple';l9El('l9Set').hidden=kind!=='set';l9El('l9Hint').textContent=kind==='tuple'?'Click an index to read a value.':'Add or remove integers. Display order is illustrative.';l9Render();l9Show(kind==='tuple'?'colors = ("red", "blue", "green")':'numbers = {1, 2, 3, 4}',kind==='tuple'?'Select an index.':l9Repr());}
+function l9Change(){l9Show('colors[0] = "yellow"',"TypeError: 'tuple' object does not support item assignment");}
+function l9Edit(add){const raw=l9El('l9Value').value;const n=Number(raw);if(!raw.trim()||!Number.isInteger(n)||Math.abs(n)>999){l9Show('','Enter an integer from -999 to 999.');return;}const exists=l9Numbers.includes(n);if(add&&!exists){if(l9Numbers.length>=30){l9Show('','Demo limit: 30 values.');return;}l9Numbers.push(n);}if(!add&&exists)l9Numbers=l9Numbers.filter(v=>v!==n);l9Render(add?l9Numbers.indexOf(n):-1);l9Show(`numbers.${add?'add':'remove'}(${n})`,!add&&!exists?`KeyError: ${n}`:l9Repr()+(add&&exists?' — already present':''));}
+function l9Dedup(){l9Numbers=[...new Set([1,2,2,3,3,4])];l9Render();l9Show('numbers = set([1, 2, 2, 3, 3, 4])',l9Repr());}
+l9Mode('tuple');
+function l9Check(input,output,pattern,success,hint){const ok=pattern.test(l9El(input).value.trim());l9El(output).textContent=ok?success:hint;l9El(output).classList.toggle('success',ok);}
+function runTupleChallenge(){l9Check('tupleCode','tupleOutput',/^colors\s*=\s*\(\s*['"]red['"]\s*,\s*['"]blue['"]\s*,\s*['"]green['"]\s*,?\s*\)\s*print\(\s*colors\[0\]\s*\)$/,'red — Correct!','Try colors = ("red", "blue", "green") followed by print(colors[0]).');}
+function runSetChallenge(){l9Check('setCode','setOutput',/^numbers\s*=\s*\{\s*1\s*,\s*2\s*,\s*2\s*,\s*3\s*\}\s*print\(numbers\)$/,'{1, 2, 3} — Correct!','Use numbers = {1, 2, 2, 3} then print(numbers).');}
+function runAddSetChallenge(){l9Check('addSetCode','addSetOutput',/^numbers\s*=\s*\{\s*1\s*,\s*2\s*,\s*3\s*\}\s*numbers\.add\(4\)\s*print\(numbers\)$/,'{1, 2, 3, 4} — Correct!','Use numbers = {1, 2, 3}, numbers.add(4), then print(numbers) on separate lines.');}
+function checkPracticeChallenge(){l9Check('practiceCode','practiceResult',/^numbers\s*=\s*(?:\{\s*1\s*,\s*2\s*,\s*2\s*,\s*3\s*,\s*3\s*,\s*4\s*\}|set\(\[\s*1\s*,\s*2\s*,\s*2\s*,\s*3\s*,\s*3\s*,\s*4\s*\]\))\s*numbers\.add\(10\)\s*print\(numbers\)$/,'Correct! Unique values: {1, 2, 3, 4, 10}','Create numbers from the given values, then numbers.add(10) and print(numbers).');}
+const quizQuestions = [{"question": "Which collection prevents item reassignment?", "options": ["List", "Tuple", "Set", "Dictionary"], "answer": 1, "explanation": "Tuples are immutable."}, {"question": "What is the first tuple index?", "options": ["1", "2", "0", "-2"], "answer": 2, "explanation": "Indexing starts at zero."}, {"question": "How many items are in {1, 2, 2, 3}?", "options": ["4", "2", "1", "3"], "answer": 3, "explanation": "Sets keep unique values."}, {"question": "Which method adds a set item?", "options": ["add()", "append()", "push()", "insert()"], "answer": 0, "explanation": "Use add() for sets."}, {"question": "How do you create an empty set?", "options": ["{}", "[]", "set()", "()"], "answer": 2, "explanation": "{} creates an empty dictionary."}];
+</script>{% endblock %}

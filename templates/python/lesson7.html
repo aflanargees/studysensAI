@@ -1,278 +1,34 @@
-{% extends "base.html" %}
+{% extends "python/lesson_base.html" %}
+{% set lesson_number = 7 %}
+{% set lesson_title = "Python Functions" %}
+{% set lesson_description = "Learn to create reusable functions, pass arguments and return results." %}
+{% set lesson_duration = 20 %}
+{% set lesson_level = "Beginner" %}
+{% set lesson_xp = 100 %}
+{% set motivation = "Build once, reuse often." %}
+{% block learn_content %}
+<div class="section-title"><span class="number">01</span><div><small>LET'S BEGIN</small><h2>Python Functions</h2></div></div>
+<style>
+.l7-visual{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;align-items:center}.l7-chart{width:100%;max-width:340px;margin:auto;display:block}.l7-chart text{fill:currentColor;font:13px sans-serif;text-anchor:middle}.l7-chart rect{fill:#8b5cf620;stroke:#8b5cf6;stroke-width:1.5}.l7-chart path{stroke:currentColor;fill:none}.l7-machine{display:grid;gap:12px;margin:20px 0}.l7-stage{padding:16px;border:2px solid #64748b;border-radius:12px;transition:background .25s,transform .25s}.l7-stage.active{background:#8b5cf633;border-color:#8b5cf6;transform:translateX(4px)}.l7-stage.done{border-color:#22c55e;background:#22c55e20}#functionLab input,#functionLab select{padding:10px;border:1px solid #64748b;border-radius:8px;background:transparent;color:inherit;max-width:100%}#functionLab select option{color:#111827;background:white}#functionLab .example-code{background:#020617!important;color:#f8fafc!important}#functionLab .example-code pre,#functionLab .example-code code{color:#f8fafc!important}#functionLab .example-code span{color:#94a3b8!important}#functionLab #l7Output{color:#4ade80!important;white-space:pre-wrap} @media(prefers-reduced-motion:reduce){.l7-stage{transition:none;transform:none!important}}
+</style>
+<p>A function is a reusable block of code. Define it once and call it whenever needed.</p>
+<div class="mini-lesson"><h3>Define and call</h3><p>def creates the function; calling it runs its body.</p><div class="l7-visual"><svg class="l7-chart" viewBox="0 0 300 235" role="img" aria-label="Define and call flowchart"><defs><marker id="l7a0" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs><rect x="25" y="5" width="250" height="38" rx="8"/><text x="150" y="29">Define greet()</text><path d="M150 43 V64" marker-end="url(#l7a0)"/><rect x="25" y="65" width="250" height="38" rx="8"/><text x="150" y="89">Call greet()</text><path d="M150 103 V124" marker-end="url(#l7a0)"/><rect x="25" y="125" width="250" height="38" rx="8"/><text x="150" y="149">Execute print()</text><path d="M150 163 V184" marker-end="url(#l7a0)"/><rect x="25" y="185" width="250" height="38" rx="8"/><text x="150" y="209">Continue program</text></svg><div class="example-code"><span>Python</span><pre><code>def greet():
+    print(&quot;Hello!&quot;)
 
-{% block title %}Lesson 7 | Python Functions{% endblock %}
+greet()</code></pre></div></div></div>
+<div class="mini-lesson"><h3>Parameters and arguments</h3><p>A parameter is a name in the definition; an argument is the value supplied in a call.</p><div class="l7-visual"><svg class="l7-chart" viewBox="0 0 300 235" role="img" aria-label="Parameters and arguments flowchart"><defs><marker id="l7a1" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs><rect x="25" y="5" width="250" height="38" rx="8"/><text x="150" y="29">Call greet(&quot;Rahul&quot;)</text><path d="M150 43 V64" marker-end="url(#l7a1)"/><rect x="25" y="65" width="250" height="38" rx="8"/><text x="150" y="89">name = &quot;Rahul&quot;</text><path d="M150 103 V124" marker-end="url(#l7a1)"/><rect x="25" y="125" width="250" height="38" rx="8"/><text x="150" y="149">Print Hello Rahul</text><path d="M150 163 V184" marker-end="url(#l7a1)"/><rect x="25" y="185" width="250" height="38" rx="8"/><text x="150" y="209">Continue program</text></svg><div class="example-code"><span>Python</span><pre><code>def greet(name):
+    print(&quot;Hello&quot;, name)
 
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/lesson.css') }}">
-{% endblock %}
-
-{% block content %}
-<div class="breadcrumb">
-    <a href="/courses">Courses</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <a href="/course/python">Python Programming</a>
-    <i class="fa-solid fa-chevron-right"></i>
-    <strong>Lesson 7</strong>
-</div>
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-<section class="lesson-hero">
-    <div class="hero-text">
-        <span class="lesson-badge">
-            <i class="fa-solid fa-bolt"></i>
-            LESSON 7
-        </span>
-
-        <h1>Python Functions</h1>
-
-        <p>
-            Learn how to create reusable blocks of code using
-            <strong>functions</strong> and make your programs simpler.
-        </p>
-
-        <div class="hero-info">
-            <span>
-                <i class="fa-regular fa-clock"></i>
-                20 min
-            </span>
-
-            <span>
-                <i class="fa-solid fa-signal"></i>
-                Beginner
-            </span>
-
-            <span class="xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP
-            </span>
-        </div>
-    </div>
-
-    <div class="hero-character">
-        <div class="floating-star star-one">✦</div>
-        <div class="floating-star star-two">✦</div>
-
-        <div class="python-orb">
-            <i class="fa-brands fa-python"></i>
-        </div>
-
-        <span>Let's build!</span>
-    </div>
-</section>
-
-<!-- =====================================================
-     PROGRESS
-===================================================== -->
-<section class="progress-card">
-    <div class="progress-top">
-        <div>
-            <span>LESSON JOURNEY</span>
-            <h3>Your Progress</h3>
-        </div>
-        <strong id="progressPercent">0%</strong>
-    </div>
-
-    <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%;"></div>
-    </div>
-
-    <div class="steps">
-        <div class="step active" data-step="learn">
-            <div class="step-circle"><i class="fa-solid fa-book-open"></i></div>
-            <span>Learn</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="try">
-            <div class="step-circle"><i class="fa-solid fa-code"></i></div>
-            <span>Try</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="practice">
-            <div class="step-circle"><i class="fa-solid fa-pen"></i></div>
-            <span>Practice</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="quiz">
-            <div class="step-circle"><i class="fa-solid fa-question"></i></div>
-            <span>Quiz</span>
-        </div>
-
-        <div class="line"></div>
-
-        <div class="step" data-step="complete">
-            <div class="step-circle"><i class="fa-solid fa-trophy"></i></div>
-            <span>Complete</span>
-        </div>
-    </div>
-</section>
-
-<!-- =====================================================
-     LEARNING NAVIGATION
-===================================================== -->
-<div class="learning-nav">
-    <button class="nav-tab active" data-section="learn">
-        <i class="fa-solid fa-book-open"></i> Learn
-    </button>
-
-    <button class="nav-tab" data-section="try">
-        <i class="fa-solid fa-code"></i> Try
-    </button>
-
-    <button class="nav-tab" data-section="practice">
-        <i class="fa-solid fa-pen"></i> Practice
-    </button>
-
-    <button class="nav-tab" data-section="quiz">
-        <i class="fa-solid fa-circle-question"></i> Quiz
-    </button>
-
-    <button class="nav-tab" data-section="complete">
-        <i class="fa-solid fa-trophy"></i> Finish
-    </button>
-</div>
-
-<!-- =====================================================
-     LEARN
-===================================================== -->
-<section class="learning-section active-section" id="learn">
-    <div class="section-title">
-        <span class="number">01</span>
-        <div>
-            <small>LET'S BEGIN</small>
-            <h2>What is a Function?</h2>
-        </div>
-    </div>
-
-    <div class="learning-grid">
-        <div class="lesson-card main-card">
-            <p>
-                A function is a reusable block of code that
-                performs a specific task.
-            </p>
-            <p>
-                Instead of writing the same code again and again,
-                we can place it inside a function and call it
-                whenever we need it.
-            </p>
-            <div class="highlight">
-                <i class="fa-solid fa-lightbulb"></i>
-                <div>
-                    <strong>Think about it</strong>
-                    <p>
-                        A function is like a small machine.
-                        You give it some input, it performs a task,
-                        and it can give you an output.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="fact-card">
-            <div class="fact-icon">
-                <i class="fa-solid fa-cubes"></i>
-            </div>
-            <h3>Functions Can</h3>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Reuse code</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Reduce repetition</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Organize programs</span></div>
-            <div class="fact"><i class="fa-solid fa-check"></i><span>Return results</span></div>
-        </div>
-    </div>
-
-    <!-- FUNCTION CREATION -->
-    <div class="real-world">
-        <div class="real-title">
-            <div class="real-icon"><i class="fa-solid fa-code"></i></div>
-            <div>
-                <small>BASIC EXAMPLE</small>
-                <h2>Creating a Function</h2>
-            </div>
-        </div>
-        <div class="example-code">
-            <span>Python</span>
-            <pre><code>def greet():
-    print("Hello!")
-
-greet()</code></pre>
-        </div>
-        <div class="world-grid">
-            <div class="world-item">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                <h3>def</h3>
-                <p>Used to create a function.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-signature"></i>
-                <h3>greet()</h3>
-                <p>The name of our function.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-code"></i>
-                <h3>print()</h3>
-                <p>The code performed by the function.</p>
-            </div>
-            <div class="world-item">
-                <i class="fa-solid fa-play"></i>
-                <h3>Calling</h3>
-                <p>Writing greet() runs the function.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- PARAMETERS -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>IMPORTANT CONCEPT</span>
-            <i class="fa-solid fa-circle-info"></i>
-        </div>
-        <h3>Function Parameters</h3>
-        <p>Parameters allow us to pass information into a function.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>def greet(name):
-    print("Hello", name)
-
-greet("Afa")</code></pre>
-        </div>
-    </div>
-
-    <!-- RETURN -->
-    <div class="mini-lesson">
-        <div class="mini-step">
-            <span>USEFUL CONCEPT</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </div>
-        <h3>Returning a Value</h3>
-        <p>The <strong>return</strong> keyword sends a result back from the function.</p>
-        <div class="example-code">
-            <span>Example</span>
-            <pre><code>def add(a, b):
+greet(&quot;Rahul&quot;)</code></pre></div></div></div>
+<div class="mini-lesson"><h3>Return a value</h3><p>return sends a value back to the caller. Unlike print(), it does not display the value.</p><div class="l7-visual"><svg class="l7-chart" viewBox="0 0 300 235" role="img" aria-label="Return a value flowchart"><defs><marker id="l7a2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs><rect x="25" y="5" width="250" height="38" rx="8"/><text x="150" y="29">Call add(10, 20)</text><path d="M150 43 V64" marker-end="url(#l7a2)"/><rect x="25" y="65" width="250" height="38" rx="8"/><text x="150" y="89">a = 10, b = 20</text><path d="M150 103 V124" marker-end="url(#l7a2)"/><rect x="25" y="125" width="250" height="38" rx="8"/><text x="150" y="149">Return 30</text><path d="M150 163 V184" marker-end="url(#l7a2)"/><rect x="25" y="185" width="250" height="38" rx="8"/><text x="150" y="209">Store result; print 30</text></svg><div class="example-code"><span>Python</span><pre><code>def add(a, b):
     return a + b
 
 result = add(10, 20)
+print(result)</code></pre></div></div></div>
+<div class="animation-card" id="functionLab"><div class="animation-header"><div class="animation-icon"><i class="fa-solid fa-gears"></i></div><div><small>INTERACTIVE SIMULATION</small><h2>Python Function Machine</h2></div></div><p>Choose a function and arguments, then watch the call and return process.</p><div class="l7-visual"><label>Function <select id="l7Mode"><option value="add">Add</option><option value="multiply">Multiply</option><option value="square">Square</option></select></label><label>First argument <input id="l7A" type="number" min="-100" max="100" value="10"></label><label id="l7BLabel">Second argument <input id="l7B" type="number" min="-100" max="100" value="20"></label></div><div class="example-code"><span>Python</span><pre><code id="l7Code"></code></pre></div><div class="l7-machine"><div class="l7-stage">1. Define function <p></p></div><div class="l7-stage">2. Call and bind arguments <p></p></div><div class="l7-stage">3. Execute and return <p></p></div><div class="l7-stage">4. Store and print result <p></p></div></div><div class="example-code"><span>Output</span><pre id="l7Output" aria-live="polite"></pre></div><div class="animation-controls"><button type="button" class="animation-btn" id="l7Run">Run</button><button type="button" class="animation-btn secondary" id="l7Next">Next step</button><button type="button" class="animation-btn secondary" id="l7Reset">Reset</button></div></div>
+{% endblock %}
+{% block try_content %}
 
-print(result)</code></pre>
-        </div>
-        <p>The result of this program is <strong>30</strong>.</p>
-    </div>
-
-    <button class="next-btn" onclick="goToSection('try')">
-        Continue to Try <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     TRY
-===================================================== -->
-<section class="learning-section" id="try">
     <div class="section-title">
         <span class="number">02</span>
         <div>
@@ -308,7 +64,7 @@ greet()</code></pre>
             <i class="fa-solid fa-puzzle-piece"></i>
         </div>
         <h3>Add Two Numbers 🎯</h3>
-        <p>Create a function that accepts two numbers and returns their sum.</p>
+        <p>Define add(a, b) and return their sum. The simulator tests add(10, 20). Enter the definition only.</p>
         <div class="code-editor">
             <div class="editor-bar">
                 <span><i class="fa-brands fa-python"></i> Python</span>
@@ -332,7 +88,7 @@ greet()</code></pre>
             <i class="fa-solid fa-code"></i>
         </div>
         <h3>Check Even or Odd 👨‍💻</h3>
-        <p>Create a function that receives a number and tells whether it is even or odd.</p>
+        <p>Define check(number). Use if and else to return "Even" or "Odd". Enter the definition only.</p>
         <div class="code-editor">
             <div class="editor-bar">
                 <span><i class="fa-brands fa-python"></i> Python</span>
@@ -361,7 +117,7 @@ greet()</code></pre>
         <h3>Build a Calculator Function 🏆</h3>
         <p>
             Create a function called <strong>square()</strong>
-            that receives a number and returns its square.
+            with parameter number that returns its square. Enter the definition only; the simulator tests 5, 7 and 10.
         </p>
         <div class="target-output">
             25<br>49<br>100
@@ -373,15 +129,11 @@ greet()</code></pre>
         <div id="squareResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" onclick="goToSection('practice')">
-        Continue to Practice <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     PRACTICE
-===================================================== -->
-<section class="learning-section" id="practice">
+{% endblock %}
+{% block practice_content %}
+
     <div class="section-title">
         <span class="number">03</span>
         <div>
@@ -403,7 +155,7 @@ greet()</code></pre>
 
         <p>
             Create a function called <strong>multiply()</strong>
-            that receives two numbers and returns their product.
+            with parameters a and b that returns their product. Enter the definition only; tests use (4, 5), (5, 7) and (5, 10).
         </p>
 
         <div class="target-output">
@@ -418,279 +170,17 @@ greet()</code></pre>
         <div id="multiplyResult" class="final-result"></div>
     </div>
 
-    <button class="next-btn" id="practiceNext" onclick="goToSection('quiz')">
-        Continue to Quiz <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
+    
 
-<!-- =====================================================
-     QUIZ
-===================================================== -->
-<section class="learning-section" id="quiz">
-    <div class="section-title">
-        <span class="number">04</span>
-        <div>
-            <small>CHECK YOUR KNOWLEDGE</small>
-            <h2>Quick Function Quiz</h2>
-        </div>
-    </div>
-
-    <div class="assignment-card">
-        <div class="assignment-top">
-            <div class="assignment-icon">
-                <i class="fa-solid fa-question"></i>
-            </div>
-            <div>
-                <span>QUESTION 01</span>
-                <h3>Which keyword creates a function?</h3>
-            </div>
-        </div>
-
-        <div class="quiz-options">
-            <button class="quiz-option" onclick="checkAnswer(this, false)">A. function</button>
-            <button class="quiz-option" onclick="checkAnswer(this, true)">B. def</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">C. create</button>
-            <button class="quiz-option" onclick="checkAnswer(this, false)">D. fun</button>
-        </div>
-
-        <div id="quizResult" class="final-result"></div>
-    </div>
-
-    <button class="continue-complete" onclick="goToSection('complete')">
-        Continue <i class="fa-solid fa-arrow-right"></i>
-    </button>
-</section>
-
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<!-- =====================================================
-     COMPLETE
-===================================================== -->
-<section class="learning-section" id="complete">
-
-    <div class="completion">
-
-        <div class="trophy">
-            <i class="fa-solid fa-trophy"></i>
-        </div>
-
-        <span class="complete-label">
-            ALMOST THERE!
-        </span>
-
-        <h1>Complete Lesson 7</h1>
-
-        <p>
-            Finish the lesson and continue your Python journey.
-        </p>
-
-        <div class="reward-box">
-            <div>
-                <i class="fa-solid fa-star"></i>
-                <strong>+100 XP</strong>
-            </div>
-            <div>
-                <i class="fa-solid fa-fire"></i>
-                <strong>Keep your streak!</strong>
-            </div>
-        </div>
-
-        <button class="finish-btn" onclick="finishLesson()">
-            <i class="fa-solid fa-check"></i>
-            Complete Lesson
-        </button>
-
-        <div id="completionMessage" class="completion-message">
-
-            <div class="success-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-
-            <h3>🎉 Great Job!</h3>
-
-            <p>
-                You completed Lesson 7: Python Functions.
-            </p>
-
-            <div class="completion-xp">
-                <i class="fa-solid fa-star"></i>
-                +100 XP Earned
-            </div>
-
-            <a href="/lesson/python/8" class="primary-btn">
-                Continue to Lesson 8
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
 {% endblock %}
-
-{% block extra_js %}
+{% block lesson_scripts %}
 <script>
-/* =====================================================
-   SECTION NAVIGATION
-===================================================== */
-const sections = ["learn", "try", "practice", "quiz", "complete"];
-const sectionProgress = {
-    learn: 0,
-    try: 25,
-    practice: 50,
-    quiz: 75,
-    complete: 100
-};
-
-function goToSection(sectionName) {
-    sections.forEach(section => {
-        const element = document.getElementById(section);
-        if (element) element.classList.remove("active-section");
-    });
-
-    const selected = document.getElementById(sectionName);
-    if (selected) {
-        selected.classList.add("active-section");
-        selected.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(tab => {
-        tab.classList.remove("active");
-        if (tab.dataset.section === sectionName) tab.classList.add("active");
-    });
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.remove("active");
-        const current = sections.indexOf(sectionName);
-        const stepIndex = sections.indexOf(step.dataset.step);
-        if (stepIndex <= current) step.classList.add("active");
-    });
-
-    const progress = sectionProgress[sectionName] || 0;
-    document.getElementById("progressPercent").textContent = progress + "%";
-    document.getElementById("progressFill").style.width = progress + "%";
-}
-
-/* =====================================================
-   NAV TABS
-===================================================== */
-document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
-        goToSection(tab.dataset.section);
-    });
-});
-
-/* =====================================================
-   ADD NUMBERS CHALLENGE
-===================================================== */
-function runAddChallenge() {
-    const code = document.getElementById("addCode").value.trim();
-    const output = document.getElementById("addOutput");
-
-    if (code.includes("def") && code.includes("return") && code.includes("+")) {
-        output.innerHTML = "30<br><br>✓ Function executed successfully!";
-    } else {
-        output.innerHTML = "Try creating a function with two parameters and return their sum.";
-    }
-}
-
-/* =====================================================
-   EVEN / ODD CHALLENGE
-===================================================== */
-function runEvenChallenge() {
-    const code = document.getElementById("evenCode").value.trim();
-    const output = document.getElementById("evenOutput");
-    const success = document.getElementById("evenSuccess");
-
-    if (code.includes("def") && code.includes("%") && (code.includes("return") || code.includes("print"))) {
-        output.innerHTML = "Even<br><br>✓ Correct!";
-        if (success) success.style.display = "block";
-    } else {
-        output.innerHTML = "Try using number % 2 to check whether the number is even.";
-    }
-}
-
-/* =====================================================
-   SQUARE CHALLENGE
-===================================================== */
-function checkSquareChallenge() {
-    const code = document.getElementById("squareCode").value.trim();
-    const result = document.getElementById("squareResult");
-
-    if (code.includes("def") && code.includes("*")) {
-        result.innerHTML = "🎉 Correct! Your square() function works.";
-        result.classList.add("success");
-    } else {
-        result.innerHTML = "💡 Hint: Create square(number) and return number * number.";
-    }
-}
-
-/* =====================================================
-   MULTIPLY CHALLENGE
-===================================================== */
-function checkMultiplyChallenge() {
-    const code = document.getElementById("multiplyCode").value.trim();
-    const result = document.getElementById("multiplyResult");
-
-    if (code.includes("def") && code.includes("*") && code.includes("return")) {
-        result.innerHTML = "🎉 Excellent! multiply() is correct. +20 XP";
-        result.classList.add("success");
-    } else {
-        result.innerHTML = "💡 Hint: Your function needs two parameters and should return their product.";
-    }
-}
-
-/* =====================================================
-   QUIZ
-===================================================== */
-function checkAnswer(button, correct) {
-    const result = document.getElementById("quizResult");
-    document.querySelectorAll(".quiz-option").forEach(option => {
-        option.disabled = true;
-    });
-
-    if (correct) {
-        button.classList.add("correct");
-        result.innerHTML = "🎉 Correct! The <strong>def</strong> keyword creates a function. +10 XP";
-    } else {
-        button.classList.add("wrong");
-        result.innerHTML = "Not quite. The correct answer is <strong>def</strong>.";
-    }
-}
-
-/* =====================================================
-   MARK LESSON COMPLETE
-===================================================== */
-/* =====================================================
-   COMPLETE LESSON
-===================================================== */
-function finishLesson() {
-    document.getElementById("progressFill").style.width = "100%";
-    document.getElementById("progressPercent").innerText = "100%";
-
-    const button = document.querySelector(".finish-btn");
-    if (button) {
-        button.innerHTML = '<i class="fa-solid fa-check"></i> Lesson Completed!';
-        button.disabled = true;
-    }
-
-    document.querySelectorAll(".step").forEach(step => {
-        step.classList.add("active");
-    });
-
-    const message = document.getElementById("completionMessage");
-    if (message) {
-        message.classList.add("show");
-    }
-}
-
-/* =====================================================
-   INITIAL STATE
-===================================================== */
-document.addEventListener("DOMContentLoaded", () => {
-    goToSection("learn");
-});
+function l7Check(input,output,pattern,yes,no){const el=document.getElementById(output);const valid=pattern.test(document.getElementById(input).value.trim());el.textContent=valid?yes:no;el.classList.toggle('correct',valid);return valid;}
+function runAddChallenge(){l7Check('addCode','addOutput',/^def add\(\s*a\s*,\s*b\s*\):[ \t]*\n[ \t]+return a\s*\+\s*b$/,'Test add(10, 20): 30','Use def add(a, b): and an indented return a + b.');}
+function runEvenChallenge(){const ok=l7Check('evenCode','evenOutput',/^def check\(number\):[ \t]*\n[ \t]+if number\s*%\s*2\s*==\s*0:[ \t]*\n[ \t]+return ["']Even["'][ \t]*\n[ \t]+else:[ \t]*\n[ \t]+return ["']Odd["']$/,'Test check(4): Even; check(5): Odd','Use def check(number), if number % 2 == 0, and return Even or Odd.');document.getElementById('evenSuccess').classList.toggle('show',ok);}
+function checkSquareChallenge(){l7Check('squareCode','squareResult',/^def square\(number\):[ \t]*\n[ \t]+return number\s*(?:\*\s*number|\*\*\s*2)$/,'Tests: 25, 49, 100 — correct!','Define square(number) and return number * number.');}
+function checkMultiplyChallenge(){const ok=l7Check('multiplyCode','multiplyResult',/^def multiply\(\s*a\s*,\s*b\s*\):[ \t]*\n[ \t]+return a\s*\*\s*b$/,'Tests: 20, 35, 50 — correct! +20 XP','Define multiply(a, b) and return a * b.');if(ok)document.getElementById('practiceNext')?.classList.add('unlocked');}
+const quizQuestions=[{question:'Which keyword defines a function?',options:['function','def','create','fun'],answer:1,explanation:'Use def to define a function.'},{question:'What does greet() do?',options:['Deletes greet','Calls greet','Defines a variable','Imports Python'],answer:1,explanation:'Parentheses call the function.'},{question:'What is a parameter?',options:['A name in a function definition','A loop','A printed result','An operator'],answer:0,explanation:'Parameters receive argument values.'},{question:'What does return do?',options:['Always prints','Repeats a loop','Sends a value to the caller','Defines a function'],answer:2,explanation:'return sends a result back.'},{question:'What does add(2, 3) return if its body is return a + b?',options:['23','6','2','5'],answer:3,explanation:'2 + 3 is 5.'}];
+(()=>{const lab=document.getElementById('functionLab');if(!lab)return;const q=id=>lab.querySelector('#'+id),mode=q('l7Mode'),a=q('l7A'),b=q('l7B'),out=q('l7Output'),stages=[...lab.querySelectorAll('.l7-stage')];let step=0,timer=null;function stop(){clearInterval(timer);timer=null;}function data(){const x=Number(a.value),y=Number(b.value),square=mode.value==='square',valid=a.value!==''&&Number.isInteger(x)&&Math.abs(x)<=100&&(square||(b.value!==''&&Number.isInteger(y)&&Math.abs(y)<=100));const expr=square?'a * a':mode.value==='add'?'a + b':'a * b',args=square?`${x}`:`${x}, ${y}`,params=square?'a':'a, b',result=square?x*x:mode.value==='add'?x+y:x*y;return {valid,expr,args,params,result,x,y,square};}function reset(){stop();step=0;const d=data();q('l7BLabel').hidden=d.square;q('l7Code').textContent=d.valid?`def ${mode.value}(${d.params}):\n    return ${d.expr}\n\nresult = ${mode.value}(${d.args})\nprint(result)`:'Enter integers from -100 to 100.';stages.forEach(s=>{s.classList.remove('active','done');s.querySelector('p').textContent='';});out.textContent=d.valid?'Ready to run.':'Invalid arguments.';}function next(){const d=data();if(!d.valid||step>=4){stop();return;}const messages=[`Define ${mode.value}(${d.params}); body waits for a call.`,`a = ${d.x}${d.square?'':', b = '+d.y}`,`${d.expr} returns ${d.result}`,`result = ${d.result}`];stages.forEach((s,i)=>{s.classList.toggle('active',i===step);s.classList.toggle('done',i<step);});stages[step].querySelector('p').textContent=messages[step];step++;if(step===4){out.textContent=String(d.result);stop();}}[mode,a,b].forEach(el=>el.addEventListener('input',reset));q('l7Run').onclick=()=>{reset();if(!data().valid)return;next();timer=setInterval(next,800);};q('l7Next').onclick=()=>{stop();next();};q('l7Reset').onclick=reset;reset();})();
 </script>
 {% endblock %}
